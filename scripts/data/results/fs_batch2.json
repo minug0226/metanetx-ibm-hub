@@ -1,0 +1,806 @@
+[
+  {
+    "name": "defrag",
+    "synopsis": "defrag [-q] [-r] filesystem",
+    "description": "defrag 명령은 JFS 파일 시스템의 단편화를 줄이기 위해 파일의 물리적 배치를 재구성하는 명령입니다. 파일이 연속된 디스크 블록에 저장되도록 최적화하여 I/O 성능을 향상시킵니다.\n\n파일 시스템이 마운트된 상태에서도 실행 가능하지만, 사용량이 적은 시간에 실행하는 것이 좋습니다. JFS2 파일 시스템에는 defragfs 명령을 사용해야 합니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-q", "description": "현재 단편화 상태만 보고하고 실제 조각 모음은 수행하지 않습니다."},
+      {"flag": "-r", "description": "보고서 모드로 상세한 단편화 통계를 출력합니다."}
+    ],
+    "examples": [
+      {"title": "단편화 상태 확인", "command": "defrag -q /data", "explanation": "/data 파일 시스템의 현재 단편화 상태를 확인합니다."},
+      {"title": "조각 모음 실행", "command": "defrag /data", "explanation": "/data 파일 시스템의 조각 모음을 수행합니다."},
+      {"title": "상세 보고서", "command": "defrag -r /home", "explanation": "/home 파일 시스템의 상세 단편화 통계를 출력합니다."}
+    ],
+    "related_commands": ["defragfs", "fsck", "filemon", "fileplace"],
+    "common_errors": [
+      {"error": "defrag: filesystem is not a JFS filesystem", "cause": "JFS가 아닌 파일 시스템에서 실행했습니다.", "solution": "JFS2 파일 시스템에는 defragfs 명령을 사용하십시오."},
+      {"error": "defrag: Not enough free space", "cause": "조각 모음을 수행하기 위한 여유 공간이 부족합니다.", "solution": "파일을 정리하여 여유 공간을 확보한 후 다시 시도하십시오."}
+    ],
+    "tips": "정기적으로 defrag -q로 단편화 상태를 확인하고, 단편화율이 높으면 야간 유지보수 시간에 조각 모음을 실행하십시오.",
+    "see_also": ["defragfs(1)", "fsck(1)", "fileplace(1)"],
+    "danger_level": "caution",
+    "requires_root": true
+  },
+  {
+    "name": "defragfs",
+    "synopsis": "defragfs [-q] [-r] filesystem",
+    "description": "defragfs 명령은 JFS2(Enhanced Journaled File System) 파일 시스템의 조각 모음을 수행하는 명령입니다. defrag 명령의 JFS2 버전으로, 온라인 상태에서 단편화를 줄여 성능을 향상시킵니다.\n\n단편화가 심한 파일 시스템에서는 읽기/쓰기 성능이 저하될 수 있으므로, 주기적인 조각 모음이 권장됩니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-q", "description": "조각 모음 없이 현재 단편화 상태만 보고합니다."},
+      {"flag": "-r", "description": "상세 보고서를 출력합니다."}
+    ],
+    "examples": [
+      {"title": "단편화 상태 확인", "command": "defragfs -q /data", "explanation": "/data JFS2 파일 시스템의 단편화 상태를 확인합니다."},
+      {"title": "조각 모음 수행", "command": "defragfs /data", "explanation": "/data JFS2 파일 시스템의 조각 모음을 실행합니다."},
+      {"title": "상세 보고서 생성", "command": "defragfs -r /home > /tmp/defrag_report.txt", "explanation": "상세 단편화 보고서를 파일로 저장합니다."}
+    ],
+    "related_commands": ["defrag", "fsck", "filemon", "fileplace"],
+    "common_errors": [
+      {"error": "defragfs: Not a JFS2 filesystem", "cause": "JFS2가 아닌 파일 시스템에서 실행했습니다.", "solution": "JFS 파일 시스템에는 defrag 명령을 사용하십시오."},
+      {"error": "defragfs: filesystem not mounted", "cause": "파일 시스템이 마운트되어 있지 않습니다.", "solution": "먼저 파일 시스템을 마운트한 후 실행하십시오."}
+    ],
+    "tips": "cron에 등록하여 주기적으로 defragfs -q로 상태를 모니터링하고, 단편화율이 일정 수준을 넘으면 자동으로 조각 모음을 실행하는 스크립트를 작성하십시오.",
+    "see_also": ["defrag(1)", "fsck(1)", "fileplace(1)"],
+    "danger_level": "caution",
+    "requires_root": true
+  },
+  {
+    "name": "df",
+    "synopsis": "df [-IMPgklmtvV] [filesystem ...] [file ...]",
+    "description": "df 명령은 파일 시스템의 디스크 사용량과 가용 공간을 표시하는 명령입니다. 마운트된 모든 파일 시스템 또는 지정된 파일 시스템의 총 용량, 사용량, 남은 공간, 사용률을 보여줍니다.\n\n시스템 관리에서 가장 빈번하게 사용되는 명령 중 하나로, 디스크 공간 부족 문제를 진단하고 모니터링하는 데 필수적입니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-g", "description": "결과를 GB 단위로 표시합니다."},
+      {"flag": "-k", "description": "결과를 KB 단위로 표시합니다."},
+      {"flag": "-m", "description": "결과를 MB 단위로 표시합니다."},
+      {"flag": "-I", "description": "inode 사용량을 표시합니다."},
+      {"flag": "-P", "description": "POSIX 형식으로 출력합니다 (한 줄에 표시)."},
+      {"flag": "-t", "description": "파일 시스템 유형을 함께 표시합니다."},
+      {"flag": "-v", "description": "모든 파일 시스템의 정보를 표시합니다."}
+    ],
+    "examples": [
+      {"title": "전체 디스크 사용량", "command": "df -g", "explanation": "모든 마운트된 파일 시스템의 디스크 사용량을 GB 단위로 표시합니다."},
+      {"title": "특정 파일 시스템 확인", "command": "df -m /data", "explanation": "/data 파일 시스템의 사용량을 MB 단위로 표시합니다."},
+      {"title": "inode 사용량 확인", "command": "df -I", "explanation": "모든 파일 시스템의 inode 사용량을 표시합니다."}
+    ],
+    "related_commands": ["du", "lsfs", "mount", "chfs"],
+    "common_errors": [
+      {"error": "df: /dev/lv00: No such file or directory", "cause": "지정한 파일 시스템이 마운트되어 있지 않습니다.", "solution": "mount 명령으로 파일 시스템을 마운트하거나, lsfs로 파일 시스템 목록을 확인하십시오."}
+    ],
+    "tips": "df -g로 전체 사용량을 확인하고, 사용률이 90%를 넘으면 즉시 공간을 확보하십시오. inode 부족도 문제를 일으킬 수 있으므로 df -I도 정기적으로 확인하십시오.",
+    "see_also": ["du(1)", "lsfs(1)", "mount(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "dfsck",
+    "synopsis": "dfsck [-y|-n] filesystem1 filesystem2",
+    "description": "dfsck 명령은 두 개의 파일 시스템을 동시에(병렬로) 검사하는 명령입니다. 서로 다른 디스크에 있는 파일 시스템을 동시에 검사하여 전체 검사 시간을 단축합니다.\n\n단, 같은 디스크에 있는 파일 시스템을 동시에 검사하면 디스크 헤드 이동이 증가하여 오히려 느려질 수 있으므로, 반드시 서로 다른 물리 디스크에 있는 파일 시스템을 지정해야 합니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-y", "description": "모든 복구 질문에 자동으로 yes로 응답합니다."},
+      {"flag": "-n", "description": "모든 복구 질문에 자동으로 no로 응답합니다."}
+    ],
+    "examples": [
+      {"title": "병렬 파일 시스템 검사", "command": "dfsck /dev/lv_data1 /dev/lv_data2", "explanation": "두 파일 시스템을 동시에 검사합니다."},
+      {"title": "자동 복구 병렬 검사", "command": "dfsck -y /data1 /data2", "explanation": "두 파일 시스템을 동시에 검사하며 발견된 오류를 자동 복구합니다."},
+      {"title": "읽기 전용 검사", "command": "dfsck -n /home /opt", "explanation": "수정 없이 두 파일 시스템의 일관성만 확인합니다."}
+    ],
+    "related_commands": ["fsck", "fsdb", "mount"],
+    "common_errors": [
+      {"error": "dfsck: Cannot open filesystem", "cause": "파일 시스템이 마운트되어 있거나 장치를 열 수 없습니다.", "solution": "파일 시스템을 언마운트한 후 검사하십시오."},
+      {"error": "dfsck: Filesystem is mounted", "cause": "마운트된 파일 시스템에서 검사를 시도했습니다.", "solution": "umount 명령으로 파일 시스템을 먼저 언마운트하십시오."}
+    ],
+    "tips": "서로 다른 물리 디스크에 있는 파일 시스템만 병렬 검사하십시오. 같은 디스크의 파일 시스템을 동시에 검사하면 성능이 오히려 저하됩니다.",
+    "see_also": ["fsck(1)", "fsdb(1)", "mount(1)"],
+    "danger_level": "caution",
+    "requires_root": true
+  },
+  {
+    "name": "diff",
+    "synopsis": "diff [-bBcCeEfhHilnNprstTuUwW] file1 file2",
+    "description": "diff 명령은 두 파일을 줄 단위로 비교하여 차이점을 표시하는 명령입니다. 파일 간의 추가, 삭제, 변경된 줄을 보여주며, patch 파일 생성에도 사용됩니다.\n\n소프트웨어 개발에서 소스 코드 변경 사항 추적, 설정 파일 비교, 패치 파일 생성 등에 광범위하게 사용됩니다. unified diff 형식(-u)이 가장 일반적으로 사용됩니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-b", "description": "공백 차이를 무시합니다."},
+      {"flag": "-B", "description": "빈 줄 차이를 무시합니다."},
+      {"flag": "-c", "description": "컨텍스트 형식으로 출력합니다 (3줄 컨텍스트)."},
+      {"flag": "-i", "description": "대소문자 차이를 무시합니다."},
+      {"flag": "-r", "description": "디렉토리를 재귀적으로 비교합니다."},
+      {"flag": "-u", "description": "통합(unified) 형식으로 출력합니다."},
+      {"flag": "-w", "description": "모든 공백을 무시합니다."}
+    ],
+    "examples": [
+      {"title": "기본 비교", "command": "diff file1.txt file2.txt", "explanation": "두 파일의 차이점을 기본 형식으로 표시합니다."},
+      {"title": "unified diff", "command": "diff -u original.conf modified.conf > changes.patch", "explanation": "두 설정 파일의 차이를 unified 형식의 패치 파일로 생성합니다."},
+      {"title": "디렉토리 비교", "command": "diff -r /data/v1 /data/v2", "explanation": "두 디렉토리의 모든 파일을 재귀적으로 비교합니다."}
+    ],
+    "related_commands": ["cmp", "comm", "sdiff", "diff3", "patch"],
+    "common_errors": [
+      {"error": "diff: file1: No such file or directory", "cause": "지정한 파일이 존재하지 않습니다.", "solution": "파일 경로를 확인하십시오."},
+      {"error": "Binary files file1 and file2 differ", "cause": "바이너리 파일을 비교하고 있습니다.", "solution": "바이너리 파일 비교에는 cmp 명령을 사용하십시오."}
+    ],
+    "tips": "설정 파일 변경 전에 항상 diff -u로 변경 사항을 확인하는 습관을 기르십시오. patch 파일 생성에는 diff -u를 사용합니다.",
+    "see_also": ["cmp(1)", "sdiff(1)", "diff3(1)", "patch(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "diff3",
+    "synopsis": "diff3 [-exEX3] file1 file2 file3",
+    "description": "diff3 명령은 세 개의 파일을 동시에 비교하는 명령입니다. 일반적으로 공통 조상 파일과 두 개의 수정된 버전을 비교하여 병합 충돌을 해결하는 데 사용됩니다.\n\n소스 코드 관리에서 세 방향 병합(three-way merge)을 수행할 때 기본이 되는 도구입니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-e", "description": "file2와 file3의 변경 사항을 file1에 병합하는 ed 스크립트를 생성합니다."},
+      {"flag": "-x", "description": "세 파일 모두 다른 부분만 ed 스크립트로 생성합니다."},
+      {"flag": "-E", "description": "-e와 유사하지만 충돌을 표시합니다."},
+      {"flag": "-X", "description": "-x와 유사하지만 충돌을 표시합니다."},
+      {"flag": "-3", "description": "file3에만 있는 변경 사항을 ed 스크립트로 생성합니다."}
+    ],
+    "examples": [
+      {"title": "세 파일 비교", "command": "diff3 original.c version_a.c version_b.c", "explanation": "원본과 두 수정 버전을 비교합니다."},
+      {"title": "병합 스크립트 생성", "command": "diff3 -e base.txt mine.txt theirs.txt > merge.ed", "explanation": "세 방향 병합을 위한 ed 스크립트를 생성합니다."},
+      {"title": "충돌 표시 병합", "command": "diff3 -E ancestor.conf local.conf remote.conf", "explanation": "충돌을 표시하면서 설정 파일의 세 방향 비교를 수행합니다."}
+    ],
+    "related_commands": ["diff", "merge", "patch"],
+    "common_errors": [
+      {"error": "diff3: missing operand", "cause": "세 개의 파일이 모두 지정되지 않았습니다.", "solution": "정확히 세 개의 파일을 인자로 제공하십시오."}
+    ],
+    "tips": "diff3는 일반적으로 버전 관리 시스템이 내부적으로 사용합니다. 수동 세 방향 병합이 필요한 경우 diff3 -E를 사용하면 충돌 부분을 명확하게 표시해 줍니다.",
+    "see_also": ["diff(1)", "merge(1)", "patch(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "dirname",
+    "synopsis": "dirname string",
+    "description": "dirname 명령은 경로명에서 마지막 구성 요소(파일명)를 제거하고 디렉토리 부분만 반환하는 명령입니다. basename 명령과 반대 기능을 수행합니다.\n\n셸 스크립트에서 파일의 디렉토리 경로를 추출할 때 자주 사용됩니다. 입력이 파일명만 있는 경우 '.'을 반환합니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [],
+    "examples": [
+      {"title": "디렉토리 추출", "command": "dirname /home/user/document.txt", "explanation": "'/home/user'를 반환합니다."},
+      {"title": "스크립트에서 사용", "command": "SCRIPT_DIR=$(dirname $0)", "explanation": "실행 중인 스크립트의 디렉토리 경로를 변수에 저장합니다."},
+      {"title": "파일명만 입력", "command": "dirname file.txt", "explanation": "'.'을 반환합니다 (현재 디렉토리)."}
+    ],
+    "related_commands": ["basename", "realpath", "readlink", "pwd"],
+    "common_errors": [
+      {"error": "dirname: missing operand", "cause": "인자가 제공되지 않았습니다.", "solution": "경로 문자열을 인자로 제공하십시오."}
+    ],
+    "tips": "셸 스크립트의 시작 부분에서 SCRIPT_DIR=$(dirname $0)을 사용하면 스크립트 위치를 기준으로 다른 파일을 참조할 수 있어 매우 편리합니다.",
+    "see_also": ["basename(1)", "realpath(1)", "pwd(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "du",
+    "synopsis": "du [-agkmsxHLPr] [file ...]",
+    "description": "du 명령은 파일과 디렉토리의 디스크 사용량을 표시하는 명령입니다. 각 디렉토리와 하위 디렉토리가 차지하는 공간을 보여주어, 디스크 공간을 많이 사용하는 항목을 찾을 수 있습니다.\n\ndf가 파일 시스템 단위의 사용량을 보여준다면, du는 개별 디렉토리와 파일 단위의 사용량을 확인할 수 있어, 공간 정리 대상을 찾는 데 유용합니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-a", "description": "디렉토리뿐 아니라 모든 파일의 사용량을 표시합니다."},
+      {"flag": "-g", "description": "결과를 GB 단위로 표시합니다."},
+      {"flag": "-k", "description": "결과를 KB 단위로 표시합니다."},
+      {"flag": "-m", "description": "결과를 MB 단위로 표시합니다."},
+      {"flag": "-s", "description": "지정된 항목의 총합만 표시합니다."},
+      {"flag": "-x", "description": "다른 파일 시스템을 건너뜁니다."}
+    ],
+    "examples": [
+      {"title": "디렉토리 사용량", "command": "du -sm /home/*", "explanation": "/home 아래 각 사용자 디렉토리의 사용량을 MB 단위로 표시합니다."},
+      {"title": "가장 큰 디렉토리 찾기", "command": "du -sm /var/* | sort -rn | head -10", "explanation": "/var 아래에서 가장 큰 10개 디렉토리를 표시합니다."},
+      {"title": "총 사용량만 표시", "command": "du -sg /data", "explanation": "/data 디렉토리의 총 사용량을 GB 단위로 표시합니다."}
+    ],
+    "related_commands": ["df", "ls", "find", "quot"],
+    "common_errors": [
+      {"error": "du: cannot access 'directory': Permission denied", "cause": "디렉토리에 대한 읽기 권한이 없습니다.", "solution": "root 권한으로 실행하거나, 접근 가능한 디렉토리를 지정하십시오."}
+    ],
+    "tips": "디스크 공간 부족 시 du -sm /var/* | sort -rn 패턴으로 큰 디렉토리를 빠르게 찾을 수 있습니다. -x 옵션을 사용하면 NFS 등 다른 파일 시스템은 건너뛰어 정확한 로컬 사용량을 확인할 수 있습니다.",
+    "see_also": ["df(1)", "ls(1)", "find(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "edquota",
+    "synopsis": "edquota [-u user | -g group] [-p proto-user] [-f filesystem]",
+    "description": "edquota 명령은 사용자 또는 그룹의 디스크 할당량(quota)을 편집하는 명령입니다. 대화형 에디터를 통해 소프트 제한, 하드 제한, 유예 기간 등을 설정할 수 있습니다.\n\n디스크 할당량 시스템을 통해 사용자별로 디스크 사용량을 제한할 수 있어, 공유 시스템에서 디스크 자원을 공정하게 관리할 수 있습니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-u user", "description": "편집할 사용자를 지정합니다."},
+      {"flag": "-g group", "description": "편집할 그룹을 지정합니다."},
+      {"flag": "-p proto-user", "description": "프로토타입 사용자의 할당량을 복사합니다."},
+      {"flag": "-f filesystem", "description": "할당량을 편집할 파일 시스템을 지정합니다."}
+    ],
+    "examples": [
+      {"title": "사용자 할당량 편집", "command": "edquota -u user1", "explanation": "user1의 디스크 할당량을 에디터로 편집합니다."},
+      {"title": "프로토타입으로 설정", "command": "edquota -p template_user -u newuser", "explanation": "template_user의 할당량 설정을 newuser에 복사합니다."},
+      {"title": "그룹 할당량 편집", "command": "edquota -g developers", "explanation": "developers 그룹의 디스크 할당량을 편집합니다."}
+    ],
+    "related_commands": ["quota", "repquota", "quotacheck", "quotaon", "quotaoff"],
+    "common_errors": [
+      {"error": "edquota: quotas not enabled", "cause": "파일 시스템에서 할당량이 활성화되지 않았습니다.", "solution": "quotaon 명령으로 할당량을 먼저 활성화하십시오."},
+      {"error": "edquota: permission denied", "cause": "root 권한이 없습니다.", "solution": "root 사용자로 실행하십시오."}
+    ],
+    "tips": "-p 옵션을 활용하면 표준 할당량 템플릿을 만들어 여러 사용자에게 빠르게 적용할 수 있습니다. 신규 사용자 생성 시 이 방법이 효율적입니다.",
+    "see_also": ["quota(1)", "repquota(1)", "quotaon(1)"],
+    "danger_level": "caution",
+    "requires_root": true
+  },
+  {
+    "name": "eqn",
+    "synopsis": "eqn [-dxy] [-ffonts] [-ssize] [-pn] [file ...]",
+    "description": "eqn 명령은 troff 문서에서 수학 공식을 조판하기 위한 전처리기입니다. 텍스트 기반의 수학식 표기를 troff가 처리할 수 있는 형식으로 변환합니다.\n\ntbl 및 pic과 함께 사용되는 troff 전처리기 도구 중 하나로, 기술 문서의 수식 표현에 사용됩니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-d xy", "description": "인라인 수식의 구분자를 지정합니다."},
+      {"flag": "-f fonts", "description": "수식에 사용할 폰트를 지정합니다."},
+      {"flag": "-s size", "description": "수식의 기본 글자 크기를 지정합니다."},
+      {"flag": "-p n", "description": "첨자의 크기를 n 포인트로 줄입니다."}
+    ],
+    "examples": [
+      {"title": "수식 처리", "command": "eqn document.ms | troff -ms", "explanation": "문서의 수식을 처리한 후 troff로 조판합니다."},
+      {"title": "tbl과 함께 사용", "command": "tbl doc.ms | eqn | troff -ms", "explanation": "표와 수식이 모두 포함된 문서를 처리합니다."},
+      {"title": "인라인 구분자 지정", "command": "eqn -d$$ document.ms | troff", "explanation": "$ 기호를 인라인 수식 구분자로 사용합니다."}
+    ],
+    "related_commands": ["troff", "nroff", "tbl", "pic", "groff"],
+    "common_errors": [
+      {"error": "eqn: syntax error", "cause": "수식 구문이 올바르지 않습니다.", "solution": "eqn 수식 구문(delim, define 등)을 확인하십시오."}
+    ],
+    "tips": "현대 문서 작성에서는 LaTeX가 더 널리 사용되지만, 레거시 UNIX 문서를 다룰 때 eqn/troff 파이프라인의 이해가 필요합니다.",
+    "see_also": ["troff(1)", "tbl(1)", "pic(1)", "nroff(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "expand",
+    "synopsis": "expand [-t tablist] [file ...]",
+    "description": "expand 명령은 파일 내의 탭 문자를 공백으로 변환하는 명령입니다. 기본적으로 탭 간격은 8칸이지만, -t 옵션으로 변경할 수 있습니다.\n\nunexpand 명령과 반대 기능을 수행합니다. 소스 코드의 들여쓰기 형식을 통일할 때 유용합니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-t tablist", "description": "탭 위치를 지정합니다. 콤마로 구분된 숫자 목록 또는 단일 숫자."}
+    ],
+    "examples": [
+      {"title": "탭을 공백으로 변환", "command": "expand file.c > file_spaces.c", "explanation": "C 소스 파일의 탭을 공백으로 변환합니다."},
+      {"title": "4칸 탭으로 변환", "command": "expand -t 4 script.py > script_fixed.py", "explanation": "4칸 간격으로 탭을 공백으로 변환합니다."},
+      {"title": "파이프에서 사용", "command": "cat config.conf | expand -t 2", "explanation": "설정 파일의 탭을 2칸 공백으로 변환하여 출력합니다."}
+    ],
+    "related_commands": ["unexpand", "pr", "fmt", "col"],
+    "common_errors": [
+      {"error": "expand: invalid tab size", "cause": "잘못된 탭 크기를 지정했습니다.", "solution": "양의 정수를 탭 크기로 지정하십시오."}
+    ],
+    "tips": "소스 코드 스타일 통일 시 expand -t 4로 모든 탭을 4칸 공백으로 변환한 후, 팀 코딩 표준에 맞출 수 있습니다.",
+    "see_also": ["unexpand(1)", "pr(1)", "fmt(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "fcheck",
+    "synopsis": "fcheck [-acdghilmnprsuvx] [filesystem]",
+    "description": "fcheck 명령은 파일 시스템의 무결성을 검사하는 유틸리티입니다. fsck보다 빠르게 기본적인 파일 시스템 일관성을 확인할 수 있습니다.\n\n이 명령은 주로 파일 변경 탐지와 보안 감사에 사용됩니다. 파일의 크기, 권한, 체크섬 등을 기록하고 비교하여 무단 변경을 감지합니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-a", "description": "모든 파일을 검사합니다."},
+      {"flag": "-c", "description": "새로운 기준(baseline) 데이터베이스를 생성합니다."},
+      {"flag": "-d", "description": "삭제된 파일을 보고합니다."},
+      {"flag": "-n", "description": "새로 추가된 파일을 보고합니다."},
+      {"flag": "-s", "description": "setuid/setgid 파일을 확인합니다."}
+    ],
+    "examples": [
+      {"title": "기준 데이터베이스 생성", "command": "fcheck -c /etc", "explanation": "/etc 디렉토리의 기준 데이터베이스를 생성합니다."},
+      {"title": "변경 파일 검사", "command": "fcheck /etc", "explanation": "/etc 디렉토리에서 기준 대비 변경된 파일을 보고합니다."},
+      {"title": "전체 시스템 검사", "command": "fcheck -a -d -n /", "explanation": "전체 파일 시스템에서 변경, 삭제, 추가된 파일을 모두 보고합니다."}
+    ],
+    "related_commands": ["fsck", "find", "stat", "md5sum"],
+    "common_errors": [
+      {"error": "fcheck: baseline not found", "cause": "기준 데이터베이스가 생성되지 않았습니다.", "solution": "먼저 -c 옵션으로 기준 데이터베이스를 생성하십시오."}
+    ],
+    "tips": "보안 감사를 위해 시스템 설치 직후 fcheck -c로 기준 데이터베이스를 만들고, 주기적으로 검사하여 무단 변경을 탐지하십시오.",
+    "see_also": ["fsck(1)", "find(1)", "stat(1)"],
+    "danger_level": "safe",
+    "requires_root": true
+  },
+  {
+    "name": "fchmod",
+    "synopsis": "fchmod mode fd",
+    "description": "fchmod는 파일 디스크립터를 통해 파일의 권한을 변경하는 시스템 호출 래퍼입니다. chmod와 동일한 기능을 수행하지만, 파일 이름 대신 열려 있는 파일 디스크립터를 사용합니다.\n\n프로그래밍 인터페이스로 주로 사용되며, 셸에서 직접 호출하는 경우는 드뭅니다. 파일이 이미 열려 있는 상태에서 권한을 변경할 때 경쟁 조건을 방지하는 데 유용합니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "mode", "description": "설정할 파일 권한 모드입니다."},
+      {"flag": "fd", "description": "파일 디스크립터 번호입니다."}
+    ],
+    "examples": [
+      {"title": "프로그래밍에서 사용", "command": "# C 프로그램 내에서: fchmod(fd, 0644)", "explanation": "열려 있는 파일 디스크립터의 권한을 644로 변경합니다."},
+      {"title": "스크립트 내 간접 사용", "command": "exec 3>tmpfile && chmod 600 /proc/self/fd/3", "explanation": "파일 디스크립터 3에 연결된 파일의 권한을 변경합니다."},
+      {"title": "보안 파일 생성", "command": "# 파일을 생성하고 즉시 권한 제한: open() + fchmod(fd, 0600)", "explanation": "파일 생성과 동시에 권한을 제한하여 경쟁 조건을 방지합니다."}
+    ],
+    "related_commands": ["chmod", "fchown", "open", "stat"],
+    "common_errors": [
+      {"error": "fchmod: Bad file descriptor", "cause": "유효하지 않은 파일 디스크립터입니다.", "solution": "올바르게 열린 파일 디스크립터를 사용하십시오."},
+      {"error": "fchmod: Operation not permitted", "cause": "파일 소유자가 아니거나 권한이 부족합니다.", "solution": "파일 소유자이거나 root 권한으로 실행하십시오."}
+    ],
+    "tips": "보안이 중요한 파일을 생성할 때는 open() 후 즉시 fchmod()로 권한을 제한하면, chmod와 달리 TOCTOU(Time of Check to Time of Use) 경쟁 조건을 방지할 수 있습니다.",
+    "see_also": ["chmod(1)", "fchown(2)", "open(2)"],
+    "danger_level": "caution",
+    "requires_root": false
+  },
+  {
+    "name": "fchown",
+    "synopsis": "fchown owner[:group] fd",
+    "description": "fchown은 파일 디스크립터를 통해 파일의 소유자와 그룹을 변경하는 시스템 호출 래퍼입니다. chown과 동일한 기능을 수행하지만, 파일 이름 대신 파일 디스크립터를 사용합니다.\n\n프로그래밍 인터페이스로 주로 사용되며, 이미 열린 파일에 대해 안전하게 소유권을 변경할 수 있습니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "owner", "description": "설정할 소유자 UID입니다."},
+      {"flag": "group", "description": "설정할 그룹 GID입니다."},
+      {"flag": "fd", "description": "파일 디스크립터 번호입니다."}
+    ],
+    "examples": [
+      {"title": "프로그래밍에서 사용", "command": "# C: fchown(fd, 0, 0)  // root:root로 변경", "explanation": "열려 있는 파일의 소유자를 root:root로 변경합니다."},
+      {"title": "소유자 변경", "command": "# C: fchown(fd, uid, gid)", "explanation": "파일 디스크립터를 통해 소유자와 그룹을 동시에 변경합니다."},
+      {"title": "그룹만 변경", "command": "# C: fchown(fd, -1, new_gid)", "explanation": "소유자는 변경하지 않고 그룹만 변경합니다."}
+    ],
+    "related_commands": ["chown", "fchmod", "open", "stat"],
+    "common_errors": [
+      {"error": "fchown: Operation not permitted", "cause": "root 권한이 없습니다.", "solution": "root 사용자로 실행하십시오."},
+      {"error": "fchown: Bad file descriptor", "cause": "유효하지 않은 파일 디스크립터입니다.", "solution": "올바르게 열린 파일 디스크립터를 사용하십시오."}
+    ],
+    "tips": "fchown은 주로 C/C++ 프로그래밍에서 사용됩니다. 셸에서 소유권 변경이 필요한 경우 chown 명령을 사용하십시오.",
+    "see_also": ["chown(1)", "fchmod(2)", "open(2)"],
+    "danger_level": "caution",
+    "requires_root": true
+  },
+  {
+    "name": "ff",
+    "synopsis": "ff [-IlsuV] [-p prefix] filesystem",
+    "description": "ff 명령은 파일 시스템에서 파일 이름과 inode 번호를 나열하는 명령입니다. 파일 시스템을 직접 읽어 파일 정보를 추출하므로, 파일 시스템이 마운트되지 않은 상태에서도 사용할 수 있습니다.\n\nncheck와 유사한 기능을 제공하며, 파일 시스템 복구 시 특정 inode에 해당하는 파일을 찾는 데 유용합니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-I", "description": "inode 번호별로 정렬하여 출력합니다."},
+      {"flag": "-l", "description": "상세 정보(크기, 날짜 등)를 함께 출력합니다."},
+      {"flag": "-s", "description": "파일 크기를 표시합니다."},
+      {"flag": "-u", "description": "소유자 정보를 표시합니다."},
+      {"flag": "-p prefix", "description": "파일명에 추가할 접두사를 지정합니다."}
+    ],
+    "examples": [
+      {"title": "파일 목록 조회", "command": "ff /dev/hd4", "explanation": "/dev/hd4 파일 시스템의 모든 파일과 inode 번호를 나열합니다."},
+      {"title": "상세 정보 출력", "command": "ff -l -s /dev/lv_data", "explanation": "파일 크기와 상세 정보를 함께 출력합니다."},
+      {"title": "접두사 지정", "command": "ff -p /data /dev/lv_data", "explanation": "/data 접두사를 붙여 완전한 경로를 표시합니다."}
+    ],
+    "related_commands": ["ncheck", "find", "ls", "istat"],
+    "common_errors": [
+      {"error": "ff: cannot open device", "cause": "장치 파일에 접근할 수 없습니다.", "solution": "올바른 장치 경로를 사용하고, root 권한으로 실행하십시오."}
+    ],
+    "tips": "fsck에서 발견된 inode 번호에 해당하는 파일을 찾을 때 ff 명령이 유용합니다. ncheck와 함께 사용하면 파일 시스템 복구에 도움이 됩니다.",
+    "see_also": ["ncheck(1)", "find(1)", "istat(1)"],
+    "danger_level": "safe",
+    "requires_root": true
+  },
+  {
+    "name": "fformat",
+    "synopsis": "fformat [-d device] [-n tracks]",
+    "description": "fformat 명령은 디스켓(플로피 디스크)을 포맷하는 명령입니다. 저수준 포맷을 수행하여 디스켓을 초기화합니다.\n\n현대 시스템에서는 거의 사용되지 않는 레거시 명령입니다. 디스켓 드라이브가 장착된 구형 AIX 시스템에서만 의미가 있습니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-d device", "description": "포맷할 디스켓 장치를 지정합니다."},
+      {"flag": "-n tracks", "description": "포맷할 트랙 수를 지정합니다."}
+    ],
+    "examples": [
+      {"title": "디스켓 포맷", "command": "fformat -d /dev/fd0", "explanation": "첫 번째 플로피 드라이브의 디스켓을 포맷합니다."},
+      {"title": "트랙 수 지정", "command": "fformat -d /dev/fd0 -n 80", "explanation": "80트랙으로 디스켓을 포맷합니다."},
+      {"title": "기본 포맷", "command": "fformat", "explanation": "기본 장치의 디스켓을 기본 설정으로 포맷합니다."}
+    ],
+    "related_commands": ["mkfs", "fdformat", "format"],
+    "common_errors": [
+      {"error": "fformat: device not found", "cause": "디스켓 드라이브가 없거나 장치 파일이 존재하지 않습니다.", "solution": "디스켓 드라이브가 장착되어 있는지 확인하십시오."}
+    ],
+    "tips": "현대 시스템에서는 USB 드라이브가 디스켓을 대체했으므로, 이 명령은 레거시 호환성을 위해서만 존재합니다.",
+    "see_also": ["mkfs(1)", "format(1)"],
+    "danger_level": "dangerous",
+    "requires_root": true
+  },
+  {
+    "name": "fget",
+    "synopsis": "fget [-o options] source destination",
+    "description": "fget 명령은 원격 시스템에서 파일을 가져오는 명령입니다. FTP와 유사하지만, 자동화된 파일 전송에 적합하도록 설계되었습니다.\n\n주로 스크립트에서 원격 파일 전송을 자동화할 때 사용됩니다. fput 명령과 쌍을 이루어 사용됩니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-o options", "description": "전송 옵션을 지정합니다."}
+    ],
+    "examples": [
+      {"title": "파일 가져오기", "command": "fget remote:/data/file.txt /local/file.txt", "explanation": "원격 시스템에서 파일을 로컬로 복사합니다."},
+      {"title": "옵션 지정 전송", "command": "fget -o binary remote:/data/archive.tar /backup/archive.tar", "explanation": "바이너리 모드로 원격 파일을 전송합니다."},
+      {"title": "자동화 스크립트에서 사용", "command": "fget server1:/logs/app.log /tmp/app.log", "explanation": "서버에서 로그 파일을 자동으로 가져옵니다."}
+    ],
+    "related_commands": ["fput", "ftp", "scp", "rcp"],
+    "common_errors": [
+      {"error": "fget: connection refused", "cause": "원격 시스템에 연결할 수 없습니다.", "solution": "네트워크 연결과 원격 시스템의 서비스 상태를 확인하십시오."},
+      {"error": "fget: file not found", "cause": "원격 파일이 존재하지 않습니다.", "solution": "원격 파일 경로를 확인하십시오."}
+    ],
+    "tips": "보안이 중요한 환경에서는 fget/fput 대신 scp나 sftp를 사용하는 것이 좋습니다. fget은 암호화되지 않은 전송을 수행할 수 있습니다.",
+    "see_also": ["fput(1)", "ftp(1)", "scp(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "file",
+    "synopsis": "file [-bchikLNnprsvz] [-f namefile] [-m magicfiles] file ...",
+    "description": "file 명령은 파일의 유형을 판별하여 표시하는 명령입니다. 파일 내용의 매직 넘버, 헤더, 패턴 등을 분석하여 텍스트, 바이너리, 스크립트, 압축 파일 등의 유형을 식별합니다.\n\n파일 확장자가 없거나 올바르지 않은 경우에도 실제 내용을 기반으로 파일 유형을 정확하게 판별할 수 있어, 알 수 없는 파일을 다룰 때 매우 유용합니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-b", "description": "파일명을 출력하지 않고 유형만 표시합니다."},
+      {"flag": "-i", "description": "MIME 타입을 출력합니다."},
+      {"flag": "-L", "description": "심볼릭 링크를 따라갑니다."},
+      {"flag": "-z", "description": "압축 파일 내부도 검사합니다."},
+      {"flag": "-f namefile", "description": "검사할 파일 목록이 있는 파일을 지정합니다."}
+    ],
+    "examples": [
+      {"title": "파일 유형 확인", "command": "file /usr/bin/ls", "explanation": "/usr/bin/ls의 파일 유형(실행 파일, 아키텍처 등)을 표시합니다."},
+      {"title": "MIME 타입 확인", "command": "file -i document.pdf", "explanation": "PDF 파일의 MIME 타입을 출력합니다."},
+      {"title": "여러 파일 확인", "command": "file /tmp/*", "explanation": "/tmp 디렉토리의 모든 파일 유형을 표시합니다."}
+    ],
+    "related_commands": ["ls", "stat", "od", "strings"],
+    "common_errors": [
+      {"error": "file: cannot open 'filename'", "cause": "파일에 접근할 수 없습니다.", "solution": "파일 경로와 읽기 권한을 확인하십시오."}
+    ],
+    "tips": "알 수 없는 파일을 받았을 때 반드시 file 명령으로 유형을 먼저 확인하십시오. 확장자를 신뢰하지 말고 실제 내용을 확인하는 것이 보안 측면에서 중요합니다.",
+    "see_also": ["ls(1)", "stat(1)", "od(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "filemon",
+    "synopsis": "filemon [-o outfile] [-O options] [-u] [-v]",
+    "description": "filemon 명령은 파일 시스템 I/O 활동을 모니터링하는 성능 분석 도구입니다. 프로세스별, 파일별, 논리 볼륨별 I/O 패턴을 실시간으로 추적합니다.\n\nI/O 병목 현상을 식별하고 성능 튜닝의 근거 데이터를 수집하는 데 사용됩니다. trace 서브시스템을 기반으로 동작합니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-o outfile", "description": "결과를 파일로 저장합니다."},
+      {"flag": "-O options", "description": "모니터링 옵션을 지정합니다 (lf, pf, vm 등)."},
+      {"flag": "-u", "description": "추적을 종료하고 보고서를 생성합니다."},
+      {"flag": "-v", "description": "상세 모드로 출력합니다."}
+    ],
+    "examples": [
+      {"title": "I/O 모니터링 시작", "command": "filemon -o /tmp/filemon.out -O lf; sleep 30; trcstop", "explanation": "30초간 논리 파일 I/O를 모니터링합니다."},
+      {"title": "상세 모니터링", "command": "filemon -v -o /tmp/io_detail.out -O all", "explanation": "모든 유형의 I/O를 상세하게 모니터링합니다."},
+      {"title": "보고서 생성", "command": "filemon -u -o /tmp/report.out", "explanation": "추적을 종료하고 분석 보고서를 생성합니다."}
+    ],
+    "related_commands": ["fileplace", "iostat", "vmstat", "trace"],
+    "common_errors": [
+      {"error": "filemon: trace already active", "cause": "다른 trace 세션이 이미 실행 중입니다.", "solution": "trcstop으로 기존 trace를 종료한 후 다시 시도하십시오."},
+      {"error": "filemon: permission denied", "cause": "root 권한이 없습니다.", "solution": "root 사용자로 실행하십시오."}
+    ],
+    "tips": "filemon은 성능에 약간의 오버헤드를 추가하므로, 프로덕션 환경에서는 짧은 시간만 실행하십시오. 결과 분석 시 가장 많은 I/O를 발생시키는 파일과 프로세스를 우선 확인하십시오.",
+    "see_also": ["fileplace(1)", "iostat(1)", "trace(1)"],
+    "danger_level": "safe",
+    "requires_root": true
+  },
+  {
+    "name": "fileplace",
+    "synopsis": "fileplace [-cilpsvx] file",
+    "description": "fileplace 명령은 파일이 디스크에 물리적으로 어떻게 배치되어 있는지를 보여주는 명령입니다. 파일의 물리적 블록 위치, 단편화 상태, 연속 할당 정도 등을 확인할 수 있습니다.\n\n파일 I/O 성능 분석과 단편화 확인에 유용합니다. 특히 대용량 데이터베이스 파일이나 로그 파일의 물리적 배치를 확인할 때 사용됩니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-c", "description": "단편화 통계를 표시합니다."},
+      {"flag": "-i", "description": "inode 정보를 표시합니다."},
+      {"flag": "-l", "description": "논리 블록 주소를 표시합니다."},
+      {"flag": "-p", "description": "물리 블록 주소를 표시합니다."},
+      {"flag": "-v", "description": "상세 정보를 표시합니다."}
+    ],
+    "examples": [
+      {"title": "파일 배치 확인", "command": "fileplace -p /data/database.dbf", "explanation": "데이터베이스 파일의 물리적 블록 배치를 확인합니다."},
+      {"title": "단편화 통계", "command": "fileplace -c /var/log/syslog", "explanation": "로그 파일의 단편화 상태를 확인합니다."},
+      {"title": "상세 분석", "command": "fileplace -cipv /data/largefile", "explanation": "대용량 파일의 inode, 물리적 배치, 단편화 정보를 모두 표시합니다."}
+    ],
+    "related_commands": ["filemon", "defrag", "defragfs", "istat"],
+    "common_errors": [
+      {"error": "fileplace: cannot open file", "cause": "파일에 접근할 수 없거나 존재하지 않습니다.", "solution": "파일 경로와 권한을 확인하십시오."}
+    ],
+    "tips": "I/O 성능이 느린 파일은 fileplace -c로 단편화를 확인하십시오. 단편화가 심하면 defragfs로 조각 모음을 수행하여 성능을 개선할 수 있습니다.",
+    "see_also": ["filemon(1)", "defragfs(1)", "istat(1)"],
+    "danger_level": "safe",
+    "requires_root": true
+  },
+  {
+    "name": "find",
+    "synopsis": "find path ... [expression]",
+    "description": "find 명령은 디렉토리 트리에서 조건에 맞는 파일을 검색하는 강력한 명령입니다. 파일명, 유형, 크기, 날짜, 권한 등 다양한 조건으로 파일을 찾을 수 있습니다.\n\n검색 결과에 대해 명령을 실행하는 -exec 옵션을 지원하여, 검색과 작업을 하나의 명령으로 수행할 수 있습니다. 시스템 관리에서 가장 많이 사용되는 명령 중 하나입니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-name pattern", "description": "파일 이름 패턴으로 검색합니다."},
+      {"flag": "-type f|d|l", "description": "파일 유형으로 검색합니다 (f=파일, d=디렉토리, l=링크)."},
+      {"flag": "-size [+|-]n", "description": "파일 크기로 검색합니다."},
+      {"flag": "-mtime [+|-]n", "description": "수정 시간으로 검색합니다 (n일 전)."},
+      {"flag": "-user username", "description": "소유자로 검색합니다."},
+      {"flag": "-perm mode", "description": "파일 권한으로 검색합니다."},
+      {"flag": "-exec cmd {} \\;", "description": "찾은 파일에 대해 명령을 실행합니다."}
+    ],
+    "examples": [
+      {"title": "이름으로 검색", "command": "find /data -name '*.log'", "explanation": "/data 아래에서 .log 확장자 파일을 모두 찾습니다."},
+      {"title": "오래된 파일 찾기", "command": "find /tmp -mtime +30 -type f", "explanation": "30일 이상 된 파일을 /tmp에서 찾습니다."},
+      {"title": "큰 파일 찾기 및 목록화", "command": "find / -size +100M -type f -exec ls -lh {} \\;", "explanation": "100MB 이상의 파일을 찾아 상세 정보를 표시합니다."}
+    ],
+    "related_commands": ["xargs", "locate", "ls", "grep"],
+    "common_errors": [
+      {"error": "find: bad option", "cause": "올바르지 않은 옵션이나 표현식을 사용했습니다.", "solution": "find 표현식 구문을 확인하십시오."},
+      {"error": "find: permission denied", "cause": "일부 디렉토리에 접근 권한이 없습니다.", "solution": "root로 실행하거나, 2>/dev/null로 오류를 숨기십시오."}
+    ],
+    "tips": "find + xargs 조합은 대량 파일 처리에 가장 효율적입니다: find /data -name '*.tmp' | xargs rm. -exec보다 xargs가 성능이 좋습니다.",
+    "see_also": ["xargs(1)", "locate(1)", "ls(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "finfo",
+    "synopsis": "finfo [-acdglmoprstux] file ...",
+    "description": "finfo 명령은 파일의 상세 정보를 표시하는 명령입니다. ls -l보다 더 자세한 파일 메타데이터를 제공하며, ACL, 확장 속성, inode 정보 등을 확인할 수 있습니다.\n\n파일 시스템 문제 해결이나 보안 감사 시 파일의 완전한 메타데이터를 확인하는 데 유용합니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-a", "description": "ACL 정보를 표시합니다."},
+      {"flag": "-c", "description": "상태 변경 시간을 표시합니다."},
+      {"flag": "-l", "description": "상세 정보를 표시합니다."},
+      {"flag": "-m", "description": "수정 시간을 표시합니다."},
+      {"flag": "-s", "description": "파일 크기를 표시합니다."}
+    ],
+    "examples": [
+      {"title": "파일 정보 조회", "command": "finfo /data/important.txt", "explanation": "파일의 기본 메타데이터를 표시합니다."},
+      {"title": "ACL 정보 포함", "command": "finfo -a /data/secure_file", "explanation": "파일의 ACL 정보를 포함하여 표시합니다."},
+      {"title": "전체 정보", "command": "finfo -acms /etc/passwd", "explanation": "/etc/passwd의 모든 시간 정보와 크기를 표시합니다."}
+    ],
+    "related_commands": ["stat", "ls", "istat", "aclget"],
+    "common_errors": [
+      {"error": "finfo: file not found", "cause": "파일이 존재하지 않습니다.", "solution": "파일 경로를 확인하십시오."}
+    ],
+    "tips": "보안 감사 시 finfo -a로 ACL 설정을 확인하고, 비정상적인 권한이 설정되어 있는지 검토하십시오.",
+    "see_also": ["stat(1)", "ls(1)", "istat(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "fmt",
+    "synopsis": "fmt [-cstu] [-w width] [-p prefix] [file ...]",
+    "description": "fmt 명령은 텍스트 파일의 줄을 지정된 너비로 재포맷하는 명령입니다. 긴 줄을 적절한 위치에서 나누고, 짧은 줄을 결합하여 가독성 있는 텍스트를 만듭니다.\n\n이메일 본문이나 문서의 줄 길이를 통일할 때 유용합니다. 기본 줄 너비는 72자입니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-c", "description": "들여쓰기 패턴을 유지합니다."},
+      {"flag": "-s", "description": "긴 줄만 분할하고 짧은 줄은 결합하지 않습니다."},
+      {"flag": "-t", "description": "단락의 첫 줄 들여쓰기를 유지합니다."},
+      {"flag": "-w width", "description": "줄 너비를 지정합니다 (기본값: 72)."},
+      {"flag": "-p prefix", "description": "지정된 접두사가 있는 줄만 포맷합니다."}
+    ],
+    "examples": [
+      {"title": "줄 길이 통일", "command": "fmt -w 80 document.txt", "explanation": "문서의 줄 길이를 80자로 재포맷합니다."},
+      {"title": "긴 줄만 분할", "command": "fmt -s -w 120 logfile.txt", "explanation": "120자 이상의 줄만 분할하고, 짧은 줄은 그대로 유지합니다."},
+      {"title": "이메일 포맷", "command": "fmt -w 72 email_draft.txt", "explanation": "이메일 본문을 표준 72자 너비로 포맷합니다."}
+    ],
+    "related_commands": ["fold", "pr", "col", "expand"],
+    "common_errors": [
+      {"error": "fmt: invalid width", "cause": "잘못된 너비 값을 지정했습니다.", "solution": "양의 정수를 너비로 지정하십시오."}
+    ],
+    "tips": "fmt -s는 코드나 로그 파일에 유용합니다. 줄을 결합하지 않고 긴 줄만 분할하므로, 코드 구조를 보존하면서 줄 길이만 제한할 수 있습니다.",
+    "see_also": ["fold(1)", "pr(1)", "col(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "fold",
+    "synopsis": "fold [-bs] [-w width] [file ...]",
+    "description": "fold 명령은 긴 줄을 지정된 너비에서 강제로 줄 바꿈하는 명령입니다. fmt와 달리 단어 경계를 무시하고 정확한 위치에서 줄을 나눕니다.\n\n고정 폭 출력이 필요할 때나, 터미널 너비에 맞게 긴 줄을 잘라야 할 때 사용됩니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-b", "description": "바이트 단위로 너비를 계산합니다 (멀티바이트 문자 지원)."},
+      {"flag": "-s", "description": "단어 경계(공백)에서 줄을 나눕니다."},
+      {"flag": "-w width", "description": "줄 너비를 지정합니다 (기본값: 80)."}
+    ],
+    "examples": [
+      {"title": "80자로 줄 바꿈", "command": "fold -w 80 longlines.txt", "explanation": "80자마다 강제 줄 바꿈을 적용합니다."},
+      {"title": "단어 경계에서 줄 바꿈", "command": "fold -s -w 60 document.txt", "explanation": "60자 이내에서 공백을 기준으로 줄을 나눕니다."},
+      {"title": "파이프에서 사용", "command": "cat /var/log/syslog | fold -w 120", "explanation": "로그 파일의 긴 줄을 120자로 잘라서 출력합니다."}
+    ],
+    "related_commands": ["fmt", "pr", "cut", "col"],
+    "common_errors": [
+      {"error": "fold: invalid number of columns", "cause": "잘못된 너비 값을 지정했습니다.", "solution": "양의 정수를 너비로 지정하십시오."}
+    ],
+    "tips": "fold -s를 사용하면 단어 중간에서 줄이 나뉘는 것을 방지할 수 있습니다. 텍스트 포맷에는 fmt가 더 적합하고, fold는 바이너리 데이터나 고정 폭 필드에 적합합니다.",
+    "see_also": ["fmt(1)", "pr(1)", "cut(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "fput",
+    "synopsis": "fput [-o options] source destination",
+    "description": "fput 명령은 로컬 파일을 원격 시스템으로 전송하는 명령입니다. fget 명령의 반대 기능으로, 자동화된 파일 배포에 적합합니다.\n\nFTP 기반 전송을 수행하며, 스크립트에서 원격 파일 배포를 자동화할 때 사용됩니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-o options", "description": "전송 옵션을 지정합니다 (binary, ascii 등)."}
+    ],
+    "examples": [
+      {"title": "파일 전송", "command": "fput /local/data.txt remote:/data/data.txt", "explanation": "로컬 파일을 원격 시스템으로 전송합니다."},
+      {"title": "바이너리 전송", "command": "fput -o binary /local/app.tar remote:/install/app.tar", "explanation": "바이너리 모드로 파일을 전송합니다."},
+      {"title": "로그 배포", "command": "fput /var/log/report.txt backup_server:/logs/report.txt", "explanation": "로그 파일을 백업 서버로 전송합니다."}
+    ],
+    "related_commands": ["fget", "ftp", "scp", "rcp"],
+    "common_errors": [
+      {"error": "fput: connection refused", "cause": "원격 시스템에 연결할 수 없습니다.", "solution": "네트워크 연결과 원격 서비스 상태를 확인하십시오."},
+      {"error": "fput: permission denied on remote", "cause": "원격 시스템에서 쓰기 권한이 없습니다.", "solution": "원격 시스템의 대상 디렉토리 권한을 확인하십시오."}
+    ],
+    "tips": "보안이 중요한 환경에서는 fput 대신 scp나 sftp를 사용하십시오. fput은 비암호화 전송을 수행합니다.",
+    "see_also": ["fget(1)", "ftp(1)", "scp(1)"],
+    "danger_level": "caution",
+    "requires_root": false
+  },
+  {
+    "name": "fsck",
+    "synopsis": "fsck [-fynpv] [-t fstype] [filesystem ...]",
+    "description": "fsck 명령은 파일 시스템의 일관성을 검사하고 복구하는 중요한 시스템 관리 명령입니다. 슈퍼블록, inode, 블록 할당, 디렉토리 구조 등을 검증하고 발견된 오류를 수정합니다.\n\n비정상 종료나 전원 장애 후에 파일 시스템 무결성을 확인하기 위해 실행합니다. 반드시 파일 시스템을 언마운트한 상태에서 실행해야 하며, 마운트된 상태에서 실행하면 데이터 손상이 발생할 수 있습니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-f", "description": "강제 검사를 수행합니다 (clean 상태여도)."},
+      {"flag": "-y", "description": "모든 복구 질문에 자동으로 yes로 응답합니다."},
+      {"flag": "-n", "description": "수정 없이 검사만 수행합니다."},
+      {"flag": "-p", "description": "안전한 복구만 자동으로 수행합니다."},
+      {"flag": "-v", "description": "상세 모드로 검사 과정을 표시합니다."},
+      {"flag": "-t fstype", "description": "파일 시스템 유형을 지정합니다."}
+    ],
+    "examples": [
+      {"title": "파일 시스템 검사", "command": "fsck /dev/hd4", "explanation": "/dev/hd4 파일 시스템의 일관성을 검사합니다."},
+      {"title": "자동 복구", "command": "fsck -y /dev/lv_data", "explanation": "발견된 모든 오류를 자동으로 복구합니다."},
+      {"title": "읽기 전용 검사", "command": "fsck -n /dev/hd1", "explanation": "파일 시스템을 수정하지 않고 검사만 수행합니다."}
+    ],
+    "related_commands": ["dfsck", "fsdb", "mount", "umount", "logredo"],
+    "common_errors": [
+      {"error": "fsck: filesystem is mounted", "cause": "마운트된 파일 시스템에서 fsck를 실행했습니다.", "solution": "반드시 umount로 파일 시스템을 언마운트한 후 실행하십시오."},
+      {"error": "fsck: CANNOT FIX FILESYSTEM", "cause": "심각한 파일 시스템 손상이 발견되었습니다.", "solution": "백업에서 복원하거나, fsdb를 사용한 수동 복구를 시도하십시오."}
+    ],
+    "tips": "fsck -n으로 먼저 읽기 전용 검사를 수행하여 문제의 범위를 파악한 후, fsck -y로 자동 복구하십시오. 마운트된 파일 시스템에서는 절대 fsck를 실행하지 마십시오.",
+    "see_also": ["dfsck(1)", "fsdb(1)", "mount(1)", "umount(1)"],
+    "danger_level": "dangerous",
+    "requires_root": true
+  },
+  {
+    "name": "fscklog",
+    "synopsis": "fscklog [-d device] [-f logfile]",
+    "description": "fscklog 명령은 fsck 실행 결과 로그를 조회하는 명령입니다. 이전 fsck 검사에서 발견된 오류와 수행된 복구 작업의 이력을 확인할 수 있습니다.\n\n파일 시스템 문제의 이력을 추적하고, 반복적인 오류 패턴을 식별하는 데 유용합니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-d device", "description": "특정 장치의 fsck 로그를 조회합니다."},
+      {"flag": "-f logfile", "description": "조회할 로그 파일을 지정합니다."}
+    ],
+    "examples": [
+      {"title": "fsck 로그 조회", "command": "fscklog -d /dev/hd4", "explanation": "/dev/hd4의 최근 fsck 로그를 표시합니다."},
+      {"title": "특정 로그 파일 조회", "command": "fscklog -f /var/adm/ras/fsck.log", "explanation": "지정된 fsck 로그 파일의 내용을 표시합니다."},
+      {"title": "모든 fsck 로그", "command": "fscklog", "explanation": "시스템의 모든 fsck 로그를 표시합니다."}
+    ],
+    "related_commands": ["fsck", "errpt", "syslog"],
+    "common_errors": [
+      {"error": "fscklog: no log entries found", "cause": "fsck가 한 번도 실행되지 않았거나 로그가 비어 있습니다.", "solution": "fsck를 먼저 실행하거나, 다른 장치를 지정하십시오."}
+    ],
+    "tips": "정기적으로 fscklog를 확인하여 반복적인 파일 시스템 오류가 있는지 모니터링하십시오. 반복 오류는 디스크 하드웨어 문제의 징후일 수 있습니다.",
+    "see_also": ["fsck(1)", "errpt(1)"],
+    "danger_level": "safe",
+    "requires_root": true
+  },
+  {
+    "name": "fscr",
+    "synopsis": "fscr file",
+    "description": "fscr 명령은 파일 스크린(file screen) 유틸리티로, 파일 내용을 화면 단위로 표시하는 간단한 페이저입니다. more 명령의 기본적인 기능을 제공합니다.\n\n일반적으로 more나 less가 더 많은 기능을 제공하므로, 이들 명령이 없는 최소 환경에서 사용됩니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [],
+    "examples": [
+      {"title": "파일 보기", "command": "fscr /etc/hosts", "explanation": "/etc/hosts 파일을 화면 단위로 표시합니다."},
+      {"title": "로그 파일 조회", "command": "fscr /var/log/syslog", "explanation": "시스템 로그를 화면 단위로 조회합니다."},
+      {"title": "파이프에서 사용", "command": "ls -la /etc | fscr", "explanation": "ls 출력을 화면 단위로 표시합니다."}
+    ],
+    "related_commands": ["more", "less", "cat", "head"],
+    "common_errors": [
+      {"error": "fscr: file not found", "cause": "지정한 파일이 존재하지 않습니다.", "solution": "파일 경로를 확인하십시오."}
+    ],
+    "tips": "일반적으로 less 또는 more 명령이 더 많은 기능(검색, 역방향 스크롤 등)을 제공하므로, 가능하면 이들을 사용하십시오.",
+    "see_also": ["more(1)", "less(1)", "cat(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "fsdb",
+    "synopsis": "fsdb [-F fstype] filesystem",
+    "description": "fsdb 명령은 파일 시스템 디버거로, 파일 시스템의 내부 구조를 직접 검사하고 수정할 수 있는 저수준 도구입니다. inode, 슈퍼블록, 데이터 블록 등을 직접 조작할 수 있습니다.\n\nfsck로 복구할 수 없는 심각한 파일 시스템 손상을 수동으로 복구할 때 사용합니다. 매우 전문적인 지식이 필요하며, 잘못 사용하면 파일 시스템을 완전히 파괴할 수 있습니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-F fstype", "description": "파일 시스템 유형을 지정합니다 (jfs, jfs2 등)."}
+    ],
+    "examples": [
+      {"title": "파일 시스템 디버깅", "command": "fsdb /dev/lv_data", "explanation": "lv_data 파일 시스템의 내부 구조를 대화형으로 검사합니다."},
+      {"title": "JFS2 지정", "command": "fsdb -F jfs2 /dev/hd4", "explanation": "JFS2 파일 시스템으로 지정하여 디버거를 실행합니다."},
+      {"title": "inode 검사", "command": "fsdb /dev/hd1  # 내부에서: 512i 입력", "explanation": "파일 시스템 내에서 inode 512의 정보를 확인합니다."}
+    ],
+    "related_commands": ["fsck", "ff", "ncheck", "istat"],
+    "common_errors": [
+      {"error": "fsdb: cannot open device", "cause": "장치에 접근할 수 없습니다.", "solution": "파일 시스템을 언마운트하고, root 권한으로 실행하십시오."},
+      {"error": "fsdb: filesystem is mounted", "cause": "마운트된 파일 시스템에서 실행했습니다.", "solution": "반드시 언마운트 후 실행하십시오."}
+    ],
+    "tips": "fsdb는 최후의 수단으로만 사용하십시오. 사용 전에 반드시 dd로 파일 시스템 이미지를 백업하고, 변경 사항을 기록해 두십시오. 전문가가 아니면 사용하지 않는 것이 좋습니다.",
+    "see_also": ["fsck(1)", "ff(1)", "ncheck(1)"],
+    "danger_level": "dangerous",
+    "requires_root": true
+  },
+  {
+    "name": "fuser",
+    "synopsis": "fuser [-cdfkmuv] [-signal] file|filesystem ...",
+    "description": "fuser 명령은 파일이나 파일 시스템을 사용 중인 프로세스를 식별하는 명령입니다. 특정 파일을 열고 있거나, 파일 시스템을 마운트 포인트로 사용하는 프로세스의 PID를 표시합니다.\n\n파일 시스템을 언마운트할 수 없을 때 원인이 되는 프로세스를 찾는 데 필수적입니다. -k 옵션으로 사용 중인 프로세스를 강제 종료할 수도 있습니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-c", "description": "마운트 포인트를 포함하여 파일 시스템 전체를 검색합니다."},
+      {"flag": "-f", "description": "열려 있는 파일만 검색합니다."},
+      {"flag": "-k", "description": "사용 중인 프로세스에 SIGKILL을 보냅니다."},
+      {"flag": "-m", "description": "파일이 있는 파일 시스템의 모든 프로세스를 표시합니다."},
+      {"flag": "-u", "description": "프로세스 소유자의 사용자 이름을 표시합니다."},
+      {"flag": "-v", "description": "상세 모드로 프로세스 정보를 표시합니다."}
+    ],
+    "examples": [
+      {"title": "파일 사용 프로세스 확인", "command": "fuser -v /data/database.db", "explanation": "database.db를 사용 중인 프로세스의 상세 정보를 표시합니다."},
+      {"title": "파일 시스템 사용자 확인", "command": "fuser -cu /data", "explanation": "/data 파일 시스템을 사용 중인 모든 프로세스와 사용자를 표시합니다."},
+      {"title": "사용 프로세스 강제 종료", "command": "fuser -ck /data", "explanation": "/data를 사용 중인 모든 프로세스를 강제 종료합니다."}
+    ],
+    "related_commands": ["lsof", "ps", "kill", "umount"],
+    "common_errors": [
+      {"error": "fuser: no process found", "cause": "해당 파일이나 파일 시스템을 사용 중인 프로세스가 없습니다.", "solution": "이것은 정상적인 결과로, 해당 자원이 사용되고 있지 않음을 의미합니다."}
+    ],
+    "tips": "umount가 'device busy'로 실패할 때 fuser -cv /filesystem으로 원인 프로세스를 찾으십시오. -k 옵션은 프로세스를 강제 종료하므로 주의해서 사용하십시오.",
+    "see_also": ["lsof(1)", "ps(1)", "kill(1)", "umount(1)"],
+    "danger_level": "caution",
+    "requires_root": false
+  },
+  {
+    "name": "getacl",
+    "synopsis": "getacl [-dR] file ...",
+    "description": "getacl 명령은 파일의 POSIX ACL(액세스 제어 목록)을 조회하는 명령입니다. aclget과 유사한 기능을 제공하며, POSIX 호환 형식으로 ACL을 출력합니다.\n\nNFS4 ACL과 POSIX ACL을 구분하여 조회할 수 있으며, 디렉토리의 기본 ACL도 확인할 수 있습니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-d", "description": "디렉토리의 기본 ACL을 표시합니다."},
+      {"flag": "-R", "description": "재귀적으로 모든 파일의 ACL을 표시합니다."}
+    ],
+    "examples": [
+      {"title": "ACL 조회", "command": "getacl /data/shared_file", "explanation": "파일의 현재 ACL을 표시합니다."},
+      {"title": "기본 ACL 조회", "command": "getacl -d /data/shared_dir", "explanation": "디렉토리의 기본 ACL(새 파일에 상속되는 ACL)을 표시합니다."},
+      {"title": "재귀적 ACL 조회", "command": "getacl -R /data/project", "explanation": "프로젝트 디렉토리의 모든 파일 ACL을 재귀적으로 표시합니다."}
+    ],
+    "related_commands": ["setacl", "aclget", "aclput", "chmod"],
+    "common_errors": [
+      {"error": "getacl: file not found", "cause": "파일이 존재하지 않습니다.", "solution": "파일 경로를 확인하십시오."},
+      {"error": "getacl: Operation not supported", "cause": "파일 시스템이 ACL을 지원하지 않습니다.", "solution": "JFS2 파일 시스템에서 ACL이 활성화되어 있는지 확인하십시오."}
+    ],
+    "tips": "getacl -R로 디렉토리 전체의 ACL을 파일로 리다이렉트하면, 권한 설정을 문서화하고 감사하는 데 유용합니다.",
+    "see_also": ["setacl(1)", "aclget(1)", "chmod(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  }
+]

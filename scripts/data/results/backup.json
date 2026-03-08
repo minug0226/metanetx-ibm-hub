@@ -1,0 +1,875 @@
+[
+  {
+    "name": "ar",
+    "synopsis": "ar [-c] [-l] [-v] [-s] {d|m|p|q|r|t|x} [posname] archive [file...]",
+    "description": "ar 명령은 아카이브 파일을 생성하고 관리하는 데 사용됩니다. 주로 오브젝트 파일의 라이브러리를 만들 때 사용되지만, 여러 파일을 하나의 아카이브로 묶는 범용 도구로도 활용할 수 있습니다.\n\nar은 아카이브 내 파일의 추가, 삭제, 추출, 목록 조회 등 다양한 작업을 지원합니다. -s 옵션을 사용하면 아카이브의 심볼 테이블을 강제로 재생성할 수 있어, 링커가 라이브러리를 효율적으로 참조할 수 있게 합니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "r", "description": "아카이브에 파일을 추가하거나 기존 파일을 교체합니다"},
+      {"flag": "t", "description": "아카이브의 목차(파일 목록)를 표시합니다"},
+      {"flag": "x", "description": "아카이브에서 파일을 추출합니다"},
+      {"flag": "d", "description": "아카이브에서 지정된 파일을 삭제합니다"},
+      {"flag": "-v", "description": "상세 모드로 작업 과정을 자세히 출력합니다"},
+      {"flag": "-c", "description": "아카이브 생성 시 경고 메시지를 억제합니다"},
+      {"flag": "-s", "description": "아카이브의 심볼 테이블을 강제로 재생성합니다"}
+    ],
+    "examples": [
+      {"title": "아카이브 생성", "command": "ar -rcv libutil.a file1.o file2.o file3.o", "explanation": "file1.o, file2.o, file3.o를 포함하는 libutil.a 아카이브를 생성합니다"},
+      {"title": "아카이브 목록 조회", "command": "ar -tv libutil.a", "explanation": "libutil.a 아카이브에 포함된 파일 목록을 상세 정보와 함께 표시합니다"},
+      {"title": "아카이브에서 파일 추출", "command": "ar -xv libutil.a file1.o", "explanation": "libutil.a에서 file1.o 파일을 추출합니다"}
+    ],
+    "related_commands": ["tar", "cpio", "pax", "ranlib"],
+    "common_errors": [
+      {"error": "ar: 0707-100 file1.o was not found in the archive.", "cause": "지정한 파일이 아카이브에 존재하지 않습니다", "solution": "ar -t로 아카이브 내 파일 목록을 확인한 후 정확한 파일명을 지정하십시오"}
+    ],
+    "tips": "오브젝트 라이브러리를 생성한 후에는 반드시 ranlib 또는 ar -s를 실행하여 심볼 테이블을 갱신하십시오. 그렇지 않으면 링커가 라이브러리를 올바르게 참조하지 못할 수 있습니다.",
+    "see_also": ["ar(1)", "ranlib(1)", "ld(1)"],
+    "danger_level": "caution",
+    "requires_root": false
+  },
+  {
+    "name": "backsnap",
+    "synopsis": "backsnap [-m MountPoint] [-s SnapSize] [-B] [-p] [-v]",
+    "description": "backsnap 명령은 JFS2 파일 시스템의 스냅샷 기반 백업을 수행합니다. 스냅샷을 생성하여 파일 시스템의 일관된 상태를 캡처한 후 백업을 진행하므로, 활성 파일 시스템에서도 데이터 정합성이 보장된 백업이 가능합니다.\n\n이 명령은 기존의 mksysb나 savevg 방식과 달리, 파일 시스템을 언마운트하지 않고도 일관된 백업을 수행할 수 있다는 장점이 있습니다. 특히 24x7 운영 환경에서 다운타임 없이 백업을 해야 할 때 유용합니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-m", "description": "백업할 파일 시스템의 마운트 포인트를 지정합니다"},
+      {"flag": "-s", "description": "스냅샷 논리 볼륨의 크기를 지정합니다"},
+      {"flag": "-B", "description": "백업 완료 후 스냅샷을 자동으로 삭제합니다"},
+      {"flag": "-p", "description": "미리보기 모드로 실제 백업 없이 예상 결과를 표시합니다"},
+      {"flag": "-v", "description": "상세 출력 모드를 활성화합니다"}
+    ],
+    "examples": [
+      {"title": "기본 스냅샷 백업", "command": "backsnap -m /data -s 2G", "explanation": "/data 파일 시스템을 2GB 스냅샷을 사용하여 백업합니다"},
+      {"title": "스냅샷 자동 정리 백업", "command": "backsnap -m /data -s 1G -B", "explanation": "백업 완료 후 스냅샷을 자동으로 삭제하여 디스크 공간을 확보합니다"},
+      {"title": "미리보기 실행", "command": "backsnap -m /data -s 2G -p", "explanation": "실제 백업을 수행하지 않고 예상되는 작업을 확인합니다"}
+    ],
+    "related_commands": ["mksysb", "savevg", "snapshot", "backup"],
+    "common_errors": [
+      {"error": "0512-038 Not enough space for snapshot", "cause": "스냅샷 논리 볼륨을 생성할 디스크 공간이 부족합니다", "solution": "볼륨 그룹에 여유 공간을 확보하거나 -s 옵션으로 더 작은 스냅샷 크기를 지정하십시오"}
+    ],
+    "tips": "스냅샷 크기는 백업 중 변경될 데이터 양에 비례하여 설정해야 합니다. 일반적으로 파일 시스템 크기의 10-20%를 권장하며, 변경량이 많은 환경에서는 더 크게 설정하십시오.",
+    "see_also": ["snapshot(1)", "mksysb(1)"],
+    "danger_level": "caution",
+    "requires_root": true
+  },
+  {
+    "name": "backup",
+    "synopsis": "backup [-Level] [-b Number] [-c] [-f Device] [-i] [-p] [-u] [-v] [FileSystem | Directory]",
+    "description": "backup 명령은 파일 시스템이나 디렉토리의 백업을 생성합니다. inode 기반 또는 파일명 기반의 두 가지 백업 방식을 지원하며, 레벨 기반의 증분 백업도 가능합니다.\n\n-i 옵션을 사용하면 파일명 기반으로 백업되며 파이프라인에서 restore 명령과 함께 사용할 수 있습니다. 레벨(0-9) 지정 시 마지막 백업 이후 변경된 파일만 백업하는 증분 백업이 수행됩니다. 레벨 0은 전체 백업을 의미합니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-0 ~ -9", "description": "백업 레벨을 지정합니다. 0은 전체 백업, 1-9는 증분 백업입니다"},
+      {"flag": "-f", "description": "백업 장치 또는 파일을 지정합니다 (기본값: /dev/rfd0)"},
+      {"flag": "-i", "description": "파일명 기반 백업을 수행합니다"},
+      {"flag": "-u", "description": "/etc/dumpdates 파일을 갱신합니다"},
+      {"flag": "-v", "description": "백업되는 파일의 목록을 표시합니다"},
+      {"flag": "-p", "description": "이전에 아카이브된 파일도 포함합니다"},
+      {"flag": "-b", "description": "출력 블록 크기를 지정합니다 (512바이트 단위)"}
+    ],
+    "examples": [
+      {"title": "전체 백업", "command": "backup -0 -u -f /dev/rmt0 /", "explanation": "루트 파일 시스템의 전체 백업(레벨 0)을 테이프 장치에 수행합니다"},
+      {"title": "파일명 기반 백업", "command": "find /data -print | backup -i -f /tmp/data.bak", "explanation": "/data 디렉토리의 파일을 파일명 기반으로 백업합니다"},
+      {"title": "증분 백업", "command": "backup -1 -u -f /dev/rmt0 /home", "explanation": "/home 파일 시스템의 레벨 1 증분 백업을 수행합니다"}
+    ],
+    "related_commands": ["restore", "mksysb", "tar", "cpio"],
+    "common_errors": [
+      {"error": "0511-054 Cannot open device /dev/rmt0", "cause": "테이프 장치가 연결되어 있지 않거나 사용 중입니다", "solution": "장치 연결 상태를 확인하고, 다른 프로세스가 장치를 사용 중인지 확인하십시오"},
+      {"error": "0511-059 The backup function failed", "cause": "파일 시스템에 대한 읽기 권한이 없거나 디스크 오류가 있습니다", "solution": "root 권한으로 실행하고 errpt로 디스크 오류를 확인하십시오"}
+    ],
+    "tips": "정기적인 증분 백업 체계를 구성할 때는 주 1회 레벨 0(전체), 일 1회 레벨 1(증분) 백업을 권장합니다. -u 옵션을 반드시 사용하여 /etc/dumpdates를 갱신해야 증분 백업이 올바르게 동작합니다.",
+    "see_also": ["restore(1)", "dump(1)", "rdump(1)"],
+    "danger_level": "safe",
+    "requires_root": true
+  },
+  {
+    "name": "chbackup",
+    "synopsis": "chbackup -d DeviceName [-a Attribute=Value ...] BackupName",
+    "description": "chbackup 명령은 기존 백업 정의의 속성을 변경합니다. 백업 장치, 스케줄, 백업 유형 등의 설정을 수정할 수 있습니다.\n\n이 명령은 시스템 백업 관리 프레임워크의 일부로, mkbackup으로 생성된 백업 정의를 업데이트하는 데 사용됩니다. SMIT 인터페이스를 통해서도 동일한 작업을 수행할 수 있습니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-d", "description": "백업에 사용할 장치 이름을 지정합니다"},
+      {"flag": "-a", "description": "변경할 속성과 값을 지정합니다"},
+      {"flag": "-l", "description": "백업 레벨을 변경합니다"},
+      {"flag": "-t", "description": "백업 유형을 변경합니다 (full/incremental)"},
+      {"flag": "-s", "description": "백업 스케줄을 변경합니다"}
+    ],
+    "examples": [
+      {"title": "백업 장치 변경", "command": "chbackup -d /dev/rmt1 mybackup", "explanation": "mybackup의 백업 장치를 /dev/rmt1로 변경합니다"},
+      {"title": "백업 속성 수정", "command": "chbackup -a BACKUP_TYPE=incremental mybackup", "explanation": "mybackup의 백업 유형을 증분 백업으로 변경합니다"},
+      {"title": "여러 속성 동시 변경", "command": "chbackup -d /dev/rmt0 -a COMPRESS=yes -a EXCLUDE_LIST=/etc/exclude.list mybackup", "explanation": "장치, 압축 여부, 제외 목록을 한 번에 변경합니다"}
+    ],
+    "related_commands": ["mkbackup", "lsbackup", "rmbackup", "schedbackup"],
+    "common_errors": [
+      {"error": "0512-001 Backup definition not found", "cause": "지정한 백업 이름이 존재하지 않습니다", "solution": "lsbackup으로 기존 백업 정의 목록을 확인하십시오"}
+    ],
+    "tips": "백업 정의를 변경하기 전에 lsbackup으로 현재 설정을 확인하는 것이 좋습니다. 변경 후에는 테스트 백업을 수행하여 설정이 올바른지 검증하십시오.",
+    "see_also": ["mkbackup(1)", "lsbackup(1)", "rmbackup(1)"],
+    "danger_level": "caution",
+    "requires_root": true
+  },
+  {
+    "name": "clonebackup",
+    "synopsis": "clonebackup -s SourceVG -t TargetVG [-e] [-v]",
+    "description": "clonebackup 명령은 볼륨 그룹을 복제하여 백업을 생성합니다. 원본 볼륨 그룹의 정확한 사본을 대상 볼륨 그룹에 만들어, 빠른 복구가 필요할 때 사용할 수 있습니다.\n\n이 방식은 테이프 기반 백업보다 훨씬 빠른 복원 속도를 제공하며, 디스크 대 디스크 백업 전략의 핵심 도구입니다. SAN 환경에서 FlashCopy와 함께 사용하면 더욱 효과적입니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-s", "description": "원본 볼륨 그룹을 지정합니다"},
+      {"flag": "-t", "description": "대상 볼륨 그룹을 지정합니다"},
+      {"flag": "-e", "description": "대상 볼륨 그룹의 기존 데이터를 강제로 덮어씁니다"},
+      {"flag": "-v", "description": "상세 출력 모드를 활성화합니다"}
+    ],
+    "examples": [
+      {"title": "볼륨 그룹 복제 백업", "command": "clonebackup -s datavg -t backupvg", "explanation": "datavg 볼륨 그룹을 backupvg로 복제합니다"},
+      {"title": "강제 덮어쓰기 복제", "command": "clonebackup -s datavg -t backupvg -e", "explanation": "backupvg의 기존 데이터를 덮어쓰면서 복제합니다"},
+      {"title": "상세 모드 복제", "command": "clonebackup -s rootvg -t backuprootvg -v", "explanation": "rootvg를 복제하면서 상세 진행 상황을 표시합니다"}
+    ],
+    "related_commands": ["mksysb", "savevg", "alt_disk_copy", "backsnap"],
+    "common_errors": [
+      {"error": "0516-1804 Target volume group is active", "cause": "대상 볼륨 그룹이 활성 상태여서 복제할 수 없습니다", "solution": "대상 볼륨 그룹을 varyoffvg로 비활성화한 후 다시 시도하십시오"}
+    ],
+    "tips": "클론 백업은 동일한 크기 이상의 디스크가 필요합니다. 운영 환경에서는 SAN 기반 미러링과 함께 사용하여 운영 서버의 I/O 부하를 최소화하는 것이 좋습니다.",
+    "see_also": ["alt_disk_copy(1)", "savevg(1)"],
+    "danger_level": "dangerous",
+    "requires_root": true
+  },
+  {
+    "name": "cpio",
+    "synopsis": "cpio -o[aABcLvV] [-C BufSize] [-F Archive] [-H Format]\ncpio -i[6bBcdfkmrsStTuvV] [-C BufSize] [-E File] [-F Archive] [-H Format] [-I Archive] [Pattern...]\ncpio -p[adlLmuvV] [-R ID] Directory",
+    "description": "cpio 명령은 파일을 아카이브로 복사하거나 아카이브에서 파일을 추출하는 데 사용됩니다. 세 가지 모드(-o: 생성, -i: 추출, -p: 패스스루)를 지원하며, 표준 입력에서 파일 목록을 읽어 처리합니다.\n\ncpio는 tar와 유사하지만 파이프라인과의 호환성이 더 좋고, 특수 파일(장치 파일, 심볼릭 링크 등)도 올바르게 처리합니다. find 명령과 함께 사용하면 매우 유연한 백업 솔루션을 구성할 수 있습니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-o", "description": "아카이브 생성 모드 (copy-out)"},
+      {"flag": "-i", "description": "아카이브 추출 모드 (copy-in)"},
+      {"flag": "-p", "description": "패스스루 모드로 디렉토리 간 직접 복사"},
+      {"flag": "-v", "description": "처리되는 파일명을 표시합니다"},
+      {"flag": "-d", "description": "필요한 디렉토리를 자동으로 생성합니다"},
+      {"flag": "-c", "description": "ASCII 헤더 형식으로 아카이브를 생성합니다"},
+      {"flag": "-B", "description": "입출력 블록 크기를 5120바이트로 설정합니다"}
+    ],
+    "examples": [
+      {"title": "아카이브 생성", "command": "find /data -print | cpio -ocvB > /tmp/data_backup.cpio", "explanation": "/data 디렉토리의 모든 파일을 cpio 아카이브로 생성합니다"},
+      {"title": "아카이브 추출", "command": "cpio -idcvB < /tmp/data_backup.cpio", "explanation": "cpio 아카이브에서 파일을 추출합니다"},
+      {"title": "디렉토리 복사", "command": "find /source -print | cpio -pdmv /destination", "explanation": "/source 디렉토리를 /destination으로 직접 복사합니다"}
+    ],
+    "related_commands": ["tar", "pax", "find", "backup", "restore"],
+    "common_errors": [
+      {"error": "cpio: 0511-904 Out of phase", "cause": "아카이브 파일이 손상되었거나 형식이 올바르지 않습니다", "solution": "아카이브 파일의 무결성을 확인하고, 올바른 헤더 형식(-c 또는 기본)을 지정하십시오"},
+      {"error": "cpio: 0511-909 Cannot create directory", "cause": "디렉토리 생성 권한이 없거나 -d 옵션을 사용하지 않았습니다", "solution": "-d 옵션을 추가하여 디렉토리가 자동 생성되도록 하십시오"}
+    ],
+    "tips": "네트워크를 통한 원격 백업 시 ssh와 파이프라인을 결합하면 효과적입니다: find /data -print | cpio -ocB | ssh backupserver 'cat > /backup/data.cpio'",
+    "see_also": ["cpio(1)", "find(1)", "pax(1)"],
+    "danger_level": "caution",
+    "requires_root": false
+  },
+  {
+    "name": "fullbackup",
+    "synopsis": "fullbackup [-f Device] [-e ExcludeFile] [-v] [VolumeGroup]",
+    "description": "fullbackup 명령은 지정된 볼륨 그룹 또는 전체 시스템의 완전한 백업을 수행합니다. mksysb와 유사하지만, rootvg 외의 볼륨 그룹도 포함하여 전체 시스템을 한 번에 백업할 수 있습니다.\n\n이 명령은 시스템 마이그레이션이나 재해 복구 계획의 일환으로 사용되며, 모든 파일 시스템, 논리 볼륨, 페이징 공간 등의 구조 정보를 포함합니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-f", "description": "백업 대상 장치 또는 파일을 지정합니다"},
+      {"flag": "-e", "description": "백업에서 제외할 파일 목록이 있는 파일을 지정합니다"},
+      {"flag": "-v", "description": "상세 출력 모드를 활성화합니다"},
+      {"flag": "-X", "description": "파일 시스템을 자동으로 확장합니다"},
+      {"flag": "-p", "description": "미리보기 모드로 실제 백업 없이 예상 결과만 표시합니다"}
+    ],
+    "examples": [
+      {"title": "전체 시스템 백업", "command": "fullbackup -f /dev/rmt0", "explanation": "전체 시스템을 테이프 장치에 백업합니다"},
+      {"title": "특정 볼륨 그룹 백업", "command": "fullbackup -f /backup/datavg.img datavg", "explanation": "datavg 볼륨 그룹을 파일로 백업합니다"},
+      {"title": "제외 목록 사용", "command": "fullbackup -f /dev/rmt0 -e /etc/exclude.full", "explanation": "제외 목록에 있는 파일을 제외하고 전체 백업을 수행합니다"}
+    ],
+    "related_commands": ["mksysb", "savevg", "backup", "restore"],
+    "common_errors": [
+      {"error": "0512-038 Not enough space on the target device", "cause": "백업 대상 장치에 충분한 공간이 없습니다", "solution": "더 큰 용량의 장치를 사용하거나 제외 목록으로 불필요한 파일을 제외하십시오"}
+    ],
+    "tips": "전체 백업은 시간이 오래 걸리므로 야간 유지보수 시간에 스케줄링하는 것이 좋습니다. 압축 옵션이 지원되는 경우 활성화하여 백업 크기를 줄이십시오.",
+    "see_also": ["mksysb(1)", "savevg(1)"],
+    "danger_level": "safe",
+    "requires_root": true
+  },
+  {
+    "name": "incrementalbackup",
+    "synopsis": "incrementalbackup [-l Level] [-f Device] [-v] [FileSystem]",
+    "description": "incrementalbackup 명령은 마지막 백업 이후 변경된 파일만 백업하는 증분 백업을 수행합니다. 레벨 기반 증분 백업을 지원하여 다계층 백업 전략을 구현할 수 있습니다.\n\n레벨 0은 전체 백업을 의미하며, 높은 레벨의 백업은 자신보다 낮은 레벨의 마지막 백업 이후 변경된 파일만 포함합니다. 이를 통해 백업 시간과 저장 공간을 크게 절약할 수 있습니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-l", "description": "백업 레벨을 지정합니다 (0-9)"},
+      {"flag": "-f", "description": "백업 대상 장치 또는 파일을 지정합니다"},
+      {"flag": "-v", "description": "상세 출력 모드를 활성화합니다"},
+      {"flag": "-u", "description": "/etc/dumpdates 파일을 갱신합니다"},
+      {"flag": "-c", "description": "백업 데이터를 압축합니다"}
+    ],
+    "examples": [
+      {"title": "레벨 1 증분 백업", "command": "incrementalbackup -l 1 -f /dev/rmt0 /home", "explanation": "마지막 레벨 0 백업 이후 변경된 /home의 파일을 백업합니다"},
+      {"title": "일별 증분 백업", "command": "incrementalbackup -l 2 -f /backup/daily_$(date +%Y%m%d).img /data", "explanation": "날짜별 파일명으로 레벨 2 증분 백업을 생성합니다"},
+      {"title": "전체 백업 수행", "command": "incrementalbackup -l 0 -f /dev/rmt0 -u /", "explanation": "루트 파일 시스템의 전체 백업(레벨 0)을 수행하고 dumpdates를 갱신합니다"}
+    ],
+    "related_commands": ["backup", "fullbackup", "restore", "dump"],
+    "common_errors": [
+      {"error": "0511-060 /etc/dumpdates not found", "cause": "/etc/dumpdates 파일이 존재하지 않아 증분 레벨을 판단할 수 없습니다", "solution": "먼저 레벨 0 전체 백업을 -u 옵션과 함께 수행하여 dumpdates 파일을 생성하십시오"}
+    ],
+    "tips": "주간 백업 전략으로 일요일에 레벨 0(전체), 월-토요일에 레벨 1(일별 증분) 백업을 권장합니다. 복원 시에는 레벨 0 백업 후 순차적으로 증분 백업을 적용해야 합니다.",
+    "see_also": ["backup(1)", "restore(1)", "dump(1)"],
+    "danger_level": "safe",
+    "requires_root": true
+  },
+  {
+    "name": "labelit",
+    "synopsis": "labelit [-F FSType] Device [FSName VolName]",
+    "description": "labelit 명령은 파일 시스템의 레이블(이름)을 설정하거나 표시합니다. 파일 시스템 이름(FSName)과 볼륨 이름(VolName)을 지정할 수 있으며, 이는 백업 테이프나 미디어의 식별에 사용됩니다.\n\n인수 없이 실행하면 현재 설정된 레이블을 표시합니다. 주로 volcopy 명령과 함께 사용되어 볼륨의 일관성을 관리합니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-F", "description": "파일 시스템 유형을 지정합니다 (jfs, jfs2 등)"},
+      {"flag": "FSName", "description": "파일 시스템 이름 (최대 6자)"},
+      {"flag": "VolName", "description": "볼륨 이름 (최대 6자)"}
+    ],
+    "examples": [
+      {"title": "레이블 조회", "command": "labelit /dev/hd4", "explanation": "/dev/hd4 장치의 현재 레이블을 표시합니다"},
+      {"title": "레이블 설정", "command": "labelit /dev/hd4 rootfs vol01", "explanation": "/dev/hd4에 파일 시스템 이름 'rootfs'와 볼륨 이름 'vol01'을 설정합니다"},
+      {"title": "JFS2 레이블 설정", "command": "labelit -F jfs2 /dev/datalv data01 dvol1", "explanation": "JFS2 파일 시스템에 레이블을 설정합니다"}
+    ],
+    "related_commands": ["volcopy", "mkfs", "fsck"],
+    "common_errors": [
+      {"error": "labelit: cannot open device", "cause": "장치 파일이 존재하지 않거나 접근 권한이 없습니다", "solution": "장치 경로를 확인하고 root 권한으로 실행하십시오"}
+    ],
+    "tips": "백업 미디어를 관리할 때 일관된 레이블 명명 규칙을 사용하면 나중에 복원 시 올바른 테이프를 빠르게 찾을 수 있습니다.",
+    "see_also": ["volcopy(1M)", "mkfs(1M)"],
+    "danger_level": "caution",
+    "requires_root": true
+  },
+  {
+    "name": "lsbackup",
+    "synopsis": "lsbackup [-a] [-l] [-n BackupName] [-d DeviceName]",
+    "description": "lsbackup 명령은 시스템에 정의된 백업 구성을 나열합니다. 백업 이름, 장치, 유형, 스케줄 등의 정보를 확인할 수 있습니다.\n\n시스템 관리자가 현재 설정된 백업 정책을 검토하거나, 특정 백업 구성의 상세 정보를 확인할 때 사용합니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-a", "description": "모든 백업 정의를 표시합니다"},
+      {"flag": "-l", "description": "상세 정보를 긴 형식으로 표시합니다"},
+      {"flag": "-n", "description": "특정 백업 이름의 정보를 표시합니다"},
+      {"flag": "-d", "description": "특정 장치에 연결된 백업을 표시합니다"}
+    ],
+    "examples": [
+      {"title": "모든 백업 나열", "command": "lsbackup -a", "explanation": "시스템에 정의된 모든 백업 구성을 나열합니다"},
+      {"title": "상세 정보 조회", "command": "lsbackup -l -n mybackup", "explanation": "mybackup의 상세 설정 정보를 표시합니다"},
+      {"title": "장치별 백업 조회", "command": "lsbackup -d /dev/rmt0", "explanation": "/dev/rmt0 장치를 사용하는 백업 정의를 표시합니다"}
+    ],
+    "related_commands": ["mkbackup", "chbackup", "rmbackup"],
+    "common_errors": [
+      {"error": "No backup definitions found", "cause": "시스템에 정의된 백업이 없습니다", "solution": "mkbackup 명령으로 백업 정의를 먼저 생성하십시오"}
+    ],
+    "tips": "백업 감사(audit)를 위해 정기적으로 lsbackup -a -l 출력을 기록해 두면 백업 정책 변경 이력을 추적할 수 있습니다.",
+    "see_also": ["mkbackup(1)", "chbackup(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "lsmksysb",
+    "synopsis": "lsmksysb [-l] [-f Device] [-B]",
+    "description": "lsmksysb 명령은 mksysb 백업 이미지의 내용을 나열합니다. 백업에 포함된 파일 목록, 볼륨 그룹 구조, 논리 볼륨 정보 등을 확인할 수 있습니다.\n\n복원 전에 백업 이미지의 내용을 검증하거나, 특정 파일이 백업에 포함되어 있는지 확인할 때 유용합니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-l", "description": "백업 이미지의 파일 목록을 표시합니다"},
+      {"flag": "-f", "description": "mksysb 이미지 파일 또는 장치를 지정합니다"},
+      {"flag": "-B", "description": "백업 이미지의 볼륨 그룹 데이터를 표시합니다"},
+      {"flag": "-c", "description": "콜론으로 구분된 형식으로 출력합니다"}
+    ],
+    "examples": [
+      {"title": "백업 내용 조회", "command": "lsmksysb -l -f /backup/mksysb_image", "explanation": "mksysb 이미지에 포함된 파일 목록을 표시합니다"},
+      {"title": "볼륨 그룹 정보", "command": "lsmksysb -B -f /dev/rmt0", "explanation": "테이프의 mksysb 이미지에서 볼륨 그룹 구조를 확인합니다"},
+      {"title": "테이프 백업 확인", "command": "lsmksysb -lf /dev/rmt0", "explanation": "테이프 장치의 mksysb 백업 파일 목록을 확인합니다"}
+    ],
+    "related_commands": ["mksysb", "savevg", "listvgbackup"],
+    "common_errors": [
+      {"error": "0512-054 Cannot read from device", "cause": "장치를 읽을 수 없거나 mksysb 형식이 아닙니다", "solution": "올바른 장치 경로와 mksysb 이미지 파일인지 확인하십시오"}
+    ],
+    "tips": "복원 작업 전에 항상 lsmksysb로 백업 내용을 확인하여 올바른 백업인지 검증하십시오. -B 옵션으로 볼륨 그룹 구조도 함께 확인하면 더 안전합니다.",
+    "see_also": ["mksysb(1)", "restorevgstruct(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "mkbackup",
+    "synopsis": "mkbackup -d DeviceName [-a Attribute=Value ...] [-m] BackupName",
+    "description": "mkbackup 명령은 새로운 백업 정의를 생성합니다. 백업 이름, 대상 장치, 백업 유형, 포함/제외 파일 목록 등을 설정할 수 있습니다.\n\n시스템 백업 관리 프레임워크의 일부로, 생성된 백업 정의는 schedbackup으로 스케줄링하거나 수동으로 실행할 수 있습니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-d", "description": "백업 대상 장치를 지정합니다"},
+      {"flag": "-a", "description": "백업 속성을 지정합니다 (Attribute=Value)"},
+      {"flag": "-m", "description": "생성 후 바로 백업을 실행합니다"},
+      {"flag": "-t", "description": "백업 유형을 지정합니다 (full/incremental)"},
+      {"flag": "-I", "description": "포함할 파일 목록 파일을 지정합니다"}
+    ],
+    "examples": [
+      {"title": "전체 백업 정의 생성", "command": "mkbackup -d /dev/rmt0 -a BACKUP_TYPE=full daily_backup", "explanation": "전체 백업 유형의 daily_backup 정의를 생성합니다"},
+      {"title": "즉시 실행 백업", "command": "mkbackup -d /dev/rmt0 -m emergency_backup", "explanation": "emergency_backup을 정의하고 즉시 백업을 실행합니다"},
+      {"title": "증분 백업 정의", "command": "mkbackup -d /backup/incr.img -a BACKUP_TYPE=incremental -a BACKUP_LEVEL=1 weekly_incr", "explanation": "레벨 1 증분 백업 정의를 생성합니다"}
+    ],
+    "related_commands": ["chbackup", "lsbackup", "rmbackup", "schedbackup"],
+    "common_errors": [
+      {"error": "0512-010 Backup definition already exists", "cause": "동일한 이름의 백업 정의가 이미 존재합니다", "solution": "다른 이름을 사용하거나 chbackup으로 기존 정의를 수정하십시오"}
+    ],
+    "tips": "백업 정의를 생성할 때 의미 있는 이름을 사용하면 나중에 관리가 쉬워집니다. 예: daily_full_rootvg, weekly_incr_datavg 등의 네이밍 규칙을 정하십시오.",
+    "see_also": ["chbackup(1)", "schedbackup(1)"],
+    "danger_level": "caution",
+    "requires_root": true
+  },
+  {
+    "name": "mkcd",
+    "synopsis": "mkcd [-d Device] [-C CDFSDir] [-I ImageDir] [-L LabelName] [-m MksysbImage] [-r] [-R Dir] [-S] [-V] [-Y]",
+    "description": "mkcd 명령은 AIX 시스템의 부팅 가능한 CD/DVD 이미지를 생성합니다. 시스템 백업 이미지(mksysb)를 기반으로 설치 가능한 미디어를 만들 수 있습니다.\n\nmksysb 이미지와 부팅 이미지를 결합하여 독립적인 시스템 복구 미디어를 생성합니다. NIM 환경에서 클라이언트 설치 미디어로도 활용할 수 있습니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-d", "description": "CD/DVD 장치를 지정합니다"},
+      {"flag": "-m", "description": "기존 mksysb 이미지 파일을 사용합니다"},
+      {"flag": "-R", "description": "CD 파일 시스템의 루트 디렉토리를 지정합니다"},
+      {"flag": "-L", "description": "CD 볼륨 레이블을 지정합니다"},
+      {"flag": "-S", "description": "시스템 백업 포함 없이 부팅 이미지만 생성합니다"},
+      {"flag": "-V", "description": "검증 모드를 활성화합니다"},
+      {"flag": "-r", "description": "mksysb를 새로 생성합니다"}
+    ],
+    "examples": [
+      {"title": "부팅 가능 CD 생성", "command": "mkcd -d cd0 -r", "explanation": "현재 시스템의 mksysb를 생성하고 부팅 가능 CD를 만듭니다"},
+      {"title": "기존 이미지로 CD 생성", "command": "mkcd -d cd0 -m /backup/mksysb_image", "explanation": "기존 mksysb 이미지를 사용하여 CD를 생성합니다"},
+      {"title": "ISO 이미지 생성", "command": "mkcd -m /backup/mksysb_image -I /tmp/cd_images", "explanation": "CD에 굽지 않고 ISO 이미지 파일만 생성합니다"}
+    ],
+    "related_commands": ["mksysb", "mkdvd", "nim", "installp"],
+    "common_errors": [
+      {"error": "0512-320 CD device not available", "cause": "CD/DVD 라이터 장치가 없거나 사용할 수 없습니다", "solution": "lsdev -Cc cdrom으로 CD 장치를 확인하고, 장치가 Available 상태인지 확인하십시오"},
+      {"error": "0512-321 Not enough space for CD image", "cause": "CD 이미지를 생성할 디스크 공간이 부족합니다", "solution": "/tmp 또는 이미지 디렉토리에 충분한 공간을 확보하십시오 (최소 2GB 권장)"}
+    ],
+    "tips": "ISO 이미지만 생성(-I 옵션)한 후 별도의 도구로 미디어에 기록하는 것이 더 유연합니다. 가상 환경에서는 ISO 이미지를 직접 마운트하여 사용할 수 있습니다.",
+    "see_also": ["mksysb(1)", "mkdvd(1)"],
+    "danger_level": "caution",
+    "requires_root": true
+  },
+  {
+    "name": "mkdvd",
+    "synopsis": "mkdvd [-d Device] [-D DVDFSDir] [-I ImageDir] [-L LabelName] [-m MksysbImage] [-r] [-R Dir] [-S] [-V] [-Y]",
+    "description": "mkdvd 명령은 AIX 시스템의 부팅 가능한 DVD 이미지를 생성합니다. mkcd와 유사하지만 DVD의 더 큰 용량을 활용하여 추가 소프트웨어나 데이터를 포함할 수 있습니다.\n\n대용량 시스템 백업이나 다수의 패키지를 포함하는 설치 미디어가 필요할 때 CD 대신 DVD를 사용하면 미디어 수를 줄일 수 있습니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-d", "description": "DVD 장치를 지정합니다"},
+      {"flag": "-m", "description": "기존 mksysb 이미지 파일을 사용합니다"},
+      {"flag": "-I", "description": "이미지 파일을 저장할 디렉토리를 지정합니다"},
+      {"flag": "-L", "description": "DVD 볼륨 레이블을 지정합니다"},
+      {"flag": "-r", "description": "mksysb를 새로 생성합니다"},
+      {"flag": "-S", "description": "시스템 백업 없이 부팅 이미지만 생성합니다"}
+    ],
+    "examples": [
+      {"title": "부팅 가능 DVD 생성", "command": "mkdvd -d cd1 -r", "explanation": "현재 시스템의 mksysb를 생성하고 부팅 가능 DVD를 만듭니다"},
+      {"title": "ISO 이미지 생성", "command": "mkdvd -m /backup/mksysb_image -I /tmp/dvd_images", "explanation": "기존 mksysb 이미지로 DVD ISO 이미지를 생성합니다"},
+      {"title": "레이블 지정 DVD", "command": "mkdvd -d cd1 -m /backup/mksysb -L AIX73_RECOVERY", "explanation": "레이블이 지정된 복구 DVD를 생성합니다"}
+    ],
+    "related_commands": ["mkcd", "mksysb", "nim"],
+    "common_errors": [
+      {"error": "0512-320 DVD device not available", "cause": "DVD 라이터 장치가 없거나 사용할 수 없습니다", "solution": "lsdev -Cc cdrom으로 장치를 확인하십시오"}
+    ],
+    "tips": "DVD는 CD보다 4-8배 큰 용량을 제공하므로 대규모 시스템 백업에 적합합니다. 가상화 환경에서는 ISO 이미지를 생성하여 가상 미디어로 마운트하는 것이 효율적입니다.",
+    "see_also": ["mkcd(1)", "mksysb(1)"],
+    "danger_level": "caution",
+    "requires_root": true
+  },
+  {
+    "name": "mksysb",
+    "synopsis": "mksysb [-e] [-i] [-m] [-p] [-P] [-v] [-X] [-b Number] [-F Filename] [-x File] Device",
+    "description": "mksysb 명령은 rootvg(루트 볼륨 그룹)의 설치 가능한 시스템 백업 이미지를 생성합니다. AIX 시스템 백업의 가장 핵심적인 명령어로, 생성된 이미지로 동일한 시스템을 완전히 복원하거나 다른 시스템에 복제할 수 있습니다.\n\nmksysb는 rootvg의 마운트된 JFS/JFS2 파일 시스템만 백업하며, raw 논리 볼륨과 페이징 공간은 구조 정보만 저장합니다. 생성된 이미지는 NIM, CD/DVD, 테이프 등 다양한 미디어로 시스템을 복원하는 데 사용됩니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-e", "description": "제외 파일(/etc/exclude.rootvg)에 나열된 파일을 제외합니다"},
+      {"flag": "-i", "description": "백업 전에 /image.data 파일을 새로 생성합니다"},
+      {"flag": "-m", "description": "mksysb 이미지를 NIM 자원으로 등록합니다"},
+      {"flag": "-p", "description": "MAP 파일을 사용하여 물리적 위치를 보존합니다"},
+      {"flag": "-v", "description": "백업되는 파일명을 상세히 표시합니다"},
+      {"flag": "-X", "description": "파일 시스템 공간을 자동으로 확장합니다"},
+      {"flag": "-x", "description": "제외할 파일 목록 파일을 지정합니다"}
+    ],
+    "examples": [
+      {"title": "기본 시스템 백업", "command": "mksysb -i /dev/rmt0", "explanation": "image.data를 갱신하고 rootvg를 테이프에 백업합니다"},
+      {"title": "파일 기반 백업", "command": "mksysb -i -e /backup/mksysb_$(hostname)_$(date +%Y%m%d)", "explanation": "제외 목록을 적용하여 파일로 백업합니다"},
+      {"title": "상세 모드 백업", "command": "mksysb -ivX /dev/rmt0", "explanation": "파일 시스템 자동 확장과 상세 출력으로 백업합니다"}
+    ],
+    "related_commands": ["savevg", "alt_disk_mksysb", "mkcd", "mkdvd", "lsmksysb"],
+    "common_errors": [
+      {"error": "0512-038 The backup of the volume group failed", "cause": "디스크 공간 부족, 장치 오류, 또는 파일 시스템 손상이 원인일 수 있습니다", "solution": "df로 공간 확인, errpt로 오류 확인 후 fsck로 파일 시스템 점검을 수행하십시오"},
+      {"error": "0512-003 Not enough space in file system", "cause": "/tmp 파일 시스템에 image.data 파일을 생성할 공간이 부족합니다", "solution": "chfs -a size=+500M /tmp로 공간을 확장하십시오"}
+    ],
+    "tips": "mksysb 전에 반드시 -i 옵션으로 image.data를 갱신하십시오. /etc/exclude.rootvg에 불필요한 큰 파일(코어 덤프, 로그 등)을 등록하면 백업 크기와 시간을 크게 줄일 수 있습니다. 정기적인 mksysb 백업은 DR(재해복구) 체계의 기본입니다.",
+    "see_also": ["mksysb(1)", "mkszfile(1)", "image.data(4)"],
+    "danger_level": "safe",
+    "requires_root": true
+  },
+  {
+    "name": "mkszfile",
+    "synopsis": "mkszfile [-m] [-X]",
+    "description": "mkszfile 명령은 /image.data 파일을 생성합니다. 이 파일에는 rootvg의 논리 볼륨, 파일 시스템, 페이징 공간 등의 구조 정보가 기록되며, mksysb 복원 시 시스템 재구성에 사용됩니다.\n\nmksysb -i 옵션을 사용하면 내부적으로 mkszfile이 호출됩니다. 수동으로 /image.data를 편집하여 복원 시 파일 시스템 크기를 조정할 수도 있습니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-m", "description": "MAP 파일도 함께 생성하여 물리적 파티션 매핑을 보존합니다"},
+      {"flag": "-X", "description": "필요 시 파일 시스템을 자동으로 확장합니다"}
+    ],
+    "examples": [
+      {"title": "image.data 생성", "command": "mkszfile", "explanation": "/image.data 파일을 생성합니다"},
+      {"title": "MAP 파일 포함 생성", "command": "mkszfile -m", "explanation": "물리적 파티션 매핑 정보를 포함하여 생성합니다"},
+      {"title": "자동 확장 모드", "command": "mkszfile -X", "explanation": "필요 시 파일 시스템을 확장하면서 생성합니다"}
+    ],
+    "related_commands": ["mksysb", "lsmksysb", "image.data"],
+    "common_errors": [
+      {"error": "0512-003 Not enough space in /", "cause": "루트 파일 시스템에 image.data를 생성할 공간이 부족합니다", "solution": "chfs -a size=+100M /로 루트 파일 시스템을 확장하십시오"}
+    ],
+    "tips": "mksysb 전에 mkszfile을 수동으로 실행하고 /image.data를 편집하면, 복원 시 파일 시스템 크기를 커스터마이징할 수 있습니다. SHRINK 필드를 yes로 설정하면 복원 시 최소 크기로 파일 시스템이 생성됩니다.",
+    "see_also": ["mksysb(1)", "image.data(4)"],
+    "danger_level": "safe",
+    "requires_root": true
+  },
+  {
+    "name": "pax",
+    "synopsis": "pax [-cdnvDHLX] [-b BlockSize] [-f Archive] [-o Options] [-p String] [-s Replacement] [Pattern...]",
+    "description": "pax 명령은 POSIX 표준 아카이브 교환 유틸리티입니다. tar와 cpio의 기능을 통합하여 단일 명령으로 다양한 아카이브 형식을 읽고 쓸 수 있습니다.\n\npax는 이식성이 뛰어나며, POSIX.1 규격의 아카이브 형식을 사용합니다. 다른 유닉스 시스템과 아카이브를 교환할 때 호환성 문제가 가장 적은 도구입니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-r", "description": "아카이브에서 파일을 읽습니다 (추출)"},
+      {"flag": "-w", "description": "아카이브에 파일을 씁니다 (생성)"},
+      {"flag": "-f", "description": "아카이브 파일을 지정합니다"},
+      {"flag": "-v", "description": "상세 출력 모드를 활성화합니다"},
+      {"flag": "-d", "description": "디렉토리 내부의 파일을 재귀적으로 처리하지 않습니다"},
+      {"flag": "-p", "description": "파일 속성 보존 옵션을 지정합니다 (e=모두, m=수정시간, o=소유자)"},
+      {"flag": "-s", "description": "파일명 치환 패턴을 지정합니다"}
+    ],
+    "examples": [
+      {"title": "아카이브 생성", "command": "pax -wvf /tmp/backup.pax /data", "explanation": "/data 디렉토리를 pax 아카이브로 생성합니다"},
+      {"title": "아카이브 추출", "command": "pax -rvf /tmp/backup.pax", "explanation": "pax 아카이브에서 파일을 추출합니다"},
+      {"title": "아카이브 목록 조회", "command": "pax -vf /tmp/backup.pax", "explanation": "pax 아카이브의 내용을 상세히 표시합니다"}
+    ],
+    "related_commands": ["tar", "cpio", "ar"],
+    "common_errors": [
+      {"error": "pax: Cannot open archive", "cause": "아카이브 파일이 존재하지 않거나 접근 권한이 없습니다", "solution": "파일 경로와 권한을 확인하십시오"}
+    ],
+    "tips": "다른 유닉스 시스템과 아카이브를 교환할 때는 pax를 사용하는 것이 가장 호환성이 좋습니다. -p e 옵션으로 모든 파일 속성을 보존할 수 있습니다.",
+    "see_also": ["pax(1)", "tar(1)", "cpio(1)"],
+    "danger_level": "caution",
+    "requires_root": false
+  },
+  {
+    "name": "rdump",
+    "synopsis": "rdump [-Level] [-b Blocks] [-f Machine:Device] [-u] FileSystem",
+    "description": "rdump 명령은 원격 시스템의 테이프 장치에 파일 시스템 덤프를 수행합니다. 네트워크를 통해 원격 백업 서버의 테이프 드라이브에 직접 백업을 기록할 수 있습니다.\n\nrdump는 backup 명령의 원격 버전으로, /.rhosts 또는 SSH를 통한 원격 인증이 필요합니다. 중앙 집중식 백업 서버 환경에서 유용합니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-0 ~ -9", "description": "백업 레벨을 지정합니다"},
+      {"flag": "-f", "description": "원격 장치를 machine:device 형식으로 지정합니다"},
+      {"flag": "-u", "description": "/etc/dumpdates를 갱신합니다"},
+      {"flag": "-b", "description": "블록 크기를 지정합니다"}
+    ],
+    "examples": [
+      {"title": "원격 테이프 백업", "command": "rdump -0uf backupsvr:/dev/rmt0 /home", "explanation": "backupsvr 서버의 테이프에 /home 파일 시스템을 전체 백업합니다"},
+      {"title": "증분 원격 백업", "command": "rdump -1uf tapehost:/dev/rmt0 /data", "explanation": "/data 파일 시스템의 레벨 1 증분 백업을 원격 테이프에 수행합니다"},
+      {"title": "블록 크기 지정", "command": "rdump -0 -b 100 -f backupsvr:/dev/rmt0 /", "explanation": "100블록 크기로 원격 전체 백업을 수행합니다"}
+    ],
+    "related_commands": ["rrestore", "backup", "dump", "restore"],
+    "common_errors": [
+      {"error": "rdump: Cannot connect to remote host", "cause": "원격 호스트에 연결할 수 없거나 인증이 실패했습니다", "solution": "네트워크 연결을 확인하고, 원격 호스트의 /.rhosts 또는 SSH 설정을 점검하십시오"},
+      {"error": "rdump: Cannot open remote device", "cause": "원격 장치를 열 수 없습니다", "solution": "원격 호스트에서 장치가 Available 상태이고 사용 중이 아닌지 확인하십시오"}
+    ],
+    "tips": "보안상 /.rhosts 대신 SSH 터널을 사용하는 것을 권장합니다. 네트워크 대역폭을 고려하여 백업 시간을 산정하고, 야간 시간대에 스케줄링하십시오.",
+    "see_also": ["rdump(1)", "rrestore(1)", "dump(1)"],
+    "danger_level": "safe",
+    "requires_root": true
+  },
+  {
+    "name": "restfs",
+    "synopsis": "restfs -d Device -f FileSystem [-v] [-n]",
+    "description": "restfs 명령은 백업에서 특정 파일 시스템을 복원합니다. 전체 시스템 복원이 아닌 개별 파일 시스템 단위의 선택적 복원이 가능합니다.\n\n이 명령은 파일 시스템 손상이나 데이터 손실 시 해당 파일 시스템만 빠르게 복원할 때 유용합니다. 전체 시스템을 복원하는 것보다 훨씬 빠르게 특정 데이터를 복구할 수 있습니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-d", "description": "백업이 있는 장치 또는 파일을 지정합니다"},
+      {"flag": "-f", "description": "복원할 파일 시스템을 지정합니다"},
+      {"flag": "-v", "description": "복원되는 파일을 상세히 표시합니다"},
+      {"flag": "-n", "description": "미리보기 모드로 실제 복원 없이 결과를 보여줍니다"}
+    ],
+    "examples": [
+      {"title": "파일 시스템 복원", "command": "restfs -d /dev/rmt0 -f /home", "explanation": "테이프에서 /home 파일 시스템을 복원합니다"},
+      {"title": "미리보기 실행", "command": "restfs -d /backup/mksysb_image -f /data -n", "explanation": "실제 복원 없이 /data 복원 시 예상 결과를 확인합니다"},
+      {"title": "상세 모드 복원", "command": "restfs -d /dev/rmt0 -f /var -v", "explanation": "/var 파일 시스템을 상세 출력과 함께 복원합니다"}
+    ],
+    "related_commands": ["restore", "mksysb", "savevg", "restvg"],
+    "common_errors": [
+      {"error": "0512-016 File system not found in backup", "cause": "백업 이미지에 지정한 파일 시스템이 포함되어 있지 않습니다", "solution": "lsmksysb로 백업 내용을 확인하여 올바른 파일 시스템을 지정하십시오"}
+    ],
+    "tips": "복원 전에 대상 파일 시스템의 현재 데이터를 별도로 백업해 두면, 복원이 잘못되었을 때 원래 상태로 돌아갈 수 있습니다.",
+    "see_also": ["restore(1)", "mksysb(1)"],
+    "danger_level": "dangerous",
+    "requires_root": true
+  },
+  {
+    "name": "restore",
+    "synopsis": "restore -x [-d] [-f Device] [-q] [-v] [File...]\nrestore -r [-f Device] [-q] [-v]\nrestore -T [-f Device]",
+    "description": "restore 명령은 backup 명령으로 생성된 아카이브에서 파일을 복원합니다. 전체 복원, 개별 파일 복원, 증분 복원 등 다양한 복원 방식을 지원합니다.\n\n-x 옵션으로 개별 파일을 추출하고, -r 옵션으로 전체 파일 시스템을 순차적으로 복원합니다. -T 옵션으로 아카이브의 목차를 확인할 수 있습니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-x", "description": "지정된 파일을 아카이브에서 추출합니다"},
+      {"flag": "-r", "description": "전체 파일 시스템 복원을 수행합니다"},
+      {"flag": "-T", "description": "아카이브의 목차를 표시합니다"},
+      {"flag": "-f", "description": "아카이브 장치 또는 파일을 지정합니다"},
+      {"flag": "-v", "description": "복원되는 파일을 상세히 표시합니다"},
+      {"flag": "-q", "description": "첫 번째 볼륨부터 자동으로 시작합니다"},
+      {"flag": "-d", "description": "파일 대신 디렉토리를 복원합니다"}
+    ],
+    "examples": [
+      {"title": "파일 추출", "command": "restore -xvf /dev/rmt0 ./etc/passwd", "explanation": "테이프에서 /etc/passwd 파일만 추출합니다"},
+      {"title": "아카이브 목차 조회", "command": "restore -Tvf /backup/backup.img", "explanation": "백업 이미지의 파일 목록을 표시합니다"},
+      {"title": "전체 복원", "command": "restore -rvqf /dev/rmt0", "explanation": "테이프에서 전체 파일 시스템을 복원합니다"}
+    ],
+    "related_commands": ["backup", "rrestore", "mksysb", "tar"],
+    "common_errors": [
+      {"error": "0511-054 Cannot open device", "cause": "장치를 열 수 없거나 경로가 올바르지 않습니다", "solution": "장치 경로를 확인하고, 장치가 사용 중이 아닌지 확인하십시오"},
+      {"error": "0511-174 Tape positioning error", "cause": "테이프 위치 지정 오류가 발생했습니다", "solution": "tctl rewind로 테이프를 되감은 후 다시 시도하십시오"}
+    ],
+    "tips": "복원 전에 항상 -T 옵션으로 목차를 확인하십시오. 개별 파일 복원 시에는 파일명 앞에 ./ 접두사가 필요한 경우가 있으니 목차 형식을 확인하십시오.",
+    "see_also": ["backup(1)", "restore(1)", "rrestore(1)"],
+    "danger_level": "dangerous",
+    "requires_root": true
+  },
+  {
+    "name": "rmbackup",
+    "synopsis": "rmbackup BackupName",
+    "description": "rmbackup 명령은 시스템에 정의된 백업 구성을 삭제합니다. mkbackup으로 생성된 백업 정의를 제거하며, 실제 백업 데이터는 삭제하지 않습니다.\n\n더 이상 사용하지 않는 백업 정의를 정리할 때 사용합니다. 삭제 전에 해당 백업에 연결된 스케줄이 있는지 확인해야 합니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "BackupName", "description": "삭제할 백업 정의의 이름입니다"}
+    ],
+    "examples": [
+      {"title": "백업 정의 삭제", "command": "rmbackup old_daily_backup", "explanation": "old_daily_backup 백업 정의를 삭제합니다"},
+      {"title": "확인 후 삭제", "command": "lsbackup -n mybackup && rmbackup mybackup", "explanation": "백업 정의를 확인한 후 삭제합니다"},
+      {"title": "여러 백업 정의 삭제", "command": "for bk in test1 test2 test3; do rmbackup $bk; done", "explanation": "여러 테스트 백업 정의를 일괄 삭제합니다"}
+    ],
+    "related_commands": ["mkbackup", "lsbackup", "chbackup"],
+    "common_errors": [
+      {"error": "0512-001 Backup definition not found", "cause": "지정한 백업 이름이 존재하지 않습니다", "solution": "lsbackup -a로 현재 정의된 백업 목록을 확인하십시오"}
+    ],
+    "tips": "백업 정의를 삭제하기 전에 해당 백업에 연결된 스케줄을 먼저 확인하고 제거하십시오. 실제 백업 데이터(테이프, 파일)는 별도로 관리해야 합니다.",
+    "see_also": ["mkbackup(1)", "lsbackup(1)"],
+    "danger_level": "caution",
+    "requires_root": true
+  },
+  {
+    "name": "rrestore",
+    "synopsis": "rrestore [-x|-r|-T] [-f Machine:Device] [-v] [File...]",
+    "description": "rrestore 명령은 원격 시스템의 테이프 장치에서 파일을 복원합니다. rdump로 원격 백업된 데이터를 복원할 때 사용됩니다.\n\nrestore 명령의 원격 버전으로, 중앙 백업 서버의 테이프에서 데이터를 가져올 수 있습니다. 원격 인증(/.rhosts 또는 SSH)이 설정되어 있어야 합니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-x", "description": "지정된 파일을 추출합니다"},
+      {"flag": "-r", "description": "전체 파일 시스템을 복원합니다"},
+      {"flag": "-T", "description": "아카이브 목차를 표시합니다"},
+      {"flag": "-f", "description": "원격 장치를 machine:device 형식으로 지정합니다"},
+      {"flag": "-v", "description": "상세 출력 모드를 활성화합니다"}
+    ],
+    "examples": [
+      {"title": "원격 백업에서 복원", "command": "rrestore -xvf backupsvr:/dev/rmt0 ./etc/passwd", "explanation": "원격 테이프에서 특정 파일을 복원합니다"},
+      {"title": "원격 아카이브 목차 조회", "command": "rrestore -Tf backupsvr:/dev/rmt0", "explanation": "원격 테이프의 백업 내용을 확인합니다"},
+      {"title": "원격 전체 복원", "command": "rrestore -rvf backupsvr:/dev/rmt0", "explanation": "원격 테이프에서 전체 파일 시스템을 복원합니다"}
+    ],
+    "related_commands": ["rdump", "restore", "backup"],
+    "common_errors": [
+      {"error": "rrestore: Cannot connect to remote host", "cause": "원격 호스트에 연결할 수 없습니다", "solution": "네트워크 연결과 원격 인증 설정을 확인하십시오"}
+    ],
+    "tips": "원격 복원은 네트워크 대역폭에 크게 의존하므로, 대용량 복원 시에는 직접 테이프를 이동하여 로컬 복원하는 것이 더 빠를 수 있습니다.",
+    "see_also": ["rrestore(1)", "rdump(1)", "restore(1)"],
+    "danger_level": "dangerous",
+    "requires_root": true
+  },
+  {
+    "name": "rsync",
+    "synopsis": "rsync [OPTION...] SRC... [DEST]\nrsync [OPTION...] SRC... [USER@]HOST:DEST\nrsync [OPTION...] [USER@]HOST:SRC... [DEST]",
+    "description": "rsync 명령은 파일과 디렉토리를 효율적으로 동기화하는 도구입니다. 변경된 부분만 전송하는 델타 전송 알고리즘을 사용하여, 전체 복사보다 훨씬 빠르고 네트워크 대역폭을 절약합니다.\n\n로컬 파일 시스템 간 복사, 원격 서버와의 동기화, 미러링 등 다양한 용도로 사용됩니다. SSH를 통한 암호화된 전송을 지원하며, 심볼릭 링크, 권한, 타임스탬프 등의 파일 속성도 보존합니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-a", "description": "아카이브 모드 (-rlptgoD와 동일). 권한, 소유자 등 모든 속성을 보존합니다"},
+      {"flag": "-v", "description": "상세 출력 모드를 활성화합니다"},
+      {"flag": "-z", "description": "전송 중 데이터를 압축합니다"},
+      {"flag": "--delete", "description": "원본에 없는 대상 파일을 삭제합니다"},
+      {"flag": "-n", "description": "실제 전송 없이 시뮬레이션만 수행합니다 (dry-run)"},
+      {"flag": "-e", "description": "원격 셸 프로그램을 지정합니다 (예: ssh)"},
+      {"flag": "--exclude", "description": "제외할 파일 패턴을 지정합니다"}
+    ],
+    "examples": [
+      {"title": "로컬 디렉토리 동기화", "command": "rsync -av /data/ /backup/data/", "explanation": "/data 디렉토리를 /backup/data로 동기화합니다"},
+      {"title": "원격 서버 동기화", "command": "rsync -avz -e ssh /data/ user@backupsvr:/backup/data/", "explanation": "SSH를 통해 원격 서버로 압축 전송합니다"},
+      {"title": "미러링 (삭제 포함)", "command": "rsync -av --delete /source/ /mirror/", "explanation": "원본과 정확히 동일한 미러를 만듭니다 (원본에 없는 파일은 삭제)"}
+    ],
+    "related_commands": ["scp", "sftp", "cp", "rcp"],
+    "common_errors": [
+      {"error": "rsync: connection unexpectedly closed", "cause": "네트워크 연결이 끊어졌거나 원격 서버의 rsync가 실행되지 않았습니다", "solution": "네트워크 상태를 확인하고, 원격 서버에 rsync가 설치되어 있는지 확인하십시오"},
+      {"error": "rsync error: some files could not be transferred", "cause": "일부 파일에 대한 읽기 권한이 없습니다", "solution": "root 권한으로 실행하거나 --no-perms 옵션을 사용하십시오"}
+    ],
+    "tips": "경로 끝에 /를 붙이면 디렉토리 내용만 복사되고, /가 없으면 디렉토리 자체가 복사됩니다. --delete 옵션은 데이터 삭제를 유발하므로 반드시 -n(dry-run)으로 먼저 확인하십시오.",
+    "see_also": ["rsync(1)", "scp(1)", "ssh(1)"],
+    "danger_level": "caution",
+    "requires_root": false
+  },
+  {
+    "name": "savefs",
+    "synopsis": "savefs [-f Device] [-e ExcludeFile] [-v] FileSystem",
+    "description": "savefs 명령은 특정 파일 시스템의 백업을 생성합니다. mksysb가 rootvg 전체를 백업하는 반면, savefs는 개별 파일 시스템 단위로 백업을 수행합니다.\n\n이 명령은 특정 파일 시스템만 빠르게 백업해야 할 때 유용하며, 전체 볼륨 그룹 백업보다 시간과 공간을 절약할 수 있습니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-f", "description": "백업 대상 장치 또는 파일을 지정합니다"},
+      {"flag": "-e", "description": "제외할 파일 목록 파일을 지정합니다"},
+      {"flag": "-v", "description": "상세 출력 모드를 활성화합니다"},
+      {"flag": "-X", "description": "파일 시스템을 자동으로 확장합니다"}
+    ],
+    "examples": [
+      {"title": "파일 시스템 백업", "command": "savefs -f /backup/home_backup.img /home", "explanation": "/home 파일 시스템을 파일로 백업합니다"},
+      {"title": "테이프 백업", "command": "savefs -f /dev/rmt0 -v /data", "explanation": "/data 파일 시스템을 테이프에 상세 모드로 백업합니다"},
+      {"title": "제외 목록 사용", "command": "savefs -f /backup/var.img -e /etc/exclude.var /var", "explanation": "제외 목록을 적용하여 /var 파일 시스템을 백업합니다"}
+    ],
+    "related_commands": ["restfs", "mksysb", "savevg", "backup"],
+    "common_errors": [
+      {"error": "0512-038 Not enough space", "cause": "대상 장치에 백업을 저장할 공간이 부족합니다", "solution": "대상 파일 시스템의 여유 공간을 확인하고 필요시 확장하십시오"}
+    ],
+    "tips": "중요한 파일 시스템만 자주 백업하고 전체 시스템 백업은 주기적으로 수행하는 하이브리드 전략이 효율적입니다. 날짜별 파일명을 사용하면 여러 시점의 백업을 관리할 수 있습니다.",
+    "see_also": ["restfs(1)", "savevg(1)", "mksysb(1)"],
+    "danger_level": "safe",
+    "requires_root": true
+  },
+  {
+    "name": "schedbackup",
+    "synopsis": "schedbackup [-a] [-d Days] [-t Time] [-r Repeat] BackupName",
+    "description": "schedbackup 명령은 백업 작업의 자동 실행 스케줄을 설정합니다. mkbackup으로 정의된 백업을 지정된 시간과 주기로 자동 실행되도록 구성합니다.\n\ncron과 통합되어 지정된 시간에 자동으로 백업이 수행됩니다. 일별, 주별, 월별 백업 스케줄을 유연하게 설정할 수 있습니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-a", "description": "스케줄을 활성화합니다"},
+      {"flag": "-d", "description": "백업을 수행할 요일을 지정합니다 (0=일, 6=토)"},
+      {"flag": "-t", "description": "백업 시작 시간을 지정합니다 (HH:MM)"},
+      {"flag": "-r", "description": "반복 주기를 지정합니다 (daily, weekly, monthly)"},
+      {"flag": "-D", "description": "스케줄을 비활성화합니다"}
+    ],
+    "examples": [
+      {"title": "야간 백업 스케줄", "command": "schedbackup -a -t 02:00 -r daily daily_backup", "explanation": "매일 새벽 2시에 daily_backup을 자동 실행하도록 설정합니다"},
+      {"title": "주간 백업 스케줄", "command": "schedbackup -a -d 0 -t 01:00 -r weekly weekly_full", "explanation": "매주 일요일 새벽 1시에 전체 백업을 실행합니다"},
+      {"title": "스케줄 비활성화", "command": "schedbackup -D daily_backup", "explanation": "daily_backup의 자동 실행 스케줄을 비활성화합니다"}
+    ],
+    "related_commands": ["mkbackup", "lsbackup", "cron", "crontab"],
+    "common_errors": [
+      {"error": "0512-020 Backup definition not found", "cause": "스케줄을 설정하려는 백업 정의가 존재하지 않습니다", "solution": "mkbackup으로 먼저 백업 정의를 생성하십시오"}
+    ],
+    "tips": "백업 스케줄은 시스템 부하가 낮은 야간 시간대로 설정하는 것이 좋습니다. 백업 완료 알림을 메일로 받도록 구성하면 백업 실패를 빠르게 감지할 수 있습니다.",
+    "see_also": ["mkbackup(1)", "crontab(1)"],
+    "danger_level": "caution",
+    "requires_root": true
+  },
+  {
+    "name": "scp",
+    "synopsis": "scp [-12346BCpqrv] [-c Cipher] [-F ConfigFile] [-i IdentityFile] [-l Limit] [-o Option] [-P Port] [[user@]host1:]file1 ... [[user@]host2:]file2",
+    "description": "scp 명령은 SSH 프로토콜을 사용하여 네트워크를 통해 안전하게 파일을 복사합니다. 로컬과 원격 호스트 간, 또는 두 원격 호스트 간의 파일 전송을 지원합니다.\n\nSSH의 암호화를 사용하므로 전송 중 데이터가 보호됩니다. 인증도 SSH 키 또는 패스워드를 통해 이루어집니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-r", "description": "디렉토리를 재귀적으로 복사합니다"},
+      {"flag": "-p", "description": "원본 파일의 권한과 타임스탬프를 보존합니다"},
+      {"flag": "-P", "description": "원격 호스트의 SSH 포트를 지정합니다"},
+      {"flag": "-i", "description": "인증에 사용할 개인 키 파일을 지정합니다"},
+      {"flag": "-l", "description": "대역폭 제한을 Kbit/s 단위로 지정합니다"},
+      {"flag": "-C", "description": "전송 중 압축을 활성화합니다"},
+      {"flag": "-v", "description": "디버그 모드로 상세 정보를 표시합니다"}
+    ],
+    "examples": [
+      {"title": "원격으로 파일 복사", "command": "scp /backup/data.tar.gz user@backupsvr:/backup/", "explanation": "로컬 백업 파일을 원격 서버로 복사합니다"},
+      {"title": "원격에서 파일 가져오기", "command": "scp user@server:/var/log/syslog.log /tmp/", "explanation": "원격 서버의 로그 파일을 로컬로 복사합니다"},
+      {"title": "디렉토리 재귀 복사", "command": "scp -rp /data/config user@backupsvr:/backup/config/", "explanation": "디렉토리 전체를 권한 보존하여 원격으로 복사합니다"}
+    ],
+    "related_commands": ["sftp", "rsync", "ssh", "rcp"],
+    "common_errors": [
+      {"error": "ssh: connect to host server port 22: Connection refused", "cause": "원격 호스트의 SSH 서비스가 실행되지 않거나 포트가 다릅니다", "solution": "원격 호스트의 SSH 서비스 상태를 확인하고, 방화벽 규칙을 점검하십시오"},
+      {"error": "Permission denied (publickey,password)", "cause": "인증이 실패했습니다", "solution": "SSH 키 설정을 확인하거나, 올바른 비밀번호를 사용하십시오"}
+    ],
+    "tips": "대용량 파일 전송에는 rsync가 더 효율적입니다. scp는 단순 파일 복사에 적합하며, -l 옵션으로 대역폭을 제한하면 네트워크 영향을 최소화할 수 있습니다.",
+    "see_also": ["scp(1)", "ssh(1)", "sftp(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "sftp",
+    "synopsis": "sftp [-1246Cpqrv] [-B BufferSize] [-b BatchFile] [-c Cipher] [-F ConfigFile] [-i IdentityFile] [-l Limit] [-o Option] [-P Port] [user@]host[:path]",
+    "description": "sftp 명령은 SSH 프로토콜 기반의 대화형 파일 전송 프로그램입니다. FTP와 유사한 인터페이스를 제공하면서도 SSH의 암호화를 통해 안전한 파일 전송을 보장합니다.\n\n대화형 모드에서 get, put, ls, cd 등의 명령을 사용할 수 있으며, -b 옵션으로 배치 파일을 지정하여 자동화된 파일 전송도 가능합니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-b", "description": "배치 모드로 실행할 명령 파일을 지정합니다"},
+      {"flag": "-P", "description": "연결할 SSH 포트를 지정합니다"},
+      {"flag": "-i", "description": "인증에 사용할 개인 키 파일을 지정합니다"},
+      {"flag": "-r", "description": "디렉토리를 재귀적으로 전송합니다"},
+      {"flag": "-C", "description": "압축을 활성화합니다"},
+      {"flag": "-v", "description": "디버그 모드를 활성화합니다"}
+    ],
+    "examples": [
+      {"title": "대화형 SFTP 접속", "command": "sftp user@backupsvr", "explanation": "원격 서버에 SFTP로 접속합니다"},
+      {"title": "배치 파일 전송", "command": "sftp -b transfer.batch user@backupsvr", "explanation": "배치 파일의 명령을 자동으로 실행합니다"},
+      {"title": "직접 파일 다운로드", "command": "sftp user@server:/backup/data.tar.gz /local/backup/", "explanation": "원격 파일을 직접 로컬로 다운로드합니다"}
+    ],
+    "related_commands": ["scp", "ssh", "ftp", "rsync"],
+    "common_errors": [
+      {"error": "Couldn't read packet: Connection reset by peer", "cause": "연결이 원격 호스트에 의해 끊어졌습니다", "solution": "네트워크 안정성을 확인하고, SSH 설정에서 KeepAlive를 활성화하십시오"}
+    ],
+    "tips": "자동화된 백업 전송에는 SSH 키 인증과 배치 모드(-b)를 함께 사용하십시오. 배치 파일에 get, put 등의 명령을 미리 작성하면 스크립트에서 쉽게 사용할 수 있습니다.",
+    "see_also": ["sftp(1)", "ssh(1)", "scp(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "snapbackup",
+    "synopsis": "snapbackup [-s SnapName] [-f Device] [-v] FileSystem",
+    "description": "snapbackup 명령은 JFS2 스냅샷을 활용한 온라인 백업을 수행합니다. 파일 시스템을 언마운트하지 않고도 특정 시점의 일관된 백업을 생성할 수 있습니다.\n\nbacksnap과 유사하지만, 스냅샷 관리를 더 세밀하게 제어할 수 있습니다. 데이터베이스와 같이 지속적으로 변경되는 환경에서 안전한 백업을 위해 사용됩니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-s", "description": "사용할 스냅샷의 이름을 지정합니다"},
+      {"flag": "-f", "description": "백업 대상 장치 또는 파일을 지정합니다"},
+      {"flag": "-v", "description": "상세 출력 모드를 활성화합니다"},
+      {"flag": "-c", "description": "백업 완료 후 스냅샷을 자동으로 삭제합니다"},
+      {"flag": "-p", "description": "미리보기 모드를 활성화합니다"}
+    ],
+    "examples": [
+      {"title": "스냅샷 기반 백업", "command": "snapbackup -s dbsnap -f /backup/db_backup.img /database", "explanation": "dbsnap 스냅샷을 사용하여 /database 파일 시스템을 백업합니다"},
+      {"title": "자동 정리 백업", "command": "snapbackup -s snap1 -f /dev/rmt0 -c /data", "explanation": "백업 후 스냅샷을 자동 삭제하면서 /data를 테이프에 백업합니다"},
+      {"title": "미리보기", "command": "snapbackup -s snap1 -f /backup/test.img -p /data", "explanation": "실제 백업 없이 작업 결과를 미리 확인합니다"}
+    ],
+    "related_commands": ["backsnap", "snapshot", "mksysb", "savefs"],
+    "common_errors": [
+      {"error": "0506-342 Snapshot does not exist", "cause": "지정한 스냅샷이 존재하지 않습니다", "solution": "snapshot 명령으로 먼저 스냅샷을 생성하거나 올바른 이름을 지정하십시오"}
+    ],
+    "tips": "데이터베이스 백업 시에는 DB를 hot backup 모드로 전환한 후 스냅샷을 생성하면 데이터 정합성을 보장할 수 있습니다.",
+    "see_also": ["snapshot(1)", "backsnap(1)"],
+    "danger_level": "caution",
+    "requires_root": true
+  },
+  {
+    "name": "tapebackup",
+    "synopsis": "tapebackup [-f Device] [-b BlockSize] [-v] [-L Label] [Path...]",
+    "description": "tapebackup 명령은 테이프 장치에 데이터를 백업합니다. 지정된 경로의 파일과 디렉토리를 테이프에 기록하며, 테이프 관리 기능도 포함합니다.\n\n테이프 미디어의 레이블 지정, 블록 크기 설정, 다중 볼륨 지원 등 테이프 백업에 특화된 기능을 제공합니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-f", "description": "테이프 장치를 지정합니다"},
+      {"flag": "-b", "description": "블록 크기를 지정합니다"},
+      {"flag": "-v", "description": "상세 출력 모드를 활성화합니다"},
+      {"flag": "-L", "description": "테이프 레이블을 지정합니다"},
+      {"flag": "-c", "description": "데이터를 압축합니다"}
+    ],
+    "examples": [
+      {"title": "디렉토리 테이프 백업", "command": "tapebackup -f /dev/rmt0 -v /data /home", "explanation": "/data와 /home 디렉토리를 테이프에 백업합니다"},
+      {"title": "레이블 지정 백업", "command": "tapebackup -f /dev/rmt0 -L DAILY_20240101 /data", "explanation": "날짜 레이블이 지정된 테이프 백업을 수행합니다"},
+      {"title": "압축 백업", "command": "tapebackup -f /dev/rmt0 -c -v /database", "explanation": "데이터를 압축하여 테이프에 백업합니다"}
+    ],
+    "related_commands": ["taperestore", "backup", "restore", "tctl"],
+    "common_errors": [
+      {"error": "0511-054 Cannot open device /dev/rmt0", "cause": "테이프 장치를 열 수 없습니다", "solution": "장치가 Available 상태인지 lsdev로 확인하고, 테이프가 삽입되어 있는지 확인하십시오"}
+    ],
+    "tips": "테이프 백업 전에 tctl status로 테이프 상태를 확인하고, 테이프 끝에 추가할지 처음부터 쓸지 결정하십시오. 하드웨어 압축을 지원하는 테이프는 소프트웨어 압축(-c)과 동시에 사용하지 마십시오.",
+    "see_also": ["taperestore(1)", "tctl(1)"],
+    "danger_level": "caution",
+    "requires_root": true
+  },
+  {
+    "name": "taperestore",
+    "synopsis": "taperestore [-f Device] [-x] [-t] [-v] [File...]",
+    "description": "taperestore 명령은 테이프 장치에서 데이터를 복원합니다. tapebackup으로 생성된 테이프 백업에서 파일을 추출하거나 전체 복원을 수행합니다.\n\n개별 파일 추출, 아카이브 목차 조회, 전체 복원 등의 기능을 제공합니다. 테이프 위치 지정과 다중 볼륨 처리도 지원합니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-f", "description": "테이프 장치를 지정합니다"},
+      {"flag": "-x", "description": "지정된 파일을 추출합니다"},
+      {"flag": "-t", "description": "테이프의 목차를 표시합니다"},
+      {"flag": "-v", "description": "상세 출력 모드를 활성화합니다"},
+      {"flag": "-d", "description": "대상 디렉토리를 지정합니다"}
+    ],
+    "examples": [
+      {"title": "테이프 목차 조회", "command": "taperestore -f /dev/rmt0 -t", "explanation": "테이프에 저장된 파일 목록을 표시합니다"},
+      {"title": "특정 파일 복원", "command": "taperestore -f /dev/rmt0 -x /data/important.db", "explanation": "테이프에서 특정 파일만 추출합니다"},
+      {"title": "전체 복원", "command": "taperestore -f /dev/rmt0 -xv", "explanation": "테이프의 모든 파일을 상세 출력과 함께 복원합니다"}
+    ],
+    "related_commands": ["tapebackup", "restore", "tctl"],
+    "common_errors": [
+      {"error": "0511-174 Tape positioning error", "cause": "테이프 헤드 위치가 올바르지 않습니다", "solution": "tctl rewind로 테이프를 되감은 후 다시 시도하십시오"}
+    ],
+    "tips": "복원 전에 항상 -t 옵션으로 테이프 내용을 먼저 확인하십시오. 잘못된 테이프에서 복원하면 현재 데이터가 덮어써질 수 있습니다.",
+    "see_also": ["tapebackup(1)", "tctl(1)", "restore(1)"],
+    "danger_level": "dangerous",
+    "requires_root": true
+  },
+  {
+    "name": "verifytape",
+    "synopsis": "verifytape [-f Device] [-v] [-c]",
+    "description": "verifytape 명령은 테이프 백업의 무결성을 검증합니다. 테이프에 기록된 데이터를 읽어 오류가 없는지, 데이터가 정상적으로 복원 가능한지 확인합니다.\n\n백업 후 검증 과정은 데이터 보호의 필수 단계입니다. 테이프 미디어의 물리적 손상이나 기록 오류를 사전에 발견할 수 있습니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-f", "description": "검증할 테이프 장치를 지정합니다"},
+      {"flag": "-v", "description": "상세 출력 모드를 활성화합니다"},
+      {"flag": "-c", "description": "체크섬 검증을 수행합니다"}
+    ],
+    "examples": [
+      {"title": "기본 검증", "command": "verifytape -f /dev/rmt0", "explanation": "테이프 백업의 기본 무결성을 검증합니다"},
+      {"title": "상세 검증", "command": "verifytape -f /dev/rmt0 -v -c", "explanation": "체크섬을 포함한 상세 검증을 수행합니다"},
+      {"title": "비되감기 장치 검증", "command": "verifytape -f /dev/rmt0.1", "explanation": "테이프를 되감지 않는 장치로 검증합니다"}
+    ],
+    "related_commands": ["tapebackup", "taperestore", "tctl"],
+    "common_errors": [
+      {"error": "Verification failed: data mismatch at block N", "cause": "테이프의 특정 블록에서 데이터 불일치가 발견되었습니다", "solution": "해당 테이프를 폐기하고 새 테이프로 백업을 다시 수행하십시오. 테이프 드라이브 헤드 청소도 권장합니다"}
+    ],
+    "tips": "모든 백업 후에는 반드시 verifytape로 검증하십시오. 검증 없는 백업은 복원 시점에 실패할 위험이 있습니다. 테이프 드라이브의 정기적인 헤드 청소도 데이터 무결성에 중요합니다.",
+    "see_also": ["tapebackup(1)", "tctl(1)"],
+    "danger_level": "safe",
+    "requires_root": true
+  },
+  {
+    "name": "volcopy",
+    "synopsis": "volcopy [-F FSType] [-a] [-s] FSName SpecialSrc VolSrc SpecialDest VolDest",
+    "description": "volcopy 명령은 파일 시스템을 볼륨 단위로 복사합니다. 원본 장치의 파일 시스템을 대상 장치로 정확하게 복제하며, labelit 명령으로 설정된 볼륨 레이블을 사용하여 정확성을 검증합니다.\n\n이 명령은 블록 단위 복사를 수행하므로 파일 시스템의 모든 데이터와 메타데이터가 정확히 보존됩니다. 디스크 마이그레이션이나 복제에 유용합니다.",
+    "category": "backup",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-F", "description": "파일 시스템 유형을 지정합니다"},
+      {"flag": "-a", "description": "대화형 확인 없이 자동으로 실행합니다"},
+      {"flag": "-s", "description": "특수 파일 확인을 건너뜁니다"}
+    ],
+    "examples": [
+      {"title": "볼륨 복사", "command": "volcopy rootfs /dev/hd4 vol01 /dev/hd10 vol02", "explanation": "/dev/hd4의 rootfs 파일 시스템을 /dev/hd10으로 복사합니다"},
+      {"title": "자동 모드 복사", "command": "volcopy -a datafs /dev/datalv srcvol /dev/destlv dstvol", "explanation": "확인 프롬프트 없이 자동으로 볼륨을 복사합니다"},
+      {"title": "JFS2 볼륨 복사", "command": "volcopy -F jfs2 appfs /dev/applv01 v01 /dev/applv02 v02", "explanation": "JFS2 파일 시스템의 볼륨을 복사합니다"}
+    ],
+    "related_commands": ["labelit", "dd", "cp", "mkfs"],
+    "common_errors": [
+      {"error": "volcopy: label mismatch", "cause": "원본 또는 대상의 볼륨 레이블이 지정한 값과 일치하지 않습니다", "solution": "labelit으로 올바른 레이블을 확인하거나 설정한 후 다시 시도하십시오"}
+    ],
+    "tips": "volcopy는 블록 수준 복사이므로 대상 장치의 크기가 원본보다 크거나 같아야 합니다. 복사 전에 대상 파일 시스템이 언마운트되어 있는지 반드시 확인하십시오.",
+    "see_also": ["volcopy(1M)", "labelit(1M)", "dd(1)"],
+    "danger_level": "dangerous",
+    "requires_root": true
+  }
+]

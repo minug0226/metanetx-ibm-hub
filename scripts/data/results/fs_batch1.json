@@ -1,0 +1,754 @@
+[
+  {
+    "name": "aclconvert",
+    "synopsis": "aclconvert [-R] [-D] file ...",
+    "description": "aclconvert 명령은 파일의 액세스 제어 목록(ACL) 형식을 변환하는 데 사용됩니다. AIX에서는 POSIX 기반 ACL과 NFS4 기반 ACL 두 가지 유형을 지원하며, 이 명령을 통해 두 형식 간 변환이 가능합니다.\n\n이 명령은 파일 시스템 마이그레이션이나 NFS 환경에서의 권한 호환성 확보를 위해 주로 사용됩니다. 변환 과정에서 기존 ACL의 세부 권한이 손실될 수 있으므로, 변환 전에 기존 ACL을 백업하는 것이 권장됩니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-R", "description": "하위 디렉토리를 포함하여 재귀적으로 ACL을 변환합니다."},
+      {"flag": "-D", "description": "디렉토리의 기본 ACL도 함께 변환합니다."},
+      {"flag": "-t", "description": "변환 대상 ACL 유형을 지정합니다 (POSIX 또는 NFS4)."}
+    ],
+    "examples": [
+      {"title": "기본 ACL 변환", "command": "aclconvert /data/file1", "explanation": "file1의 ACL 형식을 변환합니다."},
+      {"title": "재귀적 변환", "command": "aclconvert -R /data/project", "explanation": "/data/project 디렉토리 및 모든 하위 항목의 ACL을 재귀적으로 변환합니다."},
+      {"title": "기본 ACL 포함 변환", "command": "aclconvert -R -D /data/shared", "explanation": "디렉토리의 기본 ACL까지 포함하여 재귀적으로 변환합니다."}
+    ],
+    "related_commands": ["acledit", "aclget", "aclput", "chmod"],
+    "common_errors": [
+      {"error": "aclconvert: 0654-034 Operation not supported", "cause": "파일 시스템이 대상 ACL 유형을 지원하지 않습니다.", "solution": "파일 시스템이 해당 ACL 유형을 지원하는지 확인하십시오. JFS2 파일 시스템에서만 NFS4 ACL이 지원됩니다."},
+      {"error": "aclconvert: permission denied", "cause": "파일에 대한 소유권 또는 적절한 권한이 없습니다.", "solution": "root 사용자로 실행하거나 파일 소유자로 실행하십시오."}
+    ],
+    "tips": "ACL 변환 전에 반드시 aclget 명령으로 현재 ACL을 백업하십시오. 변환 과정에서 세부 권한이 손실될 수 있습니다.",
+    "see_also": ["acledit(1)", "aclget(1)", "aclput(1)"],
+    "danger_level": "caution",
+    "requires_root": false
+  },
+  {
+    "name": "acledit",
+    "synopsis": "acledit [-t acl_type] file",
+    "description": "acledit 명령은 파일 또는 디렉토리의 액세스 제어 목록(ACL)을 대화형으로 편집할 수 있게 해주는 명령입니다. 기본 에디터(EDITOR 환경 변수에 설정된)를 사용하여 ACL 항목을 수정할 수 있습니다.\n\nACL을 편집하면 표준 UNIX 파일 권한(rwx)보다 더 세밀한 접근 제어가 가능합니다. 특정 사용자나 그룹에 대해 개별적인 읽기, 쓰기, 실행 권한을 설정할 수 있습니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-t acl_type", "description": "편집할 ACL 유형을 지정합니다 (POSIX 또는 NFS4)."},
+      {"flag": "-v", "description": "상세 모드로 ACL 편집 과정의 세부 정보를 표시합니다."}
+    ],
+    "examples": [
+      {"title": "파일 ACL 편집", "command": "acledit /data/important.txt", "explanation": "important.txt 파일의 ACL을 대화형 에디터로 편집합니다."},
+      {"title": "NFS4 ACL 편집", "command": "acledit -t NFS4 /data/shared_file", "explanation": "NFS4 형식의 ACL을 지정하여 편집합니다."},
+      {"title": "POSIX ACL 편집", "command": "acledit -t POSIX /data/config.cfg", "explanation": "POSIX 형식의 ACL을 명시적으로 지정하여 편집합니다."}
+    ],
+    "related_commands": ["aclget", "aclput", "aclconvert", "chmod"],
+    "common_errors": [
+      {"error": "acledit: 0654-001 The file access mode is not valid", "cause": "ACL 항목의 형식이 올바르지 않습니다.", "solution": "ACL 항목 형식을 확인하고 올바른 구문으로 수정하십시오."},
+      {"error": "acledit: 0654-002 Cannot open file", "cause": "파일이 존재하지 않거나 접근 권한이 없습니다.", "solution": "파일 경로를 확인하고, 파일 소유자 또는 root로 실행하십시오."}
+    ],
+    "tips": "EDITOR 환경 변수를 vi 또는 원하는 에디터로 설정한 후 사용하면 편리합니다. export EDITOR=vi를 사용하십시오.",
+    "see_also": ["aclget(1)", "aclput(1)", "chmod(1)"],
+    "danger_level": "caution",
+    "requires_root": false
+  },
+  {
+    "name": "aclget",
+    "synopsis": "aclget [-t acl_type] [-o outfile] file",
+    "description": "aclget 명령은 파일 또는 디렉토리의 현재 액세스 제어 목록(ACL)을 표시하거나 파일로 저장하는 명령입니다. ACL 백업이나 다른 파일에 동일한 ACL을 적용하기 위한 용도로 사용됩니다.\n\n이 명령의 출력은 aclput 명령의 입력으로 사용할 수 있어, ACL을 한 파일에서 다른 파일로 복사하는 것이 가능합니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-t acl_type", "description": "출력할 ACL 유형을 지정합니다 (POSIX 또는 NFS4)."},
+      {"flag": "-o outfile", "description": "ACL 출력을 지정된 파일에 저장합니다."},
+      {"flag": "-p", "description": "ACL을 파싱 가능한 형식으로 출력합니다."}
+    ],
+    "examples": [
+      {"title": "ACL 조회", "command": "aclget /data/file1", "explanation": "file1의 현재 ACL을 화면에 출력합니다."},
+      {"title": "ACL 파일로 저장", "command": "aclget -o /tmp/acl_backup /data/file1", "explanation": "file1의 ACL을 /tmp/acl_backup 파일에 저장합니다."},
+      {"title": "NFS4 ACL 조회", "command": "aclget -t NFS4 /data/shared", "explanation": "NFS4 형식의 ACL만 조회합니다."}
+    ],
+    "related_commands": ["aclput", "acledit", "aclconvert", "ls"],
+    "common_errors": [
+      {"error": "aclget: 0654-003 Cannot get ACL information", "cause": "파일이 존재하지 않거나 파일 시스템이 ACL을 지원하지 않습니다.", "solution": "파일 경로와 파일 시스템 유형을 확인하십시오."}
+    ],
+    "tips": "ACL 변경 전에 항상 aclget -o로 현재 ACL을 백업해 두면, 문제 발생 시 aclput으로 쉽게 복원할 수 있습니다.",
+    "see_also": ["aclput(1)", "acledit(1)", "ls(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "aclput",
+    "synopsis": "aclput [-t acl_type] [-i infile] file",
+    "description": "aclput 명령은 파일 또는 디렉토리에 액세스 제어 목록(ACL)을 설정하는 명령입니다. 표준 입력 또는 파일에서 ACL 정의를 읽어 지정된 파일에 적용합니다.\n\naclget 명령으로 저장한 ACL 파일을 입력으로 사용하여, 동일한 ACL을 여러 파일에 일괄 적용할 수 있습니다. 이를 통해 일관된 접근 제어 정책을 유지할 수 있습니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-t acl_type", "description": "적용할 ACL 유형을 지정합니다."},
+      {"flag": "-i infile", "description": "입력으로 사용할 ACL 파일을 지정합니다."},
+      {"flag": "-R", "description": "하위 디렉토리를 포함하여 재귀적으로 ACL을 적용합니다."}
+    ],
+    "examples": [
+      {"title": "ACL 파일로부터 적용", "command": "aclput -i /tmp/acl_backup /data/file2", "explanation": "백업된 ACL 파일의 설정을 file2에 적용합니다."},
+      {"title": "파이프를 통한 ACL 복사", "command": "aclget /data/file1 | aclput /data/file2", "explanation": "file1의 ACL을 file2에 동일하게 복사합니다."},
+      {"title": "표준 입력으로 ACL 설정", "command": "aclput /data/newfile < acl_template.txt", "explanation": "acl_template.txt 파일에 정의된 ACL을 newfile에 적용합니다."}
+    ],
+    "related_commands": ["aclget", "acledit", "chmod", "chown"],
+    "common_errors": [
+      {"error": "aclput: 0654-004 Invalid ACL entry", "cause": "입력된 ACL 형식이 올바르지 않습니다.", "solution": "aclget 명령의 출력 형식을 참고하여 ACL 항목을 올바르게 작성하십시오."},
+      {"error": "aclput: 0654-005 Permission denied", "cause": "파일에 대한 소유권이 없습니다.", "solution": "파일 소유자 또는 root 권한으로 실행하십시오."}
+    ],
+    "tips": "aclget과 aclput을 조합하면 파이프라인으로 ACL을 복사할 수 있어 매우 편리합니다. 대량 파일에 적용할 때는 find와 xargs를 함께 사용하십시오.",
+    "see_also": ["aclget(1)", "acledit(1)", "chmod(1)"],
+    "danger_level": "caution",
+    "requires_root": false
+  },
+  {
+    "name": "backbyinode",
+    "synopsis": "backbyinode [-v] [-l level] [-f device] filesystem",
+    "description": "backbyinode 명령은 inode 기반으로 파일 시스템을 백업하는 명령입니다. 전통적인 파일 이름 기반 백업과 달리, inode 순서대로 파일을 읽어 디스크 I/O를 최적화합니다.\n\n이 명령은 대규모 파일 시스템의 전체 또는 증분 백업에 효과적이며, restbyinode 명령으로 복원할 수 있습니다. 백업 레벨을 지정하여 증분 백업을 수행할 수 있습니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-v", "description": "상세 모드로 백업되는 파일 목록을 출력합니다."},
+      {"flag": "-l level", "description": "백업 레벨을 지정합니다 (0=전체, 1-9=증분)."},
+      {"flag": "-f device", "description": "백업 대상 장치 또는 파일을 지정합니다."},
+      {"flag": "-q", "description": "미디어 교체 없이 백업합니다."}
+    ],
+    "examples": [
+      {"title": "전체 백업", "command": "backbyinode -l 0 -f /dev/rmt0 /home", "explanation": "/home 파일 시스템을 테이프 장치에 전체 백업합니다."},
+      {"title": "증분 백업", "command": "backbyinode -l 1 -f /backup/home.bak /home", "explanation": "레벨 1 증분 백업을 파일로 수행합니다."},
+      {"title": "상세 모드 백업", "command": "backbyinode -v -l 0 -f /dev/rmt0 /data", "explanation": "백업되는 파일 목록을 표시하면서 전체 백업을 수행합니다."}
+    ],
+    "related_commands": ["restbyinode", "backup", "tar", "dd"],
+    "common_errors": [
+      {"error": "backbyinode: Cannot open device", "cause": "백업 장치에 접근할 수 없습니다.", "solution": "장치가 올바르게 연결되어 있고, 적절한 권한이 있는지 확인하십시오."},
+      {"error": "backbyinode: Filesystem is busy", "cause": "파일 시스템이 사용 중이어서 일관된 백업을 생성할 수 없습니다.", "solution": "가능하면 파일 시스템을 언마운트하거나, 사용량이 적은 시간에 백업하십시오."}
+    ],
+    "tips": "대규모 파일 시스템에서는 inode 기반 백업이 파일 이름 기반보다 훨씬 빠릅니다. 정기 백업에는 cron과 함께 증분 백업 레벨을 활용하십시오.",
+    "see_also": ["restbyinode(1)", "backup(1)", "tar(1)"],
+    "danger_level": "safe",
+    "requires_root": true
+  },
+  {
+    "name": "basename",
+    "synopsis": "basename string [suffix]",
+    "description": "basename 명령은 경로명에서 디렉토리 부분을 제거하고 파일 이름만 추출하는 명령입니다. 선택적으로 접미사(suffix)를 지정하면 파일 이름에서 해당 접미사도 제거합니다.\n\n셸 스크립트에서 파일명 처리에 매우 자주 사용되는 유틸리티입니다. dirname 명령과 함께 사용하여 경로의 각 구성 요소를 분리할 수 있습니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "suffix", "description": "파일 이름에서 제거할 접미사를 지정합니다."},
+      {"flag": "-a", "description": "여러 인자를 처리합니다."},
+      {"flag": "-s suffix", "description": "접미사를 옵션으로 지정합니다."}
+    ],
+    "examples": [
+      {"title": "파일명 추출", "command": "basename /home/user/document.txt", "explanation": "경로에서 'document.txt'만 추출합니다."},
+      {"title": "확장자 제거", "command": "basename /home/user/script.sh .sh", "explanation": "'script'만 출력합니다 (.sh 접미사 제거)."},
+      {"title": "셸 스크립트에서 활용", "command": "for f in /data/*.csv; do echo $(basename $f .csv); done", "explanation": "모든 CSV 파일의 확장자를 제거한 이름만 출력합니다."}
+    ],
+    "related_commands": ["dirname", "realpath", "readlink"],
+    "common_errors": [
+      {"error": "basename: missing operand", "cause": "인자가 제공되지 않았습니다.", "solution": "최소 하나의 문자열 인자를 제공하십시오."}
+    ],
+    "tips": "셸 스크립트에서 파일명과 확장자를 분리할 때 basename과 dirname을 함께 활용하면 깔끔한 코드를 작성할 수 있습니다.",
+    "see_also": ["dirname(1)", "readlink(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "bunzip2",
+    "synopsis": "bunzip2 [-fkvsV] file ...",
+    "description": "bunzip2 명령은 bzip2로 압축된 파일을 해제하는 명령입니다. .bz2 확장자를 가진 파일을 원본 파일로 복원합니다. bzip2 -d와 동일한 동작을 수행합니다.\n\nbzip2는 gzip보다 높은 압축률을 제공하지만 압축/해제 속도가 느립니다. 대용량 로그 파일이나 데이터 파일의 압축 해제에 주로 사용됩니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-f", "description": "강제 해제합니다. 기존 파일이 있으면 덮어씁니다."},
+      {"flag": "-k", "description": "압축 해제 후 원본 .bz2 파일을 유지합니다."},
+      {"flag": "-v", "description": "상세 모드로 압축률 등 정보를 표시합니다."},
+      {"flag": "-s", "description": "메모리 사용량을 줄여 해제합니다."},
+      {"flag": "-V", "description": "버전 정보를 출력합니다."}
+    ],
+    "examples": [
+      {"title": "기본 압축 해제", "command": "bunzip2 archive.bz2", "explanation": "archive.bz2를 해제하여 archive 파일을 생성합니다."},
+      {"title": "원본 유지 해제", "command": "bunzip2 -k logfile.bz2", "explanation": "압축 해제 후에도 원본 .bz2 파일을 삭제하지 않고 유지합니다."},
+      {"title": "상세 모드 해제", "command": "bunzip2 -v data.bz2", "explanation": "압축률과 파일 정보를 표시하면서 해제합니다."}
+    ],
+    "related_commands": ["bzip2", "gzip", "gunzip", "compress"],
+    "common_errors": [
+      {"error": "bunzip2: file.bz2 is not a bzip2 file", "cause": "파일이 bzip2 형식으로 압축되지 않았습니다.", "solution": "file 명령으로 파일 형식을 확인하고, 적절한 해제 도구를 사용하십시오."},
+      {"error": "bunzip2: file already exists", "cause": "해제될 파일명과 동일한 파일이 이미 존재합니다.", "solution": "-f 옵션을 사용하여 강제 덮어쓰기하거나, 기존 파일을 먼저 이동하십시오."}
+    ],
+    "tips": "-k 옵션으로 원본 압축 파일을 보존하는 것이 안전합니다. 특히 처음 해제할 때는 원본을 유지하는 것이 좋습니다.",
+    "see_also": ["bzip2(1)", "gzip(1)", "compress(1)"],
+    "danger_level": "caution",
+    "requires_root": false
+  },
+  {
+    "name": "bzip2",
+    "synopsis": "bzip2 [-cdfkqstvzV123456789] file ...",
+    "description": "bzip2 명령은 Burrows-Wheeler 블록 정렬 텍스트 압축 알고리즘과 허프만 코딩을 사용하여 파일을 압축하는 명령입니다. gzip보다 일반적으로 10-15% 더 높은 압축률을 제공합니다.\n\n압축된 파일은 .bz2 확장자가 붙으며, 원본 파일의 권한, 소유권, 수정 시간이 보존됩니다. 대용량 로그 파일 아카이빙에 많이 활용됩니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-c", "description": "압축 결과를 표준 출력으로 보냅니다."},
+      {"flag": "-d", "description": "압축을 해제합니다 (bunzip2와 동일)."},
+      {"flag": "-f", "description": "강제 압축합니다. 기존 파일을 덮어씁니다."},
+      {"flag": "-k", "description": "압축 후 원본 파일을 유지합니다."},
+      {"flag": "-v", "description": "상세 모드로 압축률을 표시합니다."},
+      {"flag": "-1 ~ -9", "description": "압축 레벨을 지정합니다 (1=빠름, 9=최대 압축)."}
+    ],
+    "examples": [
+      {"title": "기본 압축", "command": "bzip2 largefile.log", "explanation": "largefile.log를 압축하여 largefile.log.bz2를 생성합니다."},
+      {"title": "최대 압축", "command": "bzip2 -9 database_dump.sql", "explanation": "최대 압축률로 SQL 덤프 파일을 압축합니다."},
+      {"title": "원본 유지 압축", "command": "bzip2 -kv report.csv", "explanation": "원본 파일을 유지하면서 압축하고 압축률을 표시합니다."}
+    ],
+    "related_commands": ["bunzip2", "gzip", "compress", "tar"],
+    "common_errors": [
+      {"error": "bzip2: Input file already has .bz2 suffix", "cause": "이미 .bz2 확장자를 가진 파일을 다시 압축하려고 했습니다.", "solution": "-f 옵션을 사용하거나, 파일이 이미 압축되어 있는지 확인하십시오."},
+      {"error": "bzip2: No space left on device", "cause": "디스크 공간이 부족합니다.", "solution": "디스크 공간을 확보한 후 다시 시도하십시오."}
+    ],
+    "tips": "대용량 파일을 압축할 때는 bzip2 -9보다 bzip2 -6(기본값)이 속도 대비 압축률이 좋습니다. 압축률 차이는 크지 않지만 시간 차이는 상당합니다.",
+    "see_also": ["bunzip2(1)", "gzip(1)", "tar(1)"],
+    "danger_level": "caution",
+    "requires_root": false
+  },
+  {
+    "name": "cat",
+    "synopsis": "cat [-benstuv] [file ...]",
+    "description": "cat 명령은 하나 이상의 파일 내용을 표준 출력으로 연결하여 출력하는 명령입니다. 파일 내용 확인, 파일 결합, 파일 생성 등 다양한 용도로 사용됩니다.\n\n여러 파일을 연결(concatenate)하는 것이 원래 목적이지만, 단일 파일 내용 확인용으로도 가장 많이 사용됩니다. 리다이렉션과 함께 사용하여 파일을 생성하거나 결합할 수 있습니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-b", "description": "비어있지 않은 줄에만 줄 번호를 표시합니다."},
+      {"flag": "-e", "description": "각 줄 끝에 $ 기호를 표시합니다."},
+      {"flag": "-n", "description": "모든 줄에 줄 번호를 표시합니다."},
+      {"flag": "-s", "description": "연속된 빈 줄을 하나로 축소합니다."},
+      {"flag": "-t", "description": "탭 문자를 ^I로 표시합니다."},
+      {"flag": "-v", "description": "비출력 문자를 가시적으로 표시합니다."}
+    ],
+    "examples": [
+      {"title": "파일 내용 확인", "command": "cat /etc/hosts", "explanation": "/etc/hosts 파일의 내용을 화면에 출력합니다."},
+      {"title": "줄 번호 표시", "command": "cat -n /etc/passwd", "explanation": "줄 번호와 함께 /etc/passwd 파일 내용을 출력합니다."},
+      {"title": "파일 결합", "command": "cat file1.txt file2.txt > combined.txt", "explanation": "두 파일의 내용을 결합하여 combined.txt에 저장합니다."}
+    ],
+    "related_commands": ["more", "less", "head", "tail", "tee"],
+    "common_errors": [
+      {"error": "cat: cannot open file: No such file or directory", "cause": "지정한 파일이 존재하지 않습니다.", "solution": "파일 경로를 확인하고, ls 명령으로 파일 존재 여부를 확인하십시오."},
+      {"error": "cat: cannot open file: Permission denied", "cause": "파일 읽기 권한이 없습니다.", "solution": "chmod로 읽기 권한을 부여하거나, 적절한 사용자로 실행하십시오."}
+    ],
+    "tips": "대용량 파일은 cat 대신 less나 head/tail을 사용하십시오. cat으로 큰 파일을 출력하면 터미널이 느려질 수 있습니다.",
+    "see_also": ["more(1)", "less(1)", "head(1)", "tail(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "chfilesys",
+    "synopsis": "chfilesys -f filesystem [-a attribute=value ...]",
+    "description": "chfilesys 명령은 /etc/filesystems 파일에 정의된 파일 시스템의 속성을 변경하는 명령입니다. 마운트 포인트, 마운트 옵션, 파일 시스템 유형 등을 수정할 수 있습니다.\n\n이 명령은 파일 시스템의 메타데이터만 변경하며, 실제 파일 시스템 크기나 구조를 변경하지는 않습니다. 파일 시스템 크기 변경에는 chfs 명령을 사용해야 합니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-f filesystem", "description": "변경할 파일 시스템을 지정합니다."},
+      {"flag": "-a attribute=value", "description": "변경할 속성과 값을 지정합니다."},
+      {"flag": "-n nodename", "description": "노드 이름을 지정합니다."}
+    ],
+    "examples": [
+      {"title": "마운트 옵션 변경", "command": "chfilesys -f /data -a options=rw,nosuid", "explanation": "/data 파일 시스템의 마운트 옵션을 rw,nosuid로 변경합니다."},
+      {"title": "자동 마운트 설정", "command": "chfilesys -f /backup -a mount=true", "explanation": "/backup 파일 시스템이 부팅 시 자동 마운트되도록 설정합니다."},
+      {"title": "파일 시스템 유형 변경", "command": "chfilesys -f /data -a vfs=jfs2", "explanation": "/data 파일 시스템의 VFS 유형을 JFS2로 변경합니다."}
+    ],
+    "related_commands": ["chfs", "lsfs", "crfs", "mount"],
+    "common_errors": [
+      {"error": "chfilesys: 0506-001 filesystem not found", "cause": "/etc/filesystems에 해당 파일 시스템이 정의되어 있지 않습니다.", "solution": "lsfs 명령으로 등록된 파일 시스템을 확인하십시오."},
+      {"error": "chfilesys: 0506-002 Invalid attribute", "cause": "올바르지 않은 속성 이름을 지정했습니다.", "solution": "올바른 속성 이름을 사용하십시오 (mount, options, vfs 등)."}
+    ],
+    "tips": "파일 시스템 속성 변경 후에는 반드시 lsfs로 변경 내용을 확인하십시오. 변경 사항은 다음 마운트 시에 적용됩니다.",
+    "see_also": ["chfs(1)", "lsfs(1)", "crfs(1)"],
+    "danger_level": "caution",
+    "requires_root": true
+  },
+  {
+    "name": "chfs",
+    "synopsis": "chfs [-a attribute=value ...] [-m newmountpoint] [-u mountgroup] [-A {yes|no}] filesystem",
+    "description": "chfs 명령은 파일 시스템의 속성을 변경하는 주요 관리 명령입니다. 파일 시스템 크기 변경, 마운트 포인트 변경, 자동 마운트 설정 등을 수행할 수 있습니다.\n\nJFS2 파일 시스템에서는 온라인 상태에서도 크기를 확장할 수 있어, 서비스 중단 없이 디스크 공간을 추가할 수 있습니다. 축소는 언마운트 후에만 가능합니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-a size=value", "description": "파일 시스템 크기를 변경합니다 (512바이트 블록 단위)."},
+      {"flag": "-a size=+value", "description": "파일 시스템 크기를 현재 크기에서 증가시킵니다."},
+      {"flag": "-m newmountpoint", "description": "마운트 포인트를 변경합니다."},
+      {"flag": "-A yes|no", "description": "부팅 시 자동 마운트 여부를 설정합니다."},
+      {"flag": "-u mountgroup", "description": "마운트 그룹을 지정합니다."}
+    ],
+    "examples": [
+      {"title": "파일 시스템 확장", "command": "chfs -a size=+1G /data", "explanation": "/data 파일 시스템을 1GB 확장합니다."},
+      {"title": "자동 마운트 설정", "command": "chfs -A yes /backup", "explanation": "/backup 파일 시스템이 부팅 시 자동으로 마운트되도록 설정합니다."},
+      {"title": "마운트 포인트 변경", "command": "chfs -m /newdata /data", "explanation": "/data 파일 시스템의 마운트 포인트를 /newdata로 변경합니다."}
+    ],
+    "related_commands": ["crfs", "rmfs", "lsfs", "df", "mount"],
+    "common_errors": [
+      {"error": "chfs: Not enough space in volume group", "cause": "볼륨 그룹에 여유 물리 파티션이 부족합니다.", "solution": "lsvg 명령으로 볼륨 그룹의 여유 공간을 확인하고, 필요하면 디스크를 추가하십시오."},
+      {"error": "chfs: 0506-003 Cannot reduce online filesystem", "cause": "마운트된 상태에서 파일 시스템 축소를 시도했습니다.", "solution": "파일 시스템을 언마운트한 후 축소 작업을 수행하십시오."}
+    ],
+    "tips": "JFS2 파일 시스템은 온라인 확장이 가능하므로, 서비스 중단 없이 chfs -a size=+1G /filesystem 형태로 용량을 늘릴 수 있습니다.",
+    "see_also": ["crfs(1)", "rmfs(1)", "lsfs(1)", "df(1)"],
+    "danger_level": "caution",
+    "requires_root": true
+  },
+  {
+    "name": "chgrp",
+    "synopsis": "chgrp [-fhR] [-H|-L|-P] group file ...",
+    "description": "chgrp 명령은 파일 또는 디렉토리의 그룹 소유권을 변경하는 명령입니다. 그룹 이름 또는 그룹 ID(GID)를 사용하여 지정할 수 있습니다.\n\n파일 소유자 또는 root 사용자만 그룹 소유권을 변경할 수 있습니다. -R 옵션으로 디렉토리 하위의 모든 파일에 재귀적으로 적용할 수 있습니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-f", "description": "오류 메시지를 표시하지 않습니다."},
+      {"flag": "-h", "description": "심볼릭 링크 자체의 그룹을 변경합니다 (링크 대상이 아닌)."},
+      {"flag": "-R", "description": "하위 디렉토리를 포함하여 재귀적으로 변경합니다."},
+      {"flag": "-H", "description": "-R과 함께 사용 시, 명령줄의 심볼릭 링크만 따라갑니다."},
+      {"flag": "-L", "description": "-R과 함께 사용 시, 모든 심볼릭 링크를 따라갑니다."},
+      {"flag": "-P", "description": "-R과 함께 사용 시, 심볼릭 링크를 따라가지 않습니다."}
+    ],
+    "examples": [
+      {"title": "그룹 변경", "command": "chgrp staff /data/project", "explanation": "/data/project의 그룹 소유권을 staff로 변경합니다."},
+      {"title": "재귀적 그룹 변경", "command": "chgrp -R developers /data/src", "explanation": "/data/src 및 하위 파일의 그룹을 developers로 변경합니다."},
+      {"title": "GID로 변경", "command": "chgrp 100 /data/shared", "explanation": "GID 100으로 그룹을 변경합니다."}
+    ],
+    "related_commands": ["chown", "chmod", "groups", "ls"],
+    "common_errors": [
+      {"error": "chgrp: group not found", "cause": "지정한 그룹 이름이 시스템에 존재하지 않습니다.", "solution": "lsgroup -a ALL 명령으로 시스템 그룹을 확인하십시오."},
+      {"error": "chgrp: Operation not permitted", "cause": "파일 소유자가 아니거나 root 권한이 없습니다.", "solution": "파일 소유자로 로그인하거나 root 권한으로 실행하십시오."}
+    ],
+    "tips": "프로젝트 디렉토리의 그룹 소유권 변경 시 -R 옵션과 함께 사용하되, 심볼릭 링크가 있는 경우 -P 옵션을 함께 사용하여 의도치 않은 변경을 방지하십시오.",
+    "see_also": ["chown(1)", "chmod(1)", "chgrpmem(1)"],
+    "danger_level": "caution",
+    "requires_root": false
+  },
+  {
+    "name": "chmod",
+    "synopsis": "chmod [-fhR] [-H|-L|-P] mode file ...",
+    "description": "chmod 명령은 파일 또는 디렉토리의 접근 권한을 변경하는 명령입니다. 숫자 모드(예: 755)나 기호 모드(예: u+x)로 권한을 지정할 수 있습니다.\n\nUNIX 파일 권한은 소유자(user), 그룹(group), 기타(others)에 대해 읽기(r=4), 쓰기(w=2), 실행(x=1)을 설정합니다. setuid, setgid, sticky bit 같은 특수 권한도 설정할 수 있습니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-f", "description": "오류 발생 시 메시지를 표시하지 않습니다."},
+      {"flag": "-h", "description": "심볼릭 링크 자체의 권한을 변경합니다."},
+      {"flag": "-R", "description": "하위 디렉토리를 포함하여 재귀적으로 변경합니다."},
+      {"flag": "-H", "description": "-R과 함께 사용 시, 명령줄의 심볼릭 링크만 따라갑니다."},
+      {"flag": "-L", "description": "-R과 함께 사용 시, 모든 심볼릭 링크를 따라갑니다."},
+      {"flag": "-P", "description": "-R과 함께 사용 시, 심볼릭 링크를 따라가지 않습니다."}
+    ],
+    "examples": [
+      {"title": "숫자 모드로 권한 설정", "command": "chmod 755 /usr/local/bin/script.sh", "explanation": "소유자에게 rwx, 그룹과 기타에게 r-x 권한을 설정합니다."},
+      {"title": "기호 모드로 실행 권한 추가", "command": "chmod u+x script.sh", "explanation": "소유자에게 실행 권한을 추가합니다."},
+      {"title": "재귀적 권한 변경", "command": "chmod -R 750 /data/project", "explanation": "/data/project 및 하위 항목 모두에 750 권한을 적용합니다."}
+    ],
+    "related_commands": ["chown", "chgrp", "ls", "umask", "acledit"],
+    "common_errors": [
+      {"error": "chmod: changing permissions of 'file': Operation not permitted", "cause": "파일 소유자가 아니거나 root 권한이 없습니다.", "solution": "파일 소유자로 로그인하거나 root 권한으로 실행하십시오."},
+      {"error": "chmod: invalid mode: '999'", "cause": "올바르지 않은 권한 모드를 지정했습니다.", "solution": "올바른 숫자 모드(000-777)나 기호 모드(u+x 등)를 사용하십시오."}
+    ],
+    "tips": "보안을 위해 chmod 777은 절대 사용하지 마십시오. 필요 최소한의 권한만 부여하는 것이 원칙입니다. 디렉토리는 755, 일반 파일은 644가 기본 권장 권한입니다.",
+    "see_also": ["chown(1)", "chgrp(1)", "ls(1)", "umask(1)"],
+    "danger_level": "caution",
+    "requires_root": false
+  },
+  {
+    "name": "chown",
+    "synopsis": "chown [-fhR] [-H|-L|-P] owner[:group] file ...",
+    "description": "chown 명령은 파일 또는 디렉토리의 소유자(및 선택적으로 그룹)를 변경하는 명령입니다. 사용자 이름 또는 UID를 사용하여 소유자를 지정할 수 있습니다.\n\n일반적으로 root 사용자만 파일 소유자를 변경할 수 있습니다. 소유자와 그룹을 동시에 변경하려면 owner:group 형식을 사용합니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-f", "description": "오류 메시지를 표시하지 않습니다."},
+      {"flag": "-h", "description": "심볼릭 링크 자체의 소유자를 변경합니다."},
+      {"flag": "-R", "description": "하위 디렉토리를 포함하여 재귀적으로 변경합니다."},
+      {"flag": "-H", "description": "-R과 함께 사용 시, 명령줄의 심볼릭 링크만 따라갑니다."},
+      {"flag": "-L", "description": "-R과 함께 사용 시, 모든 심볼릭 링크를 따라갑니다."}
+    ],
+    "examples": [
+      {"title": "소유자 변경", "command": "chown user1 /data/file.txt", "explanation": "file.txt의 소유자를 user1로 변경합니다."},
+      {"title": "소유자와 그룹 동시 변경", "command": "chown user1:staff /data/project", "explanation": "소유자를 user1, 그룹을 staff로 동시에 변경합니다."},
+      {"title": "재귀적 소유자 변경", "command": "chown -R webuser:www /var/www/html", "explanation": "웹 디렉토리 전체의 소유권을 웹 서버 사용자로 변경합니다."}
+    ],
+    "related_commands": ["chgrp", "chmod", "ls", "id"],
+    "common_errors": [
+      {"error": "chown: user not found", "cause": "지정한 사용자가 시스템에 존재하지 않습니다.", "solution": "lsuser -a ALL 명령으로 시스템 사용자를 확인하십시오."},
+      {"error": "chown: Operation not permitted", "cause": "root 권한이 없습니다.", "solution": "root 사용자로 실행하십시오. AIX에서는 일반 사용자가 소유권을 변경할 수 없습니다."}
+    ],
+    "tips": "chown -R 사용 시 심볼릭 링크에 주의하십시오. -P 옵션을 함께 사용하면 심볼릭 링크 대상이 아닌 링크 자체만 변경하여 안전합니다.",
+    "see_also": ["chgrp(1)", "chmod(1)", "id(1)"],
+    "danger_level": "caution",
+    "requires_root": true
+  },
+  {
+    "name": "chroot",
+    "synopsis": "chroot directory [command]",
+    "description": "chroot 명령은 지정된 디렉토리를 루트 디렉토리로 변경하고 명령을 실행합니다. 이를 통해 격리된 환경에서 프로그램을 실행할 수 있어, 시스템 복구나 보안 격리에 사용됩니다.\n\nchroot 환경에서는 지정된 디렉토리 외부의 파일에 접근할 수 없습니다. 단, 이것은 완전한 보안 격리가 아니며, root 사용자는 chroot를 탈출할 수 있습니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "directory", "description": "새로운 루트 디렉토리로 사용할 경로입니다."},
+      {"flag": "command", "description": "변경된 루트 환경에서 실행할 명령입니다."}
+    ],
+    "examples": [
+      {"title": "복구 모드 셸", "command": "chroot /mnt/sysimage /bin/bash", "explanation": "/mnt/sysimage를 루트로 하여 bash 셸을 실행합니다."},
+      {"title": "격리된 환경에서 명령 실행", "command": "chroot /jail /usr/bin/ls /", "explanation": "/jail을 루트로 하여 ls 명령을 실행합니다."},
+      {"title": "시스템 복구", "command": "chroot /mnt/rootvg /usr/sbin/bosboot -a", "explanation": "마운트된 루트 볼륨 그룹에서 bosboot를 실행하여 부트 이미지를 재생성합니다."}
+    ],
+    "related_commands": ["jail", "mount", "pivot_root"],
+    "common_errors": [
+      {"error": "chroot: cannot run command '/bin/bash': No such file or directory", "cause": "chroot 환경 내에 실행할 명령의 바이너리가 없습니다.", "solution": "chroot 디렉토리 내에 필요한 바이너리와 라이브러리를 복사하십시오."},
+      {"error": "chroot: Operation not permitted", "cause": "root 권한이 없습니다.", "solution": "root 사용자로 실행하십시오."}
+    ],
+    "tips": "chroot 환경을 구성할 때는 필요한 라이브러리(ldd 명령으로 확인), 장치 파일(/dev), DNS 설정(/etc/resolv.conf)을 반드시 포함시키십시오.",
+    "see_also": ["mount(1)", "bash(1)"],
+    "danger_level": "dangerous",
+    "requires_root": true
+  },
+  {
+    "name": "chvfs",
+    "synopsis": "chvfs -n vfsname -a attribute=value",
+    "description": "chvfs 명령은 /etc/vfs 파일에 정의된 가상 파일 시스템(VFS) 항목의 속성을 변경하는 명령입니다. VFS 유형의 헬퍼 프로그램이나 마운트 옵션 등을 수정할 수 있습니다.\n\n이 명령은 파일 시스템 유형의 전역 설정을 변경하므로, 해당 유형의 모든 파일 시스템에 영향을 미칩니다. 변경 전에 반드시 현재 설정을 확인하고 백업하십시오.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-n vfsname", "description": "변경할 VFS 유형 이름을 지정합니다."},
+      {"flag": "-a attribute=value", "description": "변경할 속성과 값을 지정합니다."}
+    ],
+    "examples": [
+      {"title": "VFS 속성 변경", "command": "chvfs -n jfs2 -a mount_helper=/sbin/helpers/jfs2mount", "explanation": "JFS2 VFS의 마운트 헬퍼 프로그램을 변경합니다."},
+      {"title": "VFS 옵션 수정", "command": "chvfs -n nfs -a options=bg,hard,intr", "explanation": "NFS VFS의 기본 마운트 옵션을 변경합니다."},
+      {"title": "VFS 설정 확인 후 변경", "command": "lsvfs nfs && chvfs -n nfs -a options=bg,soft", "explanation": "현재 NFS VFS 설정을 확인한 후 옵션을 변경합니다."}
+    ],
+    "related_commands": ["lsvfs", "crvfs", "rmvfs", "mount"],
+    "common_errors": [
+      {"error": "chvfs: VFS type not found", "cause": "지정한 VFS 유형이 /etc/vfs에 정의되어 있지 않습니다.", "solution": "lsvfs 명령으로 등록된 VFS 유형을 확인하십시오."},
+      {"error": "chvfs: Invalid attribute", "cause": "올바르지 않은 속성을 지정했습니다.", "solution": "/etc/vfs 파일을 확인하여 올바른 속성 이름을 사용하십시오."}
+    ],
+    "tips": "/etc/vfs 파일을 직접 편집하기보다 chvfs 명령을 사용하는 것이 안전합니다. 변경 전에 항상 cp /etc/vfs /etc/vfs.bak으로 백업하십시오.",
+    "see_also": ["lsvfs(1)", "crvfs(1)", "rmvfs(1)"],
+    "danger_level": "dangerous",
+    "requires_root": true
+  },
+  {
+    "name": "cmp",
+    "synopsis": "cmp [-lsz] file1 file2 [skip1 [skip2]]",
+    "description": "cmp 명령은 두 파일을 바이트 단위로 비교하는 명령입니다. 차이점이 발견되면 첫 번째 차이가 있는 위치(바이트 번호와 줄 번호)를 보고하고 종료합니다.\n\n바이너리 파일 비교에 특히 유용하며, diff 명령과 달리 바이트 단위의 정확한 비교를 수행합니다. 종료 코드 0은 동일, 1은 차이 있음, 2는 오류를 나타냅니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-l", "description": "모든 차이점의 바이트 위치와 값을 출력합니다."},
+      {"flag": "-s", "description": "출력 없이 종료 코드만 반환합니다 (스크립트에서 유용)."},
+      {"flag": "-z", "description": "비교 시 0바이트를 무시합니다."},
+      {"flag": "skip1", "description": "file1에서 건너뛸 바이트 수를 지정합니다."},
+      {"flag": "skip2", "description": "file2에서 건너뛸 바이트 수를 지정합니다."}
+    ],
+    "examples": [
+      {"title": "기본 비교", "command": "cmp file1.bin file2.bin", "explanation": "두 바이너리 파일을 비교하여 첫 번째 차이점을 보고합니다."},
+      {"title": "모든 차이점 출력", "command": "cmp -l original.dat modified.dat", "explanation": "두 파일 간의 모든 차이점을 바이트 단위로 출력합니다."},
+      {"title": "스크립트에서 비교", "command": "if cmp -s file1 file2; then echo '동일'; else echo '다름'; fi", "explanation": "두 파일이 동일한지 조용히 확인하여 결과를 출력합니다."}
+    ],
+    "related_commands": ["diff", "comm", "sdiff", "md5sum"],
+    "common_errors": [
+      {"error": "cmp: EOF on file2", "cause": "file2가 file1보다 짧습니다.", "solution": "이것은 정상적인 출력으로, 파일 크기가 다름을 의미합니다."},
+      {"error": "cmp: file1: No such file or directory", "cause": "지정한 파일이 존재하지 않습니다.", "solution": "파일 경로를 확인하십시오."}
+    ],
+    "tips": "셸 스크립트에서 파일 동일성을 확인할 때는 cmp -s를 사용하면 출력 없이 종료 코드로만 판단할 수 있어 효율적입니다.",
+    "see_also": ["diff(1)", "comm(1)", "sdiff(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "col",
+    "synopsis": "col [-bfpx]",
+    "description": "col 명령은 역방향 줄 바꿈(reverse line feeds)을 필터링하는 명령입니다. nroff나 tbl 등의 출력에서 발생하는 역방향 줄 바꿈 문자를 제거하여 깨끗한 텍스트를 생성합니다.\n\n주로 man 페이지나 troff 문서의 출력을 정리할 때 사용됩니다. 파이프라인에서 필터로 동작합니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-b", "description": "백스페이스 문자를 무시합니다."},
+      {"flag": "-f", "description": "하프 라인 역방향 줄 바꿈을 허용합니다."},
+      {"flag": "-p", "description": "알 수 없는 제어 문자를 통과시킵니다."},
+      {"flag": "-x", "description": "탭 대신 공백을 사용합니다."}
+    ],
+    "examples": [
+      {"title": "man 페이지 정리", "command": "man ls | col -b > ls_manpage.txt", "explanation": "ls man 페이지를 깨끗한 텍스트 파일로 저장합니다."},
+      {"title": "nroff 출력 정리", "command": "nroff -man page.1 | col -bx", "explanation": "nroff 출력에서 제어 문자를 제거하고 탭을 공백으로 변환합니다."},
+      {"title": "문서 필터링", "command": "tbl document.tbl | nroff | col -b", "explanation": "tbl/nroff 파이프라인의 출력을 정리합니다."}
+    ],
+    "related_commands": ["colcrt", "nroff", "troff", "tbl"],
+    "common_errors": [
+      {"error": "col: invalid option", "cause": "지원하지 않는 옵션을 사용했습니다.", "solution": "올바른 옵션(-b, -f, -p, -x)을 사용하십시오."}
+    ],
+    "tips": "man 페이지를 텍스트 파일로 저장할 때 man command | col -b > output.txt 패턴을 사용하면 깨끗한 텍스트를 얻을 수 있습니다.",
+    "see_also": ["colcrt(1)", "nroff(1)", "tbl(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "colcrt",
+    "synopsis": "colcrt [-] [-2] [file ...]",
+    "description": "colcrt 명령은 밑줄 처리가 있는 nroff 출력을 CRT 디스플레이에 적합한 형태로 변환하는 필터입니다. 반줄 역방향 줄 바꿈을 처리하여 밑줄과 굵은 글씨를 표현합니다.\n\n col 명령과 유사하지만, 밑줄 처리에 더 특화되어 있습니다. 주로 터미널에서 포맷된 문서를 볼 때 사용됩니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-", "description": "밑줄을 표시하지 않습니다."},
+      {"flag": "-2", "description": "각 반줄을 전체 줄로 출력합니다."}
+    ],
+    "examples": [
+      {"title": "nroff 출력 변환", "command": "nroff -man page.1 | colcrt", "explanation": "nroff 출력을 터미널에 적합한 형태로 변환합니다."},
+      {"title": "밑줄 제거", "command": "nroff -man page.1 | colcrt -", "explanation": "밑줄을 제거하고 텍스트만 출력합니다."},
+      {"title": "파일 처리", "command": "colcrt formatted_doc.txt", "explanation": "포맷된 문서 파일을 CRT 디스플레이용으로 변환합니다."}
+    ],
+    "related_commands": ["col", "nroff", "ul"],
+    "common_errors": [
+      {"error": "colcrt: cannot open file", "cause": "지정한 파일이 존재하지 않습니다.", "solution": "파일 경로를 확인하십시오."}
+    ],
+    "tips": "col -b가 대부분의 상황에서 더 범용적입니다. colcrt는 반줄 줄 바꿈이 있는 특수한 포맷 문서에서만 필요합니다.",
+    "see_also": ["col(1)", "nroff(1)", "ul(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "comm",
+    "synopsis": "comm [-123] file1 file2",
+    "description": "comm 명령은 정렬된 두 파일을 줄 단위로 비교하여 세 열로 출력하는 명령입니다. 첫 번째 열은 file1에만 있는 줄, 두 번째 열은 file2에만 있는 줄, 세 번째 열은 양쪽 모두에 있는 줄입니다.\n\n입력 파일은 반드시 정렬되어 있어야 합니다. 정렬되지 않은 파일을 사용하면 잘못된 결과가 나올 수 있으므로, sort 명령으로 먼저 정렬하십시오.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-1", "description": "첫 번째 열(file1에만 있는 줄)을 출력하지 않습니다."},
+      {"flag": "-2", "description": "두 번째 열(file2에만 있는 줄)을 출력하지 않습니다."},
+      {"flag": "-3", "description": "세 번째 열(양쪽 모두에 있는 줄)을 출력하지 않습니다."}
+    ],
+    "examples": [
+      {"title": "두 파일 비교", "command": "comm sorted1.txt sorted2.txt", "explanation": "정렬된 두 파일을 비교하여 세 열로 차이점을 표시합니다."},
+      {"title": "공통 줄만 표시", "command": "comm -12 list1.txt list2.txt", "explanation": "두 파일에 공통으로 있는 줄만 출력합니다."},
+      {"title": "file1에만 있는 항목", "command": "comm -23 old_users.txt new_users.txt", "explanation": "이전 목록에만 있고 새 목록에는 없는 항목(삭제된 사용자)을 표시합니다."}
+    ],
+    "related_commands": ["diff", "cmp", "sort", "uniq"],
+    "common_errors": [
+      {"error": "comm: file is not in sorted order", "cause": "입력 파일이 정렬되어 있지 않습니다.", "solution": "sort 명령으로 파일을 먼저 정렬하십시오: sort file1 > sorted_file1"},
+      {"error": "comm: cannot open file", "cause": "파일이 존재하지 않거나 읽기 권한이 없습니다.", "solution": "파일 경로와 권한을 확인하십시오."}
+    ],
+    "tips": "두 목록의 차이를 빠르게 확인할 때 유용합니다. comm -23은 '제거된 항목', comm -13은 '추가된 항목'을 보여줍니다. 입력 파일은 반드시 sort로 정렬하십시오.",
+    "see_also": ["diff(1)", "sort(1)", "uniq(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "compress",
+    "synopsis": "compress [-cdfvV] [-b bits] [file ...]",
+    "description": "compress 명령은 Lempel-Ziv 코딩을 사용하여 파일을 압축하는 명령입니다. 압축된 파일은 .Z 확장자가 붙으며, 원본 파일은 삭제됩니다.\n\ncompress는 오래된 표준 압축 유틸리티로, 현재는 gzip이나 bzip2가 더 높은 압축률을 제공합니다. 하지만 레거시 시스템과의 호환성을 위해 여전히 사용됩니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-c", "description": "압축 결과를 표준 출력으로 보냅니다 (원본 유지)."},
+      {"flag": "-d", "description": "압축을 해제합니다 (uncompress와 동일)."},
+      {"flag": "-f", "description": "기존 파일을 강제로 덮어씁니다."},
+      {"flag": "-v", "description": "압축률을 표시합니다."},
+      {"flag": "-b bits", "description": "최대 비트 수를 지정합니다 (9-16, 기본값 16)."}
+    ],
+    "examples": [
+      {"title": "파일 압축", "command": "compress largefile.log", "explanation": "largefile.log를 압축하여 largefile.log.Z를 생성합니다."},
+      {"title": "표준 출력으로 압축", "command": "compress -c data.txt > data.txt.Z", "explanation": "원본 파일을 유지하면서 압축 파일을 생성합니다."},
+      {"title": "상세 모드 압축", "command": "compress -v *.log", "explanation": "모든 로그 파일을 압축하면서 각 파일의 압축률을 표시합니다."}
+    ],
+    "related_commands": ["uncompress", "gzip", "bzip2", "zcat"],
+    "common_errors": [
+      {"error": "compress: file.Z already exists; do you wish to overwrite?", "cause": "압축 파일이 이미 존재합니다.", "solution": "-f 옵션을 사용하여 강제 덮어쓰기하거나, 기존 파일을 먼저 제거하십시오."},
+      {"error": "compress: file: No compression -- file unchanged", "cause": "파일이 이미 충분히 압축되어 있거나 너무 작습니다.", "solution": "이미 압축된 파일은 더 이상 압축할 수 없습니다. gzip을 시도하십시오."}
+    ],
+    "tips": "새로운 시스템에서는 gzip이나 bzip2를 사용하는 것이 좋습니다. compress는 레거시 호환성이 필요한 경우에만 사용하십시오.",
+    "see_also": ["uncompress(1)", "gzip(1)", "zcat(1)"],
+    "danger_level": "caution",
+    "requires_root": false
+  },
+  {
+    "name": "compressdir",
+    "synopsis": "compressdir [-c cmd] directory",
+    "description": "compressdir 명령은 디렉토리 내의 모든 파일을 일괄적으로 압축하는 명령입니다. 기본적으로 compress 명령을 사용하지만, 다른 압축 명령을 지정할 수도 있습니다.\n\nuncompressdir 명령과 쌍을 이루어 사용됩니다. 대량의 파일을 한 번에 압축할 때 편리합니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-c cmd", "description": "사용할 압축 명령을 지정합니다 (기본값: compress)."}
+    ],
+    "examples": [
+      {"title": "디렉토리 압축", "command": "compressdir /data/logs", "explanation": "/data/logs 디렉토리 내의 모든 파일을 compress로 압축합니다."},
+      {"title": "gzip으로 압축", "command": "compressdir -c gzip /data/archive", "explanation": "gzip을 사용하여 디렉토리 내의 모든 파일을 압축합니다."},
+      {"title": "오래된 로그 압축", "command": "compressdir /var/log/old", "explanation": "오래된 로그 파일들을 일괄 압축합니다."}
+    ],
+    "related_commands": ["uncompressdir", "compress", "gzip"],
+    "common_errors": [
+      {"error": "compressdir: directory not found", "cause": "지정한 디렉토리가 존재하지 않습니다.", "solution": "디렉토리 경로를 확인하십시오."},
+      {"error": "compressdir: permission denied", "cause": "디렉토리에 대한 쓰기 권한이 없습니다.", "solution": "적절한 권한으로 실행하십시오."}
+    ],
+    "tips": "로그 로테이션과 함께 사용하면 디스크 공간 관리에 효과적입니다. 큰 디렉토리에서는 시간이 오래 걸릴 수 있으므로 야간에 실행하는 것이 좋습니다.",
+    "see_also": ["uncompressdir(1)", "compress(1)", "gzip(1)"],
+    "danger_level": "caution",
+    "requires_root": false
+  },
+  {
+    "name": "copyfile",
+    "synopsis": "copyfile source destination",
+    "description": "copyfile 명령은 파일을 복사하는 시스템 호출 래퍼입니다. cp 명령과 유사하지만, AIX의 향상된 파일 시스템 기능(예: ACL, 확장 속성)을 보존하면서 복사합니다.\n\n이 명령은 특히 JFS2 파일 시스템에서 확장 속성과 ACL이 있는 파일을 복사할 때 유용합니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "source", "description": "복사할 원본 파일 경로입니다."},
+      {"flag": "destination", "description": "복사 대상 경로입니다."}
+    ],
+    "examples": [
+      {"title": "파일 복사", "command": "copyfile /data/source.dat /backup/source.dat", "explanation": "확장 속성을 보존하면서 파일을 복사합니다."},
+      {"title": "ACL 보존 복사", "command": "copyfile /data/secure_file /data/secure_file_backup", "explanation": "ACL이 설정된 파일을 속성을 보존하면서 복사합니다."},
+      {"title": "시스템 파일 복사", "command": "copyfile /etc/security/user /etc/security/user.bak", "explanation": "보안 파일의 모든 속성을 보존하면서 백업합니다."}
+    ],
+    "related_commands": ["cp", "dd", "mv"],
+    "common_errors": [
+      {"error": "copyfile: source file not found", "cause": "원본 파일이 존재하지 않습니다.", "solution": "원본 파일 경로를 확인하십시오."},
+      {"error": "copyfile: permission denied", "cause": "읽기 또는 쓰기 권한이 없습니다.", "solution": "적절한 권한으로 실행하십시오."}
+    ],
+    "tips": "ACL이나 확장 속성이 설정된 파일을 복사할 때는 cp 대신 copyfile을 사용하면 속성이 보존됩니다.",
+    "see_also": ["cp(1)", "mv(1)", "dd(1)"],
+    "danger_level": "caution",
+    "requires_root": false
+  },
+  {
+    "name": "cp",
+    "synopsis": "cp [-fhiprR] [-H|-L|-P] source ... target",
+    "description": "cp 명령은 파일과 디렉토리를 복사하는 가장 기본적인 명령입니다. 단일 파일 복사부터 디렉토리 트리 전체 복사까지 다양한 복사 작업을 수행할 수 있습니다.\n\n-r 또는 -R 옵션을 사용하면 디렉토리를 재귀적으로 복사할 수 있습니다. -p 옵션은 원본 파일의 권한, 소유자, 타임스탬프를 보존합니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-f", "description": "대상 파일이 존재하면 강제로 덮어씁니다."},
+      {"flag": "-h", "description": "심볼릭 링크 자체를 복사합니다 (대상이 아닌)."},
+      {"flag": "-i", "description": "덮어쓰기 전에 확인을 요청합니다."},
+      {"flag": "-p", "description": "원본의 권한, 소유자, 타임스탬프를 보존합니다."},
+      {"flag": "-r", "description": "디렉토리를 재귀적으로 복사합니다."},
+      {"flag": "-R", "description": "디렉토리를 재귀적으로 복사합니다 (-r와 동일)."}
+    ],
+    "examples": [
+      {"title": "파일 복사", "command": "cp config.cfg config.cfg.bak", "explanation": "설정 파일의 백업 복사본을 생성합니다."},
+      {"title": "디렉토리 복사", "command": "cp -rp /data/project /backup/project", "explanation": "프로젝트 디렉토리를 권한 보존하면서 재귀적으로 복사합니다."},
+      {"title": "여러 파일 복사", "command": "cp file1.txt file2.txt file3.txt /data/dest/", "explanation": "여러 파일을 대상 디렉토리에 복사합니다."}
+    ],
+    "related_commands": ["mv", "ln", "dd", "rsync", "copyfile"],
+    "common_errors": [
+      {"error": "cp: cannot stat 'source': No such file or directory", "cause": "원본 파일이 존재하지 않습니다.", "solution": "원본 파일 경로를 확인하십시오."},
+      {"error": "cp: omitting directory 'dirname'", "cause": "디렉토리를 복사할 때 -r 옵션을 사용하지 않았습니다.", "solution": "-r 또는 -R 옵션을 추가하십시오."},
+      {"error": "cp: cannot create regular file: No space left on device", "cause": "대상 파일 시스템에 디스크 공간이 부족합니다.", "solution": "df 명령으로 디스크 공간을 확인하고, 불필요한 파일을 정리하십시오."}
+    ],
+    "tips": "중요한 파일을 복사할 때는 항상 cp -p를 사용하여 원본 속성을 보존하십시오. 시스템 백업 시에는 cp -rp를 사용합니다.",
+    "see_also": ["mv(1)", "ln(1)", "dd(1)"],
+    "danger_level": "caution",
+    "requires_root": false
+  },
+  {
+    "name": "crfs",
+    "synopsis": "crfs -v vfstype -g volumegroup [-a size=value] [-m mountpoint] [-A yes|no] [-p ro|rw]",
+    "description": "crfs 명령은 새로운 파일 시스템을 생성하는 명령입니다. 논리 볼륨을 생성하고 파일 시스템을 초기화한 후, /etc/filesystems에 등록합니다.\n\nJFS2(Enhanced Journaled File System)가 AIX의 기본 파일 시스템 유형이며, 대용량 파일 지원, 온라인 확장, 스냅샷 등의 기능을 제공합니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-v vfstype", "description": "파일 시스템 유형을 지정합니다 (jfs, jfs2 등)."},
+      {"flag": "-g volumegroup", "description": "파일 시스템을 생성할 볼륨 그룹을 지정합니다."},
+      {"flag": "-a size=value", "description": "파일 시스템 크기를 지정합니다 (예: 1G, 512M)."},
+      {"flag": "-m mountpoint", "description": "마운트 포인트를 지정합니다."},
+      {"flag": "-A yes|no", "description": "부팅 시 자동 마운트 여부를 설정합니다."},
+      {"flag": "-p ro|rw", "description": "읽기 전용 또는 읽기/쓰기 권한을 설정합니다."}
+    ],
+    "examples": [
+      {"title": "JFS2 파일 시스템 생성", "command": "crfs -v jfs2 -g datavg -a size=2G -m /data -A yes -p rw", "explanation": "datavg 볼륨 그룹에 2GB의 JFS2 파일 시스템을 /data에 생성합니다."},
+      {"title": "로그 파일 시스템 생성", "command": "crfs -v jfs2 -g rootvg -a size=512M -m /var/log/app -A yes", "explanation": "애플리케이션 로그용 512MB 파일 시스템을 생성합니다."},
+      {"title": "읽기 전용 파일 시스템", "command": "crfs -v jfs2 -g datavg -a size=1G -m /data/archive -p ro", "explanation": "아카이브용 읽기 전용 파일 시스템을 생성합니다."}
+    ],
+    "related_commands": ["rmfs", "chfs", "lsfs", "mount", "mkfs"],
+    "common_errors": [
+      {"error": "crfs: 0506-010 Not enough space in volume group", "cause": "볼륨 그룹에 여유 공간이 부족합니다.", "solution": "lsvg datavg로 여유 PP를 확인하고, 필요하면 디스크를 추가하십시오."},
+      {"error": "crfs: 0506-011 Mount point already exists", "cause": "마운트 포인트가 이미 다른 파일 시스템에 사용 중입니다.", "solution": "다른 마운트 포인트를 사용하거나, 기존 파일 시스템을 먼저 제거하십시오."}
+    ],
+    "tips": "새 파일 시스템 생성 후 반드시 mount 명령으로 마운트하고, df로 확인하십시오. -A yes 옵션을 사용하면 재부팅 후에도 자동으로 마운트됩니다.",
+    "see_also": ["rmfs(1)", "chfs(1)", "lsfs(1)", "mkfs(1)"],
+    "danger_level": "caution",
+    "requires_root": true
+  },
+  {
+    "name": "crvfs",
+    "synopsis": "crvfs -n vfsname -a attribute=value ...",
+    "description": "crvfs 명령은 /etc/vfs 파일에 새로운 가상 파일 시스템(VFS) 유형 항목을 추가하는 명령입니다. 사용자 정의 파일 시스템 유형을 등록할 때 사용됩니다.\n\n새로운 파일 시스템 유형을 시스템에 추가할 때 사용하며, 헬퍼 프로그램 경로와 마운트 옵션 등을 지정합니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-n vfsname", "description": "새로운 VFS 유형 이름을 지정합니다."},
+      {"flag": "-a attribute=value", "description": "VFS 속성을 지정합니다 (mount_helper, check_helper 등)."}
+    ],
+    "examples": [
+      {"title": "VFS 유형 등록", "command": "crvfs -n myvfs -a mount_helper=/usr/sbin/mount_myvfs", "explanation": "새로운 VFS 유형 'myvfs'를 마운트 헬퍼와 함께 등록합니다."},
+      {"title": "전체 속성 지정", "command": "crvfs -n customfs -a mount_helper=/usr/sbin/mount_customfs -a check_helper=/usr/sbin/fsck_customfs", "explanation": "마운트 및 검사 헬퍼를 모두 지정하여 VFS를 등록합니다."},
+      {"title": "VFS 등록 확인", "command": "crvfs -n newtype -a mount_helper=/usr/lib/newtype_mount && lsvfs", "explanation": "새 VFS를 등록하고 등록 결과를 확인합니다."}
+    ],
+    "related_commands": ["rmvfs", "chvfs", "lsvfs"],
+    "common_errors": [
+      {"error": "crvfs: VFS type already exists", "cause": "동일한 이름의 VFS 유형이 이미 등록되어 있습니다.", "solution": "다른 이름을 사용하거나, chvfs로 기존 항목을 수정하십시오."},
+      {"error": "crvfs: permission denied", "cause": "root 권한이 없습니다.", "solution": "root 사용자로 실행하십시오."}
+    ],
+    "tips": "VFS 유형 등록은 매우 드물게 수행하는 작업입니다. 등록 전에 /etc/vfs 파일을 백업하고, 헬퍼 프로그램이 올바르게 설치되어 있는지 확인하십시오.",
+    "see_also": ["rmvfs(1)", "chvfs(1)", "lsvfs(1)"],
+    "danger_level": "caution",
+    "requires_root": true
+  },
+  {
+    "name": "csplit",
+    "synopsis": "csplit [-fkns] [-p prefix] file arg ...",
+    "description": "csplit 명령은 파일을 지정된 패턴이나 줄 번호에 따라 여러 조각으로 분할하는 명령입니다. split 명령과 달리 내용 기반의 분할이 가능합니다.\n\n생성되는 파일은 기본적으로 xx00, xx01, xx02... 형태의 이름을 가집니다. -f 옵션으로 접두사를 변경할 수 있습니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "-f prefix", "description": "출력 파일의 접두사를 지정합니다 (기본값: xx)."},
+      {"flag": "-k", "description": "오류 발생 시에도 생성된 파일을 유지합니다."},
+      {"flag": "-n digits", "description": "출력 파일명의 숫자 자릿수를 지정합니다."},
+      {"flag": "-s", "description": "출력 파일 크기를 표시하지 않습니다."}
+    ],
+    "examples": [
+      {"title": "패턴으로 분할", "command": "csplit logfile.txt '/^==/' '{*}'", "explanation": "== 로 시작하는 줄을 기준으로 파일을 분할합니다."},
+      {"title": "줄 번호로 분할", "command": "csplit data.txt 100 200 300", "explanation": "100줄, 200줄, 300줄 위치에서 파일을 분할합니다."},
+      {"title": "접두사 지정 분할", "command": "csplit -f section logfile '/^Chapter/' '{*}'", "explanation": "Chapter로 시작하는 줄에서 분할하고, section 접두사로 파일을 생성합니다."}
+    ],
+    "related_commands": ["split", "cut", "awk"],
+    "common_errors": [
+      {"error": "csplit: pattern not found", "cause": "지정한 패턴이 파일에 존재하지 않습니다.", "solution": "grep으로 패턴이 존재하는지 먼저 확인하십시오."},
+      {"error": "csplit: 0 - no match", "cause": "반복 패턴에서 일치하는 항목이 없습니다.", "solution": "-k 옵션을 사용하여 생성된 파일을 유지하고, 패턴을 확인하십시오."}
+    ],
+    "tips": "로그 파일을 날짜별로 분할할 때 유용합니다. '{*}'는 패턴이 나타나는 모든 위치에서 분할합니다.",
+    "see_also": ["split(1)", "cut(1)", "awk(1)"],
+    "danger_level": "safe",
+    "requires_root": false
+  },
+  {
+    "name": "dd",
+    "synopsis": "dd [if=input] [of=output] [bs=size] [count=n] [skip=n] [seek=n] [conv=conversion]",
+    "description": "dd 명령은 파일을 복사하고 변환하는 저수준 유틸리티입니다. 블록 단위로 데이터를 읽고 쓰며, 디스크 이미지 생성, 파티션 복제, 데이터 변환 등에 사용됩니다.\n\ndd는 매우 강력하지만, 잘못 사용하면 데이터 손실을 초래할 수 있습니다. 특히 of= 파라미터에 잘못된 장치를 지정하면 디스크가 덮어써질 수 있으므로 극도의 주의가 필요합니다.",
+    "category": "filesystem",
+    "aix_versions": ["7.2", "7.3"],
+    "options": [
+      {"flag": "if=input", "description": "입력 파일 또는 장치를 지정합니다."},
+      {"flag": "of=output", "description": "출력 파일 또는 장치를 지정합니다."},
+      {"flag": "bs=size", "description": "블록 크기를 지정합니다 (예: 512, 1M, 4k)."},
+      {"flag": "count=n", "description": "복사할 블록 수를 지정합니다."},
+      {"flag": "skip=n", "description": "입력에서 건너뛸 블록 수를 지정합니다."},
+      {"flag": "seek=n", "description": "출력에서 건너뛸 블록 수를 지정합니다."},
+      {"flag": "conv=conversion", "description": "데이터 변환을 지정합니다 (ebcdic, ascii, lcase, ucase, noerror 등)."}
+    ],
+    "examples": [
+      {"title": "디스크 이미지 생성", "command": "dd if=/dev/hdisk0 of=/backup/disk.img bs=4M", "explanation": "hdisk0의 전체 이미지를 파일로 생성합니다."},
+      {"title": "부트 레코드 백업", "command": "dd if=/dev/hdisk0 of=/tmp/mbr.bak bs=512 count=1", "explanation": "디스크의 첫 번째 섹터(MBR)를 백업합니다."},
+      {"title": "EBCDIC에서 ASCII 변환", "command": "dd if=mainframe.dat of=unix.dat conv=ascii", "explanation": "메인프레임에서 전송된 EBCDIC 데이터를 ASCII로 변환합니다."}
+    ],
+    "related_commands": ["cp", "tar", "backup", "restore"],
+    "common_errors": [
+      {"error": "dd: cannot open input file: Permission denied", "cause": "장치 파일에 대한 읽기 권한이 없습니다.", "solution": "root 권한으로 실행하십시오."},
+      {"error": "dd: No space left on device", "cause": "출력 장치 또는 파일 시스템에 공간이 부족합니다.", "solution": "충분한 공간이 있는 대상을 지정하십시오."}
+    ],
+    "tips": "dd는 'disk destroyer'라는 별명이 있을 정도로 위험합니다. of= 파라미터를 지정할 때 반드시 두 번 확인하십시오. 실행 전에 echo로 명령을 먼저 확인하는 습관을 가지십시오.",
+    "see_also": ["cp(1)", "tar(1)", "backup(1)"],
+    "danger_level": "dangerous",
+    "requires_root": true
+  }
+]

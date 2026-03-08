@@ -1,0 +1,6046 @@
+[
+  {
+    "name": "aio_cancel",
+    "category": "aio"
+  },
+  {
+    "name": "aio_cfg",
+    "category": "aio"
+  },
+  {
+    "name": "aio_debug",
+    "category": "aio"
+  },
+  {
+    "name": "aio_error",
+    "category": "aio"
+  },
+  {
+    "name": "aio_fsync",
+    "category": "aio"
+  },
+  {
+    "name": "aio_init",
+    "category": "aio"
+  },
+  {
+    "name": "aio_listio",
+    "category": "aio"
+  },
+  {
+    "name": "aio_nwait",
+    "category": "aio"
+  },
+  {
+    "name": "aio_read",
+    "category": "aio"
+  },
+  {
+    "name": "aio_return",
+    "category": "aio"
+  },
+  {
+    "name": "aio_stat",
+    "category": "aio"
+  },
+  {
+    "name": "aio_suspend",
+    "category": "aio"
+  },
+  {
+    "name": "aio_tune",
+    "category": "aio"
+  },
+  {
+    "name": "aio_write",
+    "category": "aio"
+  },
+  {
+    "name": "chdev_aio",
+    "category": "aio"
+  },
+  {
+    "name": "ioo_aio",
+    "category": "aio"
+  },
+  {
+    "name": "lsattr_aio",
+    "category": "aio"
+  },
+  {
+    "name": "mkdev_aio",
+    "category": "aio"
+  },
+  {
+    "name": "posix_aio",
+    "category": "aio"
+  },
+  {
+    "name": "rmdev_aio",
+    "category": "aio"
+  },
+  {
+    "name": "ar",
+    "category": "backup"
+  },
+  {
+    "name": "backsnap",
+    "category": "backup"
+  },
+  {
+    "name": "backup",
+    "category": "backup"
+  },
+  {
+    "name": "chbackup",
+    "category": "backup"
+  },
+  {
+    "name": "clonebackup",
+    "category": "backup"
+  },
+  {
+    "name": "cpio",
+    "category": "backup"
+  },
+  {
+    "name": "fullbackup",
+    "category": "backup"
+  },
+  {
+    "name": "incrementalbackup",
+    "category": "backup"
+  },
+  {
+    "name": "labelit",
+    "category": "backup"
+  },
+  {
+    "name": "lsbackup",
+    "category": "backup"
+  },
+  {
+    "name": "lsmksysb",
+    "category": "backup"
+  },
+  {
+    "name": "mkbackup",
+    "category": "backup"
+  },
+  {
+    "name": "mkcd",
+    "category": "backup"
+  },
+  {
+    "name": "mkdvd",
+    "category": "backup"
+  },
+  {
+    "name": "mksysb",
+    "category": "backup"
+  },
+  {
+    "name": "mkszfile",
+    "category": "backup"
+  },
+  {
+    "name": "pax",
+    "category": "backup"
+  },
+  {
+    "name": "rdump",
+    "category": "backup"
+  },
+  {
+    "name": "restfs",
+    "category": "backup"
+  },
+  {
+    "name": "restore",
+    "category": "backup"
+  },
+  {
+    "name": "rmbackup",
+    "category": "backup"
+  },
+  {
+    "name": "rrestore",
+    "category": "backup"
+  },
+  {
+    "name": "rsync",
+    "category": "backup"
+  },
+  {
+    "name": "savefs",
+    "category": "backup"
+  },
+  {
+    "name": "schedbackup",
+    "category": "backup"
+  },
+  {
+    "name": "scp",
+    "category": "backup"
+  },
+  {
+    "name": "sftp",
+    "category": "backup"
+  },
+  {
+    "name": "snapbackup",
+    "category": "backup"
+  },
+  {
+    "name": "tapebackup",
+    "category": "backup"
+  },
+  {
+    "name": "taperestore",
+    "category": "backup"
+  },
+  {
+    "name": "verifytape",
+    "category": "backup"
+  },
+  {
+    "name": "volcopy",
+    "category": "backup"
+  },
+  {
+    "name": "addr2line",
+    "category": "compiler"
+  },
+  {
+    "name": "ar_compiler",
+    "category": "compiler"
+  },
+  {
+    "name": "as",
+    "category": "compiler"
+  },
+  {
+    "name": "bison",
+    "category": "compiler"
+  },
+  {
+    "name": "c++filt",
+    "category": "compiler"
+  },
+  {
+    "name": "c89",
+    "category": "compiler"
+  },
+  {
+    "name": "c99",
+    "category": "compiler"
+  },
+  {
+    "name": "cc",
+    "category": "compiler"
+  },
+  {
+    "name": "cpp",
+    "category": "compiler"
+  },
+  {
+    "name": "createxlt",
+    "category": "compiler"
+  },
+  {
+    "name": "cxxfilt",
+    "category": "compiler"
+  },
+  {
+    "name": "dump",
+    "category": "compiler"
+  },
+  {
+    "name": "flex",
+    "category": "compiler"
+  },
+  {
+    "name": "gdb",
+    "category": "compiler"
+  },
+  {
+    "name": "genxlt",
+    "category": "compiler"
+  },
+  {
+    "name": "gmake",
+    "category": "compiler"
+  },
+  {
+    "name": "ld",
+    "category": "compiler"
+  },
+  {
+    "name": "ldd",
+    "category": "compiler"
+  },
+  {
+    "name": "lex",
+    "category": "compiler"
+  },
+  {
+    "name": "lint",
+    "category": "compiler"
+  },
+  {
+    "name": "m4",
+    "category": "compiler"
+  },
+  {
+    "name": "make",
+    "category": "compiler"
+  },
+  {
+    "name": "nm",
+    "category": "compiler"
+  },
+  {
+    "name": "objdump",
+    "category": "compiler"
+  },
+  {
+    "name": "ranlib",
+    "category": "compiler"
+  },
+  {
+    "name": "readelf",
+    "category": "compiler"
+  },
+  {
+    "name": "size",
+    "category": "compiler"
+  },
+  {
+    "name": "strings_c",
+    "category": "compiler"
+  },
+  {
+    "name": "what",
+    "category": "compiler"
+  },
+  {
+    "name": "xlC",
+    "category": "compiler"
+  },
+  {
+    "name": "xlC_r",
+    "category": "compiler"
+  },
+  {
+    "name": "xlc",
+    "category": "compiler"
+  },
+  {
+    "name": "xlc128",
+    "category": "compiler"
+  },
+  {
+    "name": "xlc128_r",
+    "category": "compiler"
+  },
+  {
+    "name": "xlc_r",
+    "category": "compiler"
+  },
+  {
+    "name": "xlf",
+    "category": "compiler"
+  },
+  {
+    "name": "xlf2003",
+    "category": "compiler"
+  },
+  {
+    "name": "xlf2008",
+    "category": "compiler"
+  },
+  {
+    "name": "xlf90",
+    "category": "compiler"
+  },
+  {
+    "name": "xlf90_r",
+    "category": "compiler"
+  },
+  {
+    "name": "xlf95",
+    "category": "compiler"
+  },
+  {
+    "name": "xlf95_r",
+    "category": "compiler"
+  },
+  {
+    "name": "xlf_r",
+    "category": "compiler"
+  },
+  {
+    "name": "yacc",
+    "category": "compiler"
+  },
+  {
+    "name": "certdb",
+    "category": "crypto"
+  },
+  {
+    "name": "certlocal",
+    "category": "crypto"
+  },
+  {
+    "name": "certmgr_c",
+    "category": "crypto"
+  },
+  {
+    "name": "certrldb",
+    "category": "crypto"
+  },
+  {
+    "name": "certutil",
+    "category": "crypto"
+  },
+  {
+    "name": "gsk7capicmd",
+    "category": "crypto"
+  },
+  {
+    "name": "gsk8capicmd",
+    "category": "crypto"
+  },
+  {
+    "name": "gskcapicmd",
+    "category": "crypto"
+  },
+  {
+    "name": "gskdb",
+    "category": "crypto"
+  },
+  {
+    "name": "gskikm",
+    "category": "crypto"
+  },
+  {
+    "name": "gskit",
+    "category": "crypto"
+  },
+  {
+    "name": "gskssl",
+    "category": "crypto"
+  },
+  {
+    "name": "ikecert",
+    "category": "crypto"
+  },
+  {
+    "name": "ikedb",
+    "category": "crypto"
+  },
+  {
+    "name": "ikekey",
+    "category": "crypto"
+  },
+  {
+    "name": "ipseckey_c",
+    "category": "crypto"
+  },
+  {
+    "name": "openssl",
+    "category": "crypto"
+  },
+  {
+    "name": "pk12util",
+    "category": "crypto"
+  },
+  {
+    "name": "runmqakm",
+    "category": "crypto"
+  },
+  {
+    "name": "ssltap",
+    "category": "crypto"
+  },
+  {
+    "name": "ssltest",
+    "category": "crypto"
+  },
+  {
+    "name": "blvset",
+    "category": "device"
+  },
+  {
+    "name": "bootinfo",
+    "category": "device"
+  },
+  {
+    "name": "bootlist",
+    "category": "device"
+  },
+  {
+    "name": "cfgassist",
+    "category": "device"
+  },
+  {
+    "name": "cfgcon",
+    "category": "device"
+  },
+  {
+    "name": "cfgif",
+    "category": "device"
+  },
+  {
+    "name": "cfginet",
+    "category": "device"
+  },
+  {
+    "name": "cfglvdd",
+    "category": "device"
+  },
+  {
+    "name": "cfgmgr",
+    "category": "device"
+  },
+  {
+    "name": "cfgpty",
+    "category": "device"
+  },
+  {
+    "name": "cfgsys",
+    "category": "device"
+  },
+  {
+    "name": "cfgtty",
+    "category": "device"
+  },
+  {
+    "name": "chattr",
+    "category": "device"
+  },
+  {
+    "name": "chdev",
+    "category": "device"
+  },
+  {
+    "name": "chdevinfo",
+    "category": "device"
+  },
+  {
+    "name": "chhwres",
+    "category": "device"
+  },
+  {
+    "name": "chio",
+    "category": "device"
+  },
+  {
+    "name": "chpath",
+    "category": "device"
+  },
+  {
+    "name": "chslot",
+    "category": "device"
+  },
+  {
+    "name": "devcfg",
+    "category": "device"
+  },
+  {
+    "name": "devinstall",
+    "category": "device"
+  },
+  {
+    "name": "devnm",
+    "category": "device"
+  },
+  {
+    "name": "diag",
+    "category": "device"
+  },
+  {
+    "name": "diagela",
+    "category": "device"
+  },
+  {
+    "name": "dlpar",
+    "category": "device"
+  },
+  {
+    "name": "drmgr",
+    "category": "device"
+  },
+  {
+    "name": "drslot",
+    "category": "device"
+  },
+  {
+    "name": "hotplug",
+    "category": "device"
+  },
+  {
+    "name": "lsattr",
+    "category": "device"
+  },
+  {
+    "name": "lsattr_el",
+    "category": "device"
+  },
+  {
+    "name": "lscfg",
+    "category": "device"
+  },
+  {
+    "name": "lschild",
+    "category": "device"
+  },
+  {
+    "name": "lsconn",
+    "category": "device"
+  },
+  {
+    "name": "lsdev",
+    "category": "device"
+  },
+  {
+    "name": "lsdev_e",
+    "category": "device"
+  },
+  {
+    "name": "lsdevinfo",
+    "category": "device"
+  },
+  {
+    "name": "lsdiag",
+    "category": "device"
+  },
+  {
+    "name": "lshwres",
+    "category": "device"
+  },
+  {
+    "name": "lsio",
+    "category": "device"
+  },
+  {
+    "name": "lsmap",
+    "category": "device"
+  },
+  {
+    "name": "lsparent",
+    "category": "device"
+  },
+  {
+    "name": "lspath",
+    "category": "device"
+  },
+  {
+    "name": "lsrep",
+    "category": "device"
+  },
+  {
+    "name": "lsresource",
+    "category": "device"
+  },
+  {
+    "name": "lsslot",
+    "category": "device"
+  },
+  {
+    "name": "lsslot_c",
+    "category": "device"
+  },
+  {
+    "name": "lsvio",
+    "category": "device"
+  },
+  {
+    "name": "manage_disk_drivers",
+    "category": "device"
+  },
+  {
+    "name": "mkattr",
+    "category": "device"
+  },
+  {
+    "name": "mkdev",
+    "category": "device"
+  },
+  {
+    "name": "mkdev_e",
+    "category": "device"
+  },
+  {
+    "name": "mkpath",
+    "category": "device"
+  },
+  {
+    "name": "mkvdev",
+    "category": "device"
+  },
+  {
+    "name": "pcmpath",
+    "category": "device"
+  },
+  {
+    "name": "prtconf",
+    "category": "device"
+  },
+  {
+    "name": "restbase",
+    "category": "device"
+  },
+  {
+    "name": "rmattr",
+    "category": "device"
+  },
+  {
+    "name": "rmdev",
+    "category": "device"
+  },
+  {
+    "name": "rmdev_e",
+    "category": "device"
+  },
+  {
+    "name": "rmpath",
+    "category": "device"
+  },
+  {
+    "name": "rmvdev",
+    "category": "device"
+  },
+  {
+    "name": "savebase",
+    "category": "device"
+  },
+  {
+    "name": "alog",
+    "category": "diagnostic"
+  },
+  {
+    "name": "bindprocessor",
+    "category": "diagnostic"
+  },
+  {
+    "name": "certerrpt",
+    "category": "diagnostic"
+  },
+  {
+    "name": "chdump",
+    "category": "diagnostic"
+  },
+  {
+    "name": "cherr",
+    "category": "diagnostic"
+  },
+  {
+    "name": "console",
+    "category": "diagnostic"
+  },
+  {
+    "name": "coredump",
+    "category": "diagnostic"
+  },
+  {
+    "name": "crash",
+    "category": "diagnostic"
+  },
+  {
+    "name": "diagcpu",
+    "category": "diagnostic"
+  },
+  {
+    "name": "diagdisk",
+    "category": "diagnostic"
+  },
+  {
+    "name": "diagex",
+    "category": "diagnostic"
+  },
+  {
+    "name": "diaglog",
+    "category": "diagnostic"
+  },
+  {
+    "name": "diagmem",
+    "category": "diagnostic"
+  },
+  {
+    "name": "diagmenu",
+    "category": "diagnostic"
+  },
+  {
+    "name": "diagnet",
+    "category": "diagnostic"
+  },
+  {
+    "name": "diagrpt",
+    "category": "diagnostic"
+  },
+  {
+    "name": "diagstart",
+    "category": "diagnostic"
+  },
+  {
+    "name": "diagstop",
+    "category": "diagnostic"
+  },
+  {
+    "name": "diagsum",
+    "category": "diagnostic"
+  },
+  {
+    "name": "dmpfmt",
+    "category": "diagnostic"
+  },
+  {
+    "name": "dumpcheck",
+    "category": "diagnostic"
+  },
+  {
+    "name": "errclear",
+    "category": "diagnostic"
+  },
+  {
+    "name": "errdemon",
+    "category": "diagnostic"
+  },
+  {
+    "name": "errinstall",
+    "category": "diagnostic"
+  },
+  {
+    "name": "errlogger",
+    "category": "diagnostic"
+  },
+  {
+    "name": "errmsg",
+    "category": "diagnostic"
+  },
+  {
+    "name": "errpt",
+    "category": "diagnostic"
+  },
+  {
+    "name": "errupdate",
+    "category": "diagnostic"
+  },
+  {
+    "name": "fwdiag",
+    "category": "diagnostic"
+  },
+  {
+    "name": "kdb",
+    "category": "diagnostic"
+  },
+  {
+    "name": "lscores",
+    "category": "diagnostic"
+  },
+  {
+    "name": "lsdump",
+    "category": "diagnostic"
+  },
+  {
+    "name": "lserr",
+    "category": "diagnostic"
+  },
+  {
+    "name": "mkdump",
+    "category": "diagnostic"
+  },
+  {
+    "name": "mkerr",
+    "category": "diagnostic"
+  },
+  {
+    "name": "platdump",
+    "category": "diagnostic"
+  },
+  {
+    "name": "rasassist",
+    "category": "diagnostic"
+  },
+  {
+    "name": "rmdump",
+    "category": "diagnostic"
+  },
+  {
+    "name": "rmerr",
+    "category": "diagnostic"
+  },
+  {
+    "name": "savecore",
+    "category": "diagnostic"
+  },
+  {
+    "name": "smtctl",
+    "category": "diagnostic"
+  },
+  {
+    "name": "snap",
+    "category": "diagnostic"
+  },
+  {
+    "name": "snapbug",
+    "category": "diagnostic"
+  },
+  {
+    "name": "snapcore",
+    "category": "diagnostic"
+  },
+  {
+    "name": "snapfix",
+    "category": "diagnostic"
+  },
+  {
+    "name": "sysdumpdev",
+    "category": "diagnostic"
+  },
+  {
+    "name": "sysdumpstart",
+    "category": "diagnostic"
+  },
+  {
+    "name": "aclconvert",
+    "category": "filesystem"
+  },
+  {
+    "name": "acledit",
+    "category": "filesystem"
+  },
+  {
+    "name": "aclget",
+    "category": "filesystem"
+  },
+  {
+    "name": "aclput",
+    "category": "filesystem"
+  },
+  {
+    "name": "backbyinode",
+    "category": "filesystem"
+  },
+  {
+    "name": "basename",
+    "category": "filesystem"
+  },
+  {
+    "name": "bunzip2",
+    "category": "filesystem"
+  },
+  {
+    "name": "bzip2",
+    "category": "filesystem"
+  },
+  {
+    "name": "cat",
+    "category": "filesystem"
+  },
+  {
+    "name": "chfilesys",
+    "category": "filesystem"
+  },
+  {
+    "name": "chfs",
+    "category": "filesystem"
+  },
+  {
+    "name": "chgrp",
+    "category": "filesystem"
+  },
+  {
+    "name": "chmod",
+    "category": "filesystem"
+  },
+  {
+    "name": "chown",
+    "category": "filesystem"
+  },
+  {
+    "name": "chroot",
+    "category": "filesystem"
+  },
+  {
+    "name": "chvfs",
+    "category": "filesystem"
+  },
+  {
+    "name": "cmp",
+    "category": "filesystem"
+  },
+  {
+    "name": "col",
+    "category": "filesystem"
+  },
+  {
+    "name": "colcrt",
+    "category": "filesystem"
+  },
+  {
+    "name": "comm",
+    "category": "filesystem"
+  },
+  {
+    "name": "compress",
+    "category": "filesystem"
+  },
+  {
+    "name": "compressdir",
+    "category": "filesystem"
+  },
+  {
+    "name": "copyfile",
+    "category": "filesystem"
+  },
+  {
+    "name": "cp",
+    "category": "filesystem"
+  },
+  {
+    "name": "crfs",
+    "category": "filesystem"
+  },
+  {
+    "name": "crvfs",
+    "category": "filesystem"
+  },
+  {
+    "name": "csplit",
+    "category": "filesystem"
+  },
+  {
+    "name": "dd",
+    "category": "filesystem"
+  },
+  {
+    "name": "defrag",
+    "category": "filesystem"
+  },
+  {
+    "name": "defragfs",
+    "category": "filesystem"
+  },
+  {
+    "name": "df",
+    "category": "filesystem"
+  },
+  {
+    "name": "dfsck",
+    "category": "filesystem"
+  },
+  {
+    "name": "diff",
+    "category": "filesystem"
+  },
+  {
+    "name": "diff3",
+    "category": "filesystem"
+  },
+  {
+    "name": "dirname",
+    "category": "filesystem"
+  },
+  {
+    "name": "du",
+    "category": "filesystem"
+  },
+  {
+    "name": "edquota",
+    "category": "filesystem"
+  },
+  {
+    "name": "eqn",
+    "category": "filesystem"
+  },
+  {
+    "name": "expand",
+    "category": "filesystem"
+  },
+  {
+    "name": "fcheck",
+    "category": "filesystem"
+  },
+  {
+    "name": "fchmod",
+    "category": "filesystem"
+  },
+  {
+    "name": "fchown",
+    "category": "filesystem"
+  },
+  {
+    "name": "ff",
+    "category": "filesystem"
+  },
+  {
+    "name": "fformat",
+    "category": "filesystem"
+  },
+  {
+    "name": "fget",
+    "category": "filesystem"
+  },
+  {
+    "name": "file",
+    "category": "filesystem"
+  },
+  {
+    "name": "filemon",
+    "category": "filesystem"
+  },
+  {
+    "name": "fileplace",
+    "category": "filesystem"
+  },
+  {
+    "name": "find",
+    "category": "filesystem"
+  },
+  {
+    "name": "finfo",
+    "category": "filesystem"
+  },
+  {
+    "name": "fmt",
+    "category": "filesystem"
+  },
+  {
+    "name": "fold",
+    "category": "filesystem"
+  },
+  {
+    "name": "fput",
+    "category": "filesystem"
+  },
+  {
+    "name": "fsck",
+    "category": "filesystem"
+  },
+  {
+    "name": "fscklog",
+    "category": "filesystem"
+  },
+  {
+    "name": "fscr",
+    "category": "filesystem"
+  },
+  {
+    "name": "fsdb",
+    "category": "filesystem"
+  },
+  {
+    "name": "fuser",
+    "category": "filesystem"
+  },
+  {
+    "name": "getacl",
+    "category": "filesystem"
+  },
+  {
+    "name": "grotty",
+    "category": "filesystem"
+  },
+  {
+    "name": "gunzip",
+    "category": "filesystem"
+  },
+  {
+    "name": "gzip",
+    "category": "filesystem"
+  },
+  {
+    "name": "head",
+    "category": "filesystem"
+  },
+  {
+    "name": "install",
+    "category": "filesystem"
+  },
+  {
+    "name": "istat",
+    "category": "filesystem"
+  },
+  {
+    "name": "jfs2tune",
+    "category": "filesystem"
+  },
+  {
+    "name": "jfstune",
+    "category": "filesystem"
+  },
+  {
+    "name": "join",
+    "category": "filesystem"
+  },
+  {
+    "name": "less",
+    "category": "filesystem"
+  },
+  {
+    "name": "link",
+    "category": "filesystem"
+  },
+  {
+    "name": "ln",
+    "category": "filesystem"
+  },
+  {
+    "name": "logform",
+    "category": "filesystem"
+  },
+  {
+    "name": "logredo",
+    "category": "filesystem"
+  },
+  {
+    "name": "lookbib",
+    "category": "filesystem"
+  },
+  {
+    "name": "ls",
+    "category": "filesystem"
+  },
+  {
+    "name": "lsacl",
+    "category": "filesystem"
+  },
+  {
+    "name": "lsfilesys",
+    "category": "filesystem"
+  },
+  {
+    "name": "lsfs",
+    "category": "filesystem"
+  },
+  {
+    "name": "lsmount",
+    "category": "filesystem"
+  },
+  {
+    "name": "lsof",
+    "category": "filesystem"
+  },
+  {
+    "name": "lsquota",
+    "category": "filesystem"
+  },
+  {
+    "name": "lsvfs",
+    "category": "filesystem"
+  },
+  {
+    "name": "mkdir",
+    "category": "filesystem"
+  },
+  {
+    "name": "mkfifo",
+    "category": "filesystem"
+  },
+  {
+    "name": "mkfs",
+    "category": "filesystem"
+  },
+  {
+    "name": "mkjfs",
+    "category": "filesystem"
+  },
+  {
+    "name": "mkjfs2",
+    "category": "filesystem"
+  },
+  {
+    "name": "mknod",
+    "category": "filesystem"
+  },
+  {
+    "name": "mmount",
+    "category": "filesystem"
+  },
+  {
+    "name": "more",
+    "category": "filesystem"
+  },
+  {
+    "name": "mount",
+    "category": "filesystem"
+  },
+  {
+    "name": "mount_cdrfs",
+    "category": "filesystem"
+  },
+  {
+    "name": "mount_cdrom",
+    "category": "filesystem"
+  },
+  {
+    "name": "mount_namefs",
+    "category": "filesystem"
+  },
+  {
+    "name": "mount_nfs",
+    "category": "filesystem"
+  },
+  {
+    "name": "mount_procfs",
+    "category": "filesystem"
+  },
+  {
+    "name": "mount_udfs",
+    "category": "filesystem"
+  },
+  {
+    "name": "mumount",
+    "category": "filesystem"
+  },
+  {
+    "name": "mv",
+    "category": "filesystem"
+  },
+  {
+    "name": "namei",
+    "category": "filesystem"
+  },
+  {
+    "name": "ncheck",
+    "category": "filesystem"
+  },
+  {
+    "name": "nroff",
+    "category": "filesystem"
+  },
+  {
+    "name": "od",
+    "category": "filesystem"
+  },
+  {
+    "name": "paste",
+    "category": "filesystem"
+  },
+  {
+    "name": "patch",
+    "category": "filesystem"
+  },
+  {
+    "name": "pathchk",
+    "category": "filesystem"
+  },
+  {
+    "name": "pic",
+    "category": "filesystem"
+  },
+  {
+    "name": "pr",
+    "category": "filesystem"
+  },
+  {
+    "name": "quota",
+    "category": "filesystem"
+  },
+  {
+    "name": "quotacheck",
+    "category": "filesystem"
+  },
+  {
+    "name": "quotaoff",
+    "category": "filesystem"
+  },
+  {
+    "name": "quotaon",
+    "category": "filesystem"
+  },
+  {
+    "name": "readlink",
+    "category": "filesystem"
+  },
+  {
+    "name": "realpath",
+    "category": "filesystem"
+  },
+  {
+    "name": "refer",
+    "category": "filesystem"
+  },
+  {
+    "name": "reorg",
+    "category": "filesystem"
+  },
+  {
+    "name": "repquota",
+    "category": "filesystem"
+  },
+  {
+    "name": "restbyinode",
+    "category": "filesystem"
+  },
+  {
+    "name": "rm",
+    "category": "filesystem"
+  },
+  {
+    "name": "rmacl",
+    "category": "filesystem"
+  },
+  {
+    "name": "rmdir",
+    "category": "filesystem"
+  },
+  {
+    "name": "rmfs",
+    "category": "filesystem"
+  },
+  {
+    "name": "rmvfs",
+    "category": "filesystem"
+  },
+  {
+    "name": "sdiff",
+    "category": "filesystem"
+  },
+  {
+    "name": "setacl",
+    "category": "filesystem"
+  },
+  {
+    "name": "sort",
+    "category": "filesystem"
+  },
+  {
+    "name": "split",
+    "category": "filesystem"
+  },
+  {
+    "name": "stat",
+    "category": "filesystem"
+  },
+  {
+    "name": "strings",
+    "category": "filesystem"
+  },
+  {
+    "name": "sync",
+    "category": "filesystem"
+  },
+  {
+    "name": "tail",
+    "category": "filesystem"
+  },
+  {
+    "name": "tar",
+    "category": "filesystem"
+  },
+  {
+    "name": "tbl",
+    "category": "filesystem"
+  },
+  {
+    "name": "tee",
+    "category": "filesystem"
+  },
+  {
+    "name": "touch",
+    "category": "filesystem"
+  },
+  {
+    "name": "tree",
+    "category": "filesystem"
+  },
+  {
+    "name": "troff",
+    "category": "filesystem"
+  },
+  {
+    "name": "truncate",
+    "category": "filesystem"
+  },
+  {
+    "name": "umount",
+    "category": "filesystem"
+  },
+  {
+    "name": "umount_nfs",
+    "category": "filesystem"
+  },
+  {
+    "name": "uncompress",
+    "category": "filesystem"
+  },
+  {
+    "name": "uncompressdir",
+    "category": "filesystem"
+  },
+  {
+    "name": "unexpand",
+    "category": "filesystem"
+  },
+  {
+    "name": "uniq",
+    "category": "filesystem"
+  },
+  {
+    "name": "unlink",
+    "category": "filesystem"
+  },
+  {
+    "name": "wc",
+    "category": "filesystem"
+  },
+  {
+    "name": "xargs",
+    "category": "filesystem"
+  },
+  {
+    "name": "zcat",
+    "category": "filesystem"
+  },
+  {
+    "name": "clRGinfo",
+    "category": "hacmp"
+  },
+  {
+    "name": "claddnode",
+    "category": "hacmp"
+  },
+  {
+    "name": "clbackup",
+    "category": "hacmp"
+  },
+  {
+    "name": "clchvg",
+    "category": "hacmp"
+  },
+  {
+    "name": "clcmd",
+    "category": "hacmp"
+  },
+  {
+    "name": "clcomd",
+    "category": "hacmp"
+  },
+  {
+    "name": "clconfd",
+    "category": "hacmp"
+  },
+  {
+    "name": "clconfig",
+    "category": "hacmp"
+  },
+  {
+    "name": "clconfigassist",
+    "category": "hacmp"
+  },
+  {
+    "name": "clctrl",
+    "category": "hacmp"
+  },
+  {
+    "name": "cldare",
+    "category": "hacmp"
+  },
+  {
+    "name": "cldisp",
+    "category": "hacmp"
+  },
+  {
+    "name": "cldomain",
+    "category": "hacmp"
+  },
+  {
+    "name": "cldump",
+    "category": "hacmp"
+  },
+  {
+    "name": "clexportfs",
+    "category": "hacmp"
+  },
+  {
+    "name": "clfindres",
+    "category": "hacmp"
+  },
+  {
+    "name": "clhbconf",
+    "category": "hacmp"
+  },
+  {
+    "name": "clhbtest",
+    "category": "hacmp"
+  },
+  {
+    "name": "climportfs",
+    "category": "hacmp"
+  },
+  {
+    "name": "cllog",
+    "category": "hacmp"
+  },
+  {
+    "name": "cllscf",
+    "category": "hacmp"
+  },
+  {
+    "name": "cllsif",
+    "category": "hacmp"
+  },
+  {
+    "name": "cllsvg",
+    "category": "hacmp"
+  },
+  {
+    "name": "clmgr",
+    "category": "hacmp"
+  },
+  {
+    "name": "clmkvg",
+    "category": "hacmp"
+  },
+  {
+    "name": "clmodvg",
+    "category": "hacmp"
+  },
+  {
+    "name": "clnodename",
+    "category": "hacmp"
+  },
+  {
+    "name": "clpasswd",
+    "category": "hacmp"
+  },
+  {
+    "name": "clqueryvg",
+    "category": "hacmp"
+  },
+  {
+    "name": "clrestore",
+    "category": "hacmp"
+  },
+  {
+    "name": "clrgdependency",
+    "category": "hacmp"
+  },
+  {
+    "name": "clrginfo",
+    "category": "hacmp"
+  },
+  {
+    "name": "clrmnode",
+    "category": "hacmp"
+  },
+  {
+    "name": "clrmvg",
+    "category": "hacmp"
+  },
+  {
+    "name": "clsamq",
+    "category": "hacmp"
+  },
+  {
+    "name": "clsetup",
+    "category": "hacmp"
+  },
+  {
+    "name": "clshowres",
+    "category": "hacmp"
+  },
+  {
+    "name": "clsnapshot",
+    "category": "hacmp"
+  },
+  {
+    "name": "clstart",
+    "category": "hacmp"
+  },
+  {
+    "name": "clstop",
+    "category": "hacmp"
+  },
+  {
+    "name": "clstrmgr",
+    "category": "hacmp"
+  },
+  {
+    "name": "clsync",
+    "category": "hacmp"
+  },
+  {
+    "name": "cltermmgr",
+    "category": "hacmp"
+  },
+  {
+    "name": "cltopinfo",
+    "category": "hacmp"
+  },
+  {
+    "name": "clverify",
+    "category": "hacmp"
+  },
+  {
+    "name": "clvt",
+    "category": "hacmp"
+  },
+  {
+    "name": "bkprocdata",
+    "category": "hmc"
+  },
+  {
+    "name": "chhmc",
+    "category": "hmc"
+  },
+  {
+    "name": "chhmcfs",
+    "category": "hmc"
+  },
+  {
+    "name": "chhmcusr",
+    "category": "hmc"
+  },
+  {
+    "name": "chhmcversion",
+    "category": "hmc"
+  },
+  {
+    "name": "chhwinfo",
+    "category": "hmc"
+  },
+  {
+    "name": "chlic",
+    "category": "hmc"
+  },
+  {
+    "name": "chlpar",
+    "category": "hmc"
+  },
+  {
+    "name": "chpartition",
+    "category": "hmc"
+  },
+  {
+    "name": "chsyscfg",
+    "category": "hmc"
+  },
+  {
+    "name": "chsysconn",
+    "category": "hmc"
+  },
+  {
+    "name": "chsysstate",
+    "category": "hmc"
+  },
+  {
+    "name": "hmcbackup",
+    "category": "hmc"
+  },
+  {
+    "name": "hmcdiag",
+    "category": "hmc"
+  },
+  {
+    "name": "hmcrestore",
+    "category": "hmc"
+  },
+  {
+    "name": "hmcshutdown",
+    "category": "hmc"
+  },
+  {
+    "name": "lpar_netboot",
+    "category": "hmc"
+  },
+  {
+    "name": "lshmc",
+    "category": "hmc"
+  },
+  {
+    "name": "lshmcfs",
+    "category": "hmc"
+  },
+  {
+    "name": "lshmcusr",
+    "category": "hmc"
+  },
+  {
+    "name": "lshmcversion",
+    "category": "hmc"
+  },
+  {
+    "name": "lshwinfo",
+    "category": "hmc"
+  },
+  {
+    "name": "lslic",
+    "category": "hmc"
+  },
+  {
+    "name": "lslpar",
+    "category": "hmc"
+  },
+  {
+    "name": "lspartition",
+    "category": "hmc"
+  },
+  {
+    "name": "lssyscfg",
+    "category": "hmc"
+  },
+  {
+    "name": "lssysstate",
+    "category": "hmc"
+  },
+  {
+    "name": "mkhmcusr",
+    "category": "hmc"
+  },
+  {
+    "name": "mklpar",
+    "category": "hmc"
+  },
+  {
+    "name": "mkpartition",
+    "category": "hmc"
+  },
+  {
+    "name": "mksyscfg",
+    "category": "hmc"
+  },
+  {
+    "name": "mkvterm",
+    "category": "hmc"
+  },
+  {
+    "name": "rmhmcusr",
+    "category": "hmc"
+  },
+  {
+    "name": "rmlpar",
+    "category": "hmc"
+  },
+  {
+    "name": "rmpartition",
+    "category": "hmc"
+  },
+  {
+    "name": "rmsyscfg",
+    "category": "hmc"
+  },
+  {
+    "name": "rmvterm",
+    "category": "hmc"
+  },
+  {
+    "name": "rsthmc",
+    "category": "hmc"
+  },
+  {
+    "name": "rstprocdata",
+    "category": "hmc"
+  },
+  {
+    "name": "vtmenu",
+    "category": "hmc"
+  },
+  {
+    "name": "activatevg",
+    "category": "lvm"
+  },
+  {
+    "name": "alt_disk_copy",
+    "category": "lvm"
+  },
+  {
+    "name": "alt_disk_install",
+    "category": "lvm"
+  },
+  {
+    "name": "alt_disk_mksysb",
+    "category": "lvm"
+  },
+  {
+    "name": "alt_rootvg_op",
+    "category": "lvm"
+  },
+  {
+    "name": "cfgvg",
+    "category": "lvm"
+  },
+  {
+    "name": "chlv",
+    "category": "lvm"
+  },
+  {
+    "name": "chps",
+    "category": "lvm"
+  },
+  {
+    "name": "chpv",
+    "category": "lvm"
+  },
+  {
+    "name": "chvg",
+    "category": "lvm"
+  },
+  {
+    "name": "chvgname",
+    "category": "lvm"
+  },
+  {
+    "name": "cleanlvcopy",
+    "category": "lvm"
+  },
+  {
+    "name": "cpvg",
+    "category": "lvm"
+  },
+  {
+    "name": "deactivatevg",
+    "category": "lvm"
+  },
+  {
+    "name": "exportvg",
+    "category": "lvm"
+  },
+  {
+    "name": "extendlv",
+    "category": "lvm"
+  },
+  {
+    "name": "extendvg",
+    "category": "lvm"
+  },
+  {
+    "name": "getlvcb",
+    "category": "lvm"
+  },
+  {
+    "name": "importvg",
+    "category": "lvm"
+  },
+  {
+    "name": "ioo",
+    "category": "lvm"
+  },
+  {
+    "name": "lchangelv",
+    "category": "lvm"
+  },
+  {
+    "name": "lchangevg",
+    "category": "lvm"
+  },
+  {
+    "name": "lextendlv",
+    "category": "lvm"
+  },
+  {
+    "name": "listvgbackup",
+    "category": "lvm"
+  },
+  {
+    "name": "lmigratelv",
+    "category": "lvm"
+  },
+  {
+    "name": "lquerylv",
+    "category": "lvm"
+  },
+  {
+    "name": "lquerypv",
+    "category": "lvm"
+  },
+  {
+    "name": "lqueryvg",
+    "category": "lvm"
+  },
+  {
+    "name": "lredlv",
+    "category": "lvm"
+  },
+  {
+    "name": "lreducelv",
+    "category": "lvm"
+  },
+  {
+    "name": "lrestorevg",
+    "category": "lvm"
+  },
+  {
+    "name": "lsavevg",
+    "category": "lvm"
+  },
+  {
+    "name": "lslv",
+    "category": "lvm"
+  },
+  {
+    "name": "lslvcopy",
+    "category": "lvm"
+  },
+  {
+    "name": "lsps",
+    "category": "lvm"
+  },
+  {
+    "name": "lspv",
+    "category": "lvm"
+  },
+  {
+    "name": "lsvg",
+    "category": "lvm"
+  },
+  {
+    "name": "lsvgbackup",
+    "category": "lvm"
+  },
+  {
+    "name": "lsvgfs",
+    "category": "lvm"
+  },
+  {
+    "name": "lvaryoffvg",
+    "category": "lvm"
+  },
+  {
+    "name": "lvaryonvg",
+    "category": "lvm"
+  },
+  {
+    "name": "lvmo",
+    "category": "lvm"
+  },
+  {
+    "name": "lvreloc",
+    "category": "lvm"
+  },
+  {
+    "name": "migratepv",
+    "category": "lvm"
+  },
+  {
+    "name": "mirrorvg",
+    "category": "lvm"
+  },
+  {
+    "name": "mklv",
+    "category": "lvm"
+  },
+  {
+    "name": "mklvcopy",
+    "category": "lvm"
+  },
+  {
+    "name": "mkps",
+    "category": "lvm"
+  },
+  {
+    "name": "mkvg",
+    "category": "lvm"
+  },
+  {
+    "name": "putlvcb",
+    "category": "lvm"
+  },
+  {
+    "name": "recreatevg",
+    "category": "lvm"
+  },
+  {
+    "name": "reducevg",
+    "category": "lvm"
+  },
+  {
+    "name": "reorgvg",
+    "category": "lvm"
+  },
+  {
+    "name": "restorevgfs",
+    "category": "lvm"
+  },
+  {
+    "name": "restvg",
+    "category": "lvm"
+  },
+  {
+    "name": "rmlv",
+    "category": "lvm"
+  },
+  {
+    "name": "rmlvcopy",
+    "category": "lvm"
+  },
+  {
+    "name": "rmps",
+    "category": "lvm"
+  },
+  {
+    "name": "rmvg",
+    "category": "lvm"
+  },
+  {
+    "name": "savevg",
+    "category": "lvm"
+  },
+  {
+    "name": "schedo",
+    "category": "lvm"
+  },
+  {
+    "name": "snaplv",
+    "category": "lvm"
+  },
+  {
+    "name": "splitlvcopy",
+    "category": "lvm"
+  },
+  {
+    "name": "synclvodm",
+    "category": "lvm"
+  },
+  {
+    "name": "syncvg",
+    "category": "lvm"
+  },
+  {
+    "name": "unmirrorvg",
+    "category": "lvm"
+  },
+  {
+    "name": "varyoffvg",
+    "category": "lvm"
+  },
+  {
+    "name": "varyonvg",
+    "category": "lvm"
+  },
+  {
+    "name": "vmo",
+    "category": "lvm"
+  },
+  {
+    "name": "wlmstat",
+    "category": "lvm"
+  },
+  {
+    "name": "acctcms",
+    "category": "misc"
+  },
+  {
+    "name": "acctcom",
+    "category": "misc"
+  },
+  {
+    "name": "acctcon",
+    "category": "misc"
+  },
+  {
+    "name": "acctdisk",
+    "category": "misc"
+  },
+  {
+    "name": "acctmerg",
+    "category": "misc"
+  },
+  {
+    "name": "accton",
+    "category": "misc"
+  },
+  {
+    "name": "acctprc",
+    "category": "misc"
+  },
+  {
+    "name": "acctsh",
+    "category": "misc"
+  },
+  {
+    "name": "admin",
+    "category": "misc"
+  },
+  {
+    "name": "aixterm",
+    "category": "misc"
+  },
+  {
+    "name": "apropos",
+    "category": "misc"
+  },
+  {
+    "name": "banner",
+    "category": "misc"
+  },
+  {
+    "name": "bc",
+    "category": "misc"
+  },
+  {
+    "name": "catman",
+    "category": "misc"
+  },
+  {
+    "name": "ccat",
+    "category": "misc"
+  },
+  {
+    "name": "cflow",
+    "category": "misc"
+  },
+  {
+    "name": "challq",
+    "category": "misc"
+  },
+  {
+    "name": "charmap",
+    "category": "misc"
+  },
+  {
+    "name": "chcons",
+    "category": "misc"
+  },
+  {
+    "name": "chdisp",
+    "category": "misc"
+  },
+  {
+    "name": "checkeq",
+    "category": "misc"
+  },
+  {
+    "name": "checknr",
+    "category": "misc"
+  },
+  {
+    "name": "chfont",
+    "category": "misc"
+  },
+  {
+    "name": "chkbd",
+    "category": "misc"
+  },
+  {
+    "name": "classify",
+    "category": "misc"
+  },
+  {
+    "name": "clear",
+    "category": "misc"
+  },
+  {
+    "name": "cls",
+    "category": "misc"
+  },
+  {
+    "name": "colon",
+    "category": "misc"
+  },
+  {
+    "name": "column",
+    "category": "misc"
+  },
+  {
+    "name": "cowsay",
+    "category": "misc"
+  },
+  {
+    "name": "cxref",
+    "category": "misc"
+  },
+  {
+    "name": "delta",
+    "category": "misc"
+  },
+  {
+    "name": "dosdel",
+    "category": "misc"
+  },
+  {
+    "name": "dosdir",
+    "category": "misc"
+  },
+  {
+    "name": "dosformat",
+    "category": "misc"
+  },
+  {
+    "name": "dosread",
+    "category": "misc"
+  },
+  {
+    "name": "doswrite",
+    "category": "misc"
+  },
+  {
+    "name": "dspcat",
+    "category": "misc"
+  },
+  {
+    "name": "dspmsg",
+    "category": "misc"
+  },
+  {
+    "name": "dtterm",
+    "category": "misc"
+  },
+  {
+    "name": "errstr",
+    "category": "misc"
+  },
+  {
+    "name": "factor",
+    "category": "misc"
+  },
+  {
+    "name": "false",
+    "category": "misc"
+  },
+  {
+    "name": "fdformat",
+    "category": "misc"
+  },
+  {
+    "name": "figlet",
+    "category": "misc"
+  },
+  {
+    "name": "fortune",
+    "category": "misc"
+  },
+  {
+    "name": "gencat",
+    "category": "misc"
+  },
+  {
+    "name": "get",
+    "category": "misc"
+  },
+  {
+    "name": "hello",
+    "category": "misc"
+  },
+  {
+    "name": "info",
+    "category": "misc"
+  },
+  {
+    "name": "infocmp",
+    "category": "misc"
+  },
+  {
+    "name": "lastcomm",
+    "category": "misc"
+  },
+  {
+    "name": "localedef",
+    "category": "misc"
+  },
+  {
+    "name": "logname",
+    "category": "misc"
+  },
+  {
+    "name": "lptest",
+    "category": "misc"
+  },
+  {
+    "name": "lsallq",
+    "category": "misc"
+  },
+  {
+    "name": "lscons",
+    "category": "misc"
+  },
+  {
+    "name": "lsdisp",
+    "category": "misc"
+  },
+  {
+    "name": "lsfont",
+    "category": "misc"
+  },
+  {
+    "name": "lskbd",
+    "category": "misc"
+  },
+  {
+    "name": "mail",
+    "category": "misc"
+  },
+  {
+    "name": "mailx",
+    "category": "misc"
+  },
+  {
+    "name": "makewhatis",
+    "category": "misc"
+  },
+  {
+    "name": "man",
+    "category": "misc"
+  },
+  {
+    "name": "mhl",
+    "category": "misc"
+  },
+  {
+    "name": "mkallq",
+    "category": "misc"
+  },
+  {
+    "name": "mktuntap",
+    "category": "misc"
+  },
+  {
+    "name": "mpcstat",
+    "category": "misc"
+  },
+  {
+    "name": "newform",
+    "category": "misc"
+  },
+  {
+    "name": "pack",
+    "category": "misc"
+  },
+  {
+    "name": "pcat",
+    "category": "misc"
+  },
+  {
+    "name": "pg",
+    "category": "misc"
+  },
+  {
+    "name": "prs",
+    "category": "misc"
+  },
+  {
+    "name": "regcmp",
+    "category": "misc"
+  },
+  {
+    "name": "resclass",
+    "category": "misc"
+  },
+  {
+    "name": "rmallq",
+    "category": "misc"
+  },
+  {
+    "name": "rmtuntap",
+    "category": "misc"
+  },
+  {
+    "name": "sa",
+    "category": "misc"
+  },
+  {
+    "name": "sact",
+    "category": "misc"
+  },
+  {
+    "name": "sccs",
+    "category": "misc"
+  },
+  {
+    "name": "script",
+    "category": "misc"
+  },
+  {
+    "name": "scriptreplay",
+    "category": "misc"
+  },
+  {
+    "name": "seq",
+    "category": "misc"
+  },
+  {
+    "name": "shuf",
+    "category": "misc"
+  },
+  {
+    "name": "stty",
+    "category": "misc"
+  },
+  {
+    "name": "sysback",
+    "category": "misc"
+  },
+  {
+    "name": "sysdumpctl",
+    "category": "misc"
+  },
+  {
+    "name": "sysline",
+    "category": "misc"
+  },
+  {
+    "name": "systat",
+    "category": "misc"
+  },
+  {
+    "name": "tabs",
+    "category": "misc"
+  },
+  {
+    "name": "tic",
+    "category": "misc"
+  },
+  {
+    "name": "timeout",
+    "category": "misc"
+  },
+  {
+    "name": "toe",
+    "category": "misc"
+  },
+  {
+    "name": "topasout",
+    "category": "misc"
+  },
+  {
+    "name": "topasrec",
+    "category": "misc"
+  },
+  {
+    "name": "topasreplay",
+    "category": "misc"
+  },
+  {
+    "name": "tput",
+    "category": "misc"
+  },
+  {
+    "name": "true",
+    "category": "misc"
+  },
+  {
+    "name": "tset",
+    "category": "misc"
+  },
+  {
+    "name": "tsort",
+    "category": "misc"
+  },
+  {
+    "name": "tty",
+    "category": "misc"
+  },
+  {
+    "name": "unget",
+    "category": "misc"
+  },
+  {
+    "name": "unpack",
+    "category": "misc"
+  },
+  {
+    "name": "vacation",
+    "category": "misc"
+  },
+  {
+    "name": "val",
+    "category": "misc"
+  },
+  {
+    "name": "vgrind",
+    "category": "misc"
+  },
+  {
+    "name": "whatis",
+    "category": "misc"
+  },
+  {
+    "name": "which",
+    "category": "misc"
+  },
+  {
+    "name": "wlm",
+    "category": "misc"
+  },
+  {
+    "name": "wlmcheck",
+    "category": "misc"
+  },
+  {
+    "name": "wlmconf",
+    "category": "misc"
+  },
+  {
+    "name": "wlmpd",
+    "category": "misc"
+  },
+  {
+    "name": "xauth",
+    "category": "misc"
+  },
+  {
+    "name": "xdm",
+    "category": "misc"
+  },
+  {
+    "name": "xev",
+    "category": "misc"
+  },
+  {
+    "name": "xhost",
+    "category": "misc"
+  },
+  {
+    "name": "xinit",
+    "category": "misc"
+  },
+  {
+    "name": "xlock",
+    "category": "misc"
+  },
+  {
+    "name": "xlsclients",
+    "category": "misc"
+  },
+  {
+    "name": "xlsfonts",
+    "category": "misc"
+  },
+  {
+    "name": "xprop",
+    "category": "misc"
+  },
+  {
+    "name": "xset",
+    "category": "misc"
+  },
+  {
+    "name": "xterm",
+    "category": "misc"
+  },
+  {
+    "name": "xwd",
+    "category": "misc"
+  },
+  {
+    "name": "xwininfo",
+    "category": "misc"
+  },
+  {
+    "name": "xwud",
+    "category": "misc"
+  },
+  {
+    "name": "yes",
+    "category": "misc"
+  },
+  {
+    "name": "arp",
+    "category": "network"
+  },
+  {
+    "name": "autoconf6",
+    "category": "network"
+  },
+  {
+    "name": "chena",
+    "category": "network"
+  },
+  {
+    "name": "chginet",
+    "category": "network"
+  },
+  {
+    "name": "chhostname",
+    "category": "network"
+  },
+  {
+    "name": "chip6",
+    "category": "network"
+  },
+  {
+    "name": "chipsec",
+    "category": "network"
+  },
+  {
+    "name": "chnfs",
+    "category": "network"
+  },
+  {
+    "name": "chprotocol",
+    "category": "network"
+  },
+  {
+    "name": "chroute",
+    "category": "network"
+  },
+  {
+    "name": "chtcpip",
+    "category": "network"
+  },
+  {
+    "name": "chtun",
+    "category": "network"
+  },
+  {
+    "name": "chvlan",
+    "category": "network"
+  },
+  {
+    "name": "dhcpaction",
+    "category": "network"
+  },
+  {
+    "name": "dhcpcd",
+    "category": "network"
+  },
+  {
+    "name": "dhcpd",
+    "category": "network"
+  },
+  {
+    "name": "dhcpsd",
+    "category": "network"
+  },
+  {
+    "name": "dig",
+    "category": "network"
+  },
+  {
+    "name": "dis_ethchan",
+    "category": "network"
+  },
+  {
+    "name": "domainname",
+    "category": "network"
+  },
+  {
+    "name": "ena_ethchan",
+    "category": "network"
+  },
+  {
+    "name": "entstat",
+    "category": "network"
+  },
+  {
+    "name": "ethchan_config",
+    "category": "network"
+  },
+  {
+    "name": "exportfs",
+    "category": "network"
+  },
+  {
+    "name": "ftp",
+    "category": "network"
+  },
+  {
+    "name": "gentun",
+    "category": "network"
+  },
+  {
+    "name": "host",
+    "category": "network"
+  },
+  {
+    "name": "hostent",
+    "category": "network"
+  },
+  {
+    "name": "hostname",
+    "category": "network"
+  },
+  {
+    "name": "ifconfig",
+    "category": "network"
+  },
+  {
+    "name": "ikestat",
+    "category": "network"
+  },
+  {
+    "name": "inetd",
+    "category": "network"
+  },
+  {
+    "name": "ip6_convert",
+    "category": "network"
+  },
+  {
+    "name": "ipreport",
+    "category": "network"
+  },
+  {
+    "name": "ipsecstat",
+    "category": "network"
+  },
+  {
+    "name": "ipsectrace",
+    "category": "network"
+  },
+  {
+    "name": "iptrace",
+    "category": "network"
+  },
+  {
+    "name": "lsena",
+    "category": "network"
+  },
+  {
+    "name": "lshostname",
+    "category": "network"
+  },
+  {
+    "name": "lsinet",
+    "category": "network"
+  },
+  {
+    "name": "lsip6",
+    "category": "network"
+  },
+  {
+    "name": "lsipsec",
+    "category": "network"
+  },
+  {
+    "name": "lsnamerslv",
+    "category": "network"
+  },
+  {
+    "name": "lsprotocol",
+    "category": "network"
+  },
+  {
+    "name": "lsroute",
+    "category": "network"
+  },
+  {
+    "name": "lstcpip",
+    "category": "network"
+  },
+  {
+    "name": "lstun",
+    "category": "network"
+  },
+  {
+    "name": "lsvlan",
+    "category": "network"
+  },
+  {
+    "name": "mkhosts",
+    "category": "network"
+  },
+  {
+    "name": "mkip6",
+    "category": "network"
+  },
+  {
+    "name": "mkipsec",
+    "category": "network"
+  },
+  {
+    "name": "mknfs",
+    "category": "network"
+  },
+  {
+    "name": "mkprotocol",
+    "category": "network"
+  },
+  {
+    "name": "mkroute",
+    "category": "network"
+  },
+  {
+    "name": "mktcpip",
+    "category": "network"
+  },
+  {
+    "name": "mktcpipmerge",
+    "category": "network"
+  },
+  {
+    "name": "mktun",
+    "category": "network"
+  },
+  {
+    "name": "mkvlan",
+    "category": "network"
+  },
+  {
+    "name": "named",
+    "category": "network"
+  },
+  {
+    "name": "namerslv",
+    "category": "network"
+  },
+  {
+    "name": "ndd",
+    "category": "network"
+  },
+  {
+    "name": "ndp",
+    "category": "network"
+  },
+  {
+    "name": "ndpd-host",
+    "category": "network"
+  },
+  {
+    "name": "ndpd-router",
+    "category": "network"
+  },
+  {
+    "name": "netpmon",
+    "category": "network"
+  },
+  {
+    "name": "netstat",
+    "category": "network"
+  },
+  {
+    "name": "nettl",
+    "category": "network"
+  },
+  {
+    "name": "nfso",
+    "category": "network"
+  },
+  {
+    "name": "nfsstat",
+    "category": "network"
+  },
+  {
+    "name": "nlspath",
+    "category": "network"
+  },
+  {
+    "name": "no",
+    "category": "network"
+  },
+  {
+    "name": "nslookup",
+    "category": "network"
+  },
+  {
+    "name": "ping",
+    "category": "network"
+  },
+  {
+    "name": "ping6",
+    "category": "network"
+  },
+  {
+    "name": "portmir",
+    "category": "network"
+  },
+  {
+    "name": "rcp",
+    "category": "network"
+  },
+  {
+    "name": "rexec",
+    "category": "network"
+  },
+  {
+    "name": "rlogin",
+    "category": "network"
+  },
+  {
+    "name": "rmip6",
+    "category": "network"
+  },
+  {
+    "name": "rmipsec",
+    "category": "network"
+  },
+  {
+    "name": "rmnfs",
+    "category": "network"
+  },
+  {
+    "name": "rmprotocol",
+    "category": "network"
+  },
+  {
+    "name": "rmroute",
+    "category": "network"
+  },
+  {
+    "name": "rmtcpip",
+    "category": "network"
+  },
+  {
+    "name": "rmtun",
+    "category": "network"
+  },
+  {
+    "name": "rmvlan",
+    "category": "network"
+  },
+  {
+    "name": "route",
+    "category": "network"
+  },
+  {
+    "name": "rpcgen",
+    "category": "network"
+  },
+  {
+    "name": "rpcinfo",
+    "category": "network"
+  },
+  {
+    "name": "rsh",
+    "category": "network"
+  },
+  {
+    "name": "ruptime",
+    "category": "network"
+  },
+  {
+    "name": "rwall",
+    "category": "network"
+  },
+  {
+    "name": "rwho",
+    "category": "network"
+  },
+  {
+    "name": "sendmail",
+    "category": "network"
+  },
+  {
+    "name": "showmount",
+    "category": "network"
+  },
+  {
+    "name": "slp_findattrs",
+    "category": "network"
+  },
+  {
+    "name": "slp_findsrvs",
+    "category": "network"
+  },
+  {
+    "name": "slp_findsrvtypes",
+    "category": "network"
+  },
+  {
+    "name": "slp_srvdereg",
+    "category": "network"
+  },
+  {
+    "name": "slp_srvreg",
+    "category": "network"
+  },
+  {
+    "name": "smitty_ethchannel",
+    "category": "network"
+  },
+  {
+    "name": "smitty_tcpip",
+    "category": "network"
+  },
+  {
+    "name": "smtpd",
+    "category": "network"
+  },
+  {
+    "name": "snmpd",
+    "category": "network"
+  },
+  {
+    "name": "snmpinfo",
+    "category": "network"
+  },
+  {
+    "name": "snmpstat",
+    "category": "network"
+  },
+  {
+    "name": "spray",
+    "category": "network"
+  },
+  {
+    "name": "startnetsvc",
+    "category": "network"
+  },
+  {
+    "name": "stopnetsvc",
+    "category": "network"
+  },
+  {
+    "name": "tcpdump",
+    "category": "network"
+  },
+  {
+    "name": "telnet",
+    "category": "network"
+  },
+  {
+    "name": "tftp",
+    "category": "network"
+  },
+  {
+    "name": "traceroute",
+    "category": "network"
+  },
+  {
+    "name": "traceroute6",
+    "category": "network"
+  },
+  {
+    "name": "ypbind",
+    "category": "network"
+  },
+  {
+    "name": "ypcat",
+    "category": "network"
+  },
+  {
+    "name": "ypmake",
+    "category": "network"
+  },
+  {
+    "name": "ypmatch",
+    "category": "network"
+  },
+  {
+    "name": "yppasswd",
+    "category": "network"
+  },
+  {
+    "name": "yppoll",
+    "category": "network"
+  },
+  {
+    "name": "yppush",
+    "category": "network"
+  },
+  {
+    "name": "ypserv",
+    "category": "network"
+  },
+  {
+    "name": "ypset",
+    "category": "network"
+  },
+  {
+    "name": "ypwhich",
+    "category": "network"
+  },
+  {
+    "name": "ypxfr",
+    "category": "network"
+  },
+  {
+    "name": "allocate",
+    "category": "nim"
+  },
+  {
+    "name": "bos_inst",
+    "category": "nim"
+  },
+  {
+    "name": "deallocate",
+    "category": "nim"
+  },
+  {
+    "name": "lsnim",
+    "category": "nim"
+  },
+  {
+    "name": "nim",
+    "category": "nim"
+  },
+  {
+    "name": "nim_clients_setup",
+    "category": "nim"
+  },
+  {
+    "name": "nim_master_setup",
+    "category": "nim"
+  },
+  {
+    "name": "nim_move_up",
+    "category": "nim"
+  },
+  {
+    "name": "nimadm",
+    "category": "nim"
+  },
+  {
+    "name": "nimbackup",
+    "category": "nim"
+  },
+  {
+    "name": "nimclient",
+    "category": "nim"
+  },
+  {
+    "name": "nimconfig",
+    "category": "nim"
+  },
+  {
+    "name": "nimcustomize",
+    "category": "nim"
+  },
+  {
+    "name": "nimdef",
+    "category": "nim"
+  },
+  {
+    "name": "nimesis",
+    "category": "nim"
+  },
+  {
+    "name": "nimgr",
+    "category": "nim"
+  },
+  {
+    "name": "niminit",
+    "category": "nim"
+  },
+  {
+    "name": "nimlpp",
+    "category": "nim"
+  },
+  {
+    "name": "nimmaint",
+    "category": "nim"
+  },
+  {
+    "name": "nimrestore",
+    "category": "nim"
+  },
+  {
+    "name": "nimsec",
+    "category": "nim"
+  },
+  {
+    "name": "nimsh",
+    "category": "nim"
+  },
+  {
+    "name": "nimspot",
+    "category": "nim"
+  },
+  {
+    "name": "nimstat",
+    "category": "nim"
+  },
+  {
+    "name": "nimsync",
+    "category": "nim"
+  },
+  {
+    "name": "nimviosupdate",
+    "category": "nim"
+  },
+  {
+    "name": "nimwpar",
+    "category": "nim"
+  },
+  {
+    "name": "reset_pc",
+    "category": "nim"
+  },
+  {
+    "name": "smit_nim",
+    "category": "nim"
+  },
+  {
+    "name": "cfgodm",
+    "category": "odm"
+  },
+  {
+    "name": "odmadd",
+    "category": "odm"
+  },
+  {
+    "name": "odmbackup",
+    "category": "odm"
+  },
+  {
+    "name": "odmchange",
+    "category": "odm"
+  },
+  {
+    "name": "odmclone",
+    "category": "odm"
+  },
+  {
+    "name": "odmconv",
+    "category": "odm"
+  },
+  {
+    "name": "odmcreate",
+    "category": "odm"
+  },
+  {
+    "name": "odmcut",
+    "category": "odm"
+  },
+  {
+    "name": "odmdelete",
+    "category": "odm"
+  },
+  {
+    "name": "odmdir",
+    "category": "odm"
+  },
+  {
+    "name": "odmdrop",
+    "category": "odm"
+  },
+  {
+    "name": "odmexport",
+    "category": "odm"
+  },
+  {
+    "name": "odmget",
+    "category": "odm"
+  },
+  {
+    "name": "odmimport",
+    "category": "odm"
+  },
+  {
+    "name": "odmlist",
+    "category": "odm"
+  },
+  {
+    "name": "odmmerge",
+    "category": "odm"
+  },
+  {
+    "name": "odmnew",
+    "category": "odm"
+  },
+  {
+    "name": "odmreset",
+    "category": "odm"
+  },
+  {
+    "name": "odmrestore",
+    "category": "odm"
+  },
+  {
+    "name": "odmretry",
+    "category": "odm"
+  },
+  {
+    "name": "odmsearch",
+    "category": "odm"
+  },
+  {
+    "name": "odmshow",
+    "category": "odm"
+  },
+  {
+    "name": "odmtrace",
+    "category": "odm"
+  },
+  {
+    "name": "odmvalidate",
+    "category": "odm"
+  },
+  {
+    "name": "bff2pkg",
+    "category": "package"
+  },
+  {
+    "name": "bffcreate",
+    "category": "package"
+  },
+  {
+    "name": "cleanup",
+    "category": "package"
+  },
+  {
+    "name": "deinstl",
+    "category": "package"
+  },
+  {
+    "name": "dnf",
+    "category": "package"
+  },
+  {
+    "name": "emgr",
+    "category": "package"
+  },
+  {
+    "name": "gencopy",
+    "category": "package"
+  },
+  {
+    "name": "geninstall",
+    "category": "package"
+  },
+  {
+    "name": "install_all_updates",
+    "category": "package"
+  },
+  {
+    "name": "installp",
+    "category": "package"
+  },
+  {
+    "name": "instfix",
+    "category": "package"
+  },
+  {
+    "name": "inucp",
+    "category": "package"
+  },
+  {
+    "name": "inudocm",
+    "category": "package"
+  },
+  {
+    "name": "inulag",
+    "category": "package"
+  },
+  {
+    "name": "inurecv",
+    "category": "package"
+  },
+  {
+    "name": "inurest",
+    "category": "package"
+  },
+  {
+    "name": "inusave",
+    "category": "package"
+  },
+  {
+    "name": "inutoc",
+    "category": "package"
+  },
+  {
+    "name": "inutree",
+    "category": "package"
+  },
+  {
+    "name": "inuumsg",
+    "category": "package"
+  },
+  {
+    "name": "lppchk",
+    "category": "package"
+  },
+  {
+    "name": "lppfm",
+    "category": "package"
+  },
+  {
+    "name": "lppmgr",
+    "category": "package"
+  },
+  {
+    "name": "lslpp",
+    "category": "package"
+  },
+  {
+    "name": "lslppmenu",
+    "category": "package"
+  },
+  {
+    "name": "migration_assistant",
+    "category": "package"
+  },
+  {
+    "name": "nim_update_all",
+    "category": "package"
+  },
+  {
+    "name": "oslevel",
+    "category": "package"
+  },
+  {
+    "name": "pkg_add",
+    "category": "package"
+  },
+  {
+    "name": "pkg_create",
+    "category": "package"
+  },
+  {
+    "name": "pkg_delete",
+    "category": "package"
+  },
+  {
+    "name": "pkg_info",
+    "category": "package"
+  },
+  {
+    "name": "pkgadd",
+    "category": "package"
+  },
+  {
+    "name": "pkgchk",
+    "category": "package"
+  },
+  {
+    "name": "pkginfo",
+    "category": "package"
+  },
+  {
+    "name": "pkgrm",
+    "category": "package"
+  },
+  {
+    "name": "rpm",
+    "category": "package"
+  },
+  {
+    "name": "smitty_install",
+    "category": "package"
+  },
+  {
+    "name": "suma",
+    "category": "package"
+  },
+  {
+    "name": "updtvpkg",
+    "category": "package"
+  },
+  {
+    "name": "yum",
+    "category": "package"
+  },
+  {
+    "name": "alstat",
+    "category": "performance"
+  },
+  {
+    "name": "amepat",
+    "category": "performance"
+  },
+  {
+    "name": "amsstat",
+    "category": "performance"
+  },
+  {
+    "name": "cachestat",
+    "category": "performance"
+  },
+  {
+    "name": "chperf",
+    "category": "performance"
+  },
+  {
+    "name": "cpustat",
+    "category": "performance"
+  },
+  {
+    "name": "diskstat",
+    "category": "performance"
+  },
+  {
+    "name": "emstat",
+    "category": "performance"
+  },
+  {
+    "name": "fcstat",
+    "category": "performance"
+  },
+  {
+    "name": "hpmcount",
+    "category": "performance"
+  },
+  {
+    "name": "hpmstat",
+    "category": "performance"
+  },
+  {
+    "name": "iostat",
+    "category": "performance"
+  },
+  {
+    "name": "kperf",
+    "category": "performance"
+  },
+  {
+    "name": "lparstat",
+    "category": "performance"
+  },
+  {
+    "name": "lsperf",
+    "category": "performance"
+  },
+  {
+    "name": "lvmstat",
+    "category": "performance"
+  },
+  {
+    "name": "memstat",
+    "category": "performance"
+  },
+  {
+    "name": "pagestat",
+    "category": "performance"
+  },
+  {
+    "name": "perfagent",
+    "category": "performance"
+  },
+  {
+    "name": "perfctl",
+    "category": "performance"
+  },
+  {
+    "name": "perflog",
+    "category": "performance"
+  },
+  {
+    "name": "perfmgr",
+    "category": "performance"
+  },
+  {
+    "name": "perfpmr",
+    "category": "performance"
+  },
+  {
+    "name": "perfquery",
+    "category": "performance"
+  },
+  {
+    "name": "perfstat",
+    "category": "performance"
+  },
+  {
+    "name": "perftools",
+    "category": "performance"
+  },
+  {
+    "name": "perftune",
+    "category": "performance"
+  },
+  {
+    "name": "pmcycles",
+    "category": "performance"
+  },
+  {
+    "name": "procmon_p",
+    "category": "performance"
+  },
+  {
+    "name": "swapstat",
+    "category": "performance"
+  },
+  {
+    "name": "trcnm",
+    "category": "performance"
+  },
+  {
+    "name": "tuncheck",
+    "category": "performance"
+  },
+  {
+    "name": "tundefault",
+    "category": "performance"
+  },
+  {
+    "name": "tunrestore",
+    "category": "performance"
+  },
+  {
+    "name": "tunsave",
+    "category": "performance"
+  },
+  {
+    "name": "vmtune",
+    "category": "performance"
+  },
+  {
+    "name": "xmperf",
+    "category": "performance"
+  },
+  {
+    "name": "accept",
+    "category": "printing"
+  },
+  {
+    "name": "cancel",
+    "category": "printing"
+  },
+  {
+    "name": "chque",
+    "category": "printing"
+  },
+  {
+    "name": "chquedev",
+    "category": "printing"
+  },
+  {
+    "name": "chvirprt",
+    "category": "printing"
+  },
+  {
+    "name": "disable",
+    "category": "printing"
+  },
+  {
+    "name": "enable",
+    "category": "printing"
+  },
+  {
+    "name": "enq",
+    "category": "printing"
+  },
+  {
+    "name": "lp",
+    "category": "printing"
+  },
+  {
+    "name": "lpadmin",
+    "category": "printing"
+  },
+  {
+    "name": "lpd",
+    "category": "printing"
+  },
+  {
+    "name": "lpq",
+    "category": "printing"
+  },
+  {
+    "name": "lpr",
+    "category": "printing"
+  },
+  {
+    "name": "lprm",
+    "category": "printing"
+  },
+  {
+    "name": "lpstat",
+    "category": "printing"
+  },
+  {
+    "name": "lsque",
+    "category": "printing"
+  },
+  {
+    "name": "lsquedev",
+    "category": "printing"
+  },
+  {
+    "name": "lsvirprt",
+    "category": "printing"
+  },
+  {
+    "name": "mkque",
+    "category": "printing"
+  },
+  {
+    "name": "mkquedev",
+    "category": "printing"
+  },
+  {
+    "name": "mkvirprt",
+    "category": "printing"
+  },
+  {
+    "name": "pioattr",
+    "category": "printing"
+  },
+  {
+    "name": "piobe",
+    "category": "printing"
+  },
+  {
+    "name": "piocnvt",
+    "category": "printing"
+  },
+  {
+    "name": "piodigest",
+    "category": "printing"
+  },
+  {
+    "name": "piofiltdat",
+    "category": "printing"
+  },
+  {
+    "name": "pioformat",
+    "category": "printing"
+  },
+  {
+    "name": "piolsvp",
+    "category": "printing"
+  },
+  {
+    "name": "piomgpq",
+    "category": "printing"
+  },
+  {
+    "name": "piomkpq",
+    "category": "printing"
+  },
+  {
+    "name": "piopredef",
+    "category": "printing"
+  },
+  {
+    "name": "pioutv",
+    "category": "printing"
+  },
+  {
+    "name": "qcan",
+    "category": "printing"
+  },
+  {
+    "name": "qchk",
+    "category": "printing"
+  },
+  {
+    "name": "qhld",
+    "category": "printing"
+  },
+  {
+    "name": "qmov",
+    "category": "printing"
+  },
+  {
+    "name": "qpri",
+    "category": "printing"
+  },
+  {
+    "name": "qprt",
+    "category": "printing"
+  },
+  {
+    "name": "reject",
+    "category": "printing"
+  },
+  {
+    "name": "rmque",
+    "category": "printing"
+  },
+  {
+    "name": "rmquedev",
+    "category": "printing"
+  },
+  {
+    "name": "rmvirprt",
+    "category": "printing"
+  },
+  {
+    "name": "splp",
+    "category": "printing"
+  },
+  {
+    "name": "curt",
+    "category": "process"
+  },
+  {
+    "name": "dbx",
+    "category": "process"
+  },
+  {
+    "name": "forkstat",
+    "category": "process"
+  },
+  {
+    "name": "gencore",
+    "category": "process"
+  },
+  {
+    "name": "gensyms",
+    "category": "process"
+  },
+  {
+    "name": "ipcrm",
+    "category": "process"
+  },
+  {
+    "name": "ipcs",
+    "category": "process"
+  },
+  {
+    "name": "kill",
+    "category": "process"
+  },
+  {
+    "name": "killall",
+    "category": "process"
+  },
+  {
+    "name": "lscore",
+    "category": "process"
+  },
+  {
+    "name": "lssched",
+    "category": "process"
+  },
+  {
+    "name": "mpstat",
+    "category": "process"
+  },
+  {
+    "name": "nice",
+    "category": "process"
+  },
+  {
+    "name": "nmon",
+    "category": "process"
+  },
+  {
+    "name": "nohup",
+    "category": "process"
+  },
+  {
+    "name": "pgrep",
+    "category": "process"
+  },
+  {
+    "name": "pkill",
+    "category": "process"
+  },
+  {
+    "name": "probevue",
+    "category": "process"
+  },
+  {
+    "name": "proccred",
+    "category": "process"
+  },
+  {
+    "name": "procentry",
+    "category": "process"
+  },
+  {
+    "name": "procexit",
+    "category": "process"
+  },
+  {
+    "name": "procfiles",
+    "category": "process"
+  },
+  {
+    "name": "procflags",
+    "category": "process"
+  },
+  {
+    "name": "procldd",
+    "category": "process"
+  },
+  {
+    "name": "proclimit",
+    "category": "process"
+  },
+  {
+    "name": "procmap",
+    "category": "process"
+  },
+  {
+    "name": "procmon",
+    "category": "process"
+  },
+  {
+    "name": "procrun",
+    "category": "process"
+  },
+  {
+    "name": "procsig",
+    "category": "process"
+  },
+  {
+    "name": "procstack",
+    "category": "process"
+  },
+  {
+    "name": "proctree",
+    "category": "process"
+  },
+  {
+    "name": "procwait",
+    "category": "process"
+  },
+  {
+    "name": "procwdg",
+    "category": "process"
+  },
+  {
+    "name": "procxstat",
+    "category": "process"
+  },
+  {
+    "name": "ps",
+    "category": "process"
+  },
+  {
+    "name": "reaper",
+    "category": "process"
+  },
+  {
+    "name": "renice",
+    "category": "process"
+  },
+  {
+    "name": "sar",
+    "category": "process"
+  },
+  {
+    "name": "schedtune",
+    "category": "process"
+  },
+  {
+    "name": "sigaction",
+    "category": "process"
+  },
+  {
+    "name": "slay",
+    "category": "process"
+  },
+  {
+    "name": "sleep",
+    "category": "process"
+  },
+  {
+    "name": "splat",
+    "category": "process"
+  },
+  {
+    "name": "strip",
+    "category": "process"
+  },
+  {
+    "name": "svmon",
+    "category": "process"
+  },
+  {
+    "name": "time",
+    "category": "process"
+  },
+  {
+    "name": "top",
+    "category": "process"
+  },
+  {
+    "name": "topas",
+    "category": "process"
+  },
+  {
+    "name": "tprof",
+    "category": "process"
+  },
+  {
+    "name": "trace",
+    "category": "process"
+  },
+  {
+    "name": "trcrpt",
+    "category": "process"
+  },
+  {
+    "name": "trcstop",
+    "category": "process"
+  },
+  {
+    "name": "trcupd",
+    "category": "process"
+  },
+  {
+    "name": "truss",
+    "category": "process"
+  },
+  {
+    "name": "userpro",
+    "category": "process"
+  },
+  {
+    "name": "vmstat",
+    "category": "process"
+  },
+  {
+    "name": "wait",
+    "category": "process"
+  },
+  {
+    "name": "watchdog",
+    "category": "process"
+  },
+  {
+    "name": "chras",
+    "category": "ras"
+  },
+  {
+    "name": "fwcheck",
+    "category": "ras"
+  },
+  {
+    "name": "fwupdate",
+    "category": "ras"
+  },
+  {
+    "name": "fwversion",
+    "category": "ras"
+  },
+  {
+    "name": "lsras",
+    "category": "ras"
+  },
+  {
+    "name": "mkras",
+    "category": "ras"
+  },
+  {
+    "name": "rascfg",
+    "category": "ras"
+  },
+  {
+    "name": "rasctl",
+    "category": "ras"
+  },
+  {
+    "name": "rasdiag",
+    "category": "ras"
+  },
+  {
+    "name": "rasdump",
+    "category": "ras"
+  },
+  {
+    "name": "raserr",
+    "category": "ras"
+  },
+  {
+    "name": "rasfix",
+    "category": "ras"
+  },
+  {
+    "name": "rasinit",
+    "category": "ras"
+  },
+  {
+    "name": "raslog",
+    "category": "ras"
+  },
+  {
+    "name": "rasmon",
+    "category": "ras"
+  },
+  {
+    "name": "rasquery",
+    "category": "ras"
+  },
+  {
+    "name": "rassnap",
+    "category": "ras"
+  },
+  {
+    "name": "rasstat",
+    "category": "ras"
+  },
+  {
+    "name": "rasterm",
+    "category": "ras"
+  },
+  {
+    "name": "rastrace",
+    "category": "ras"
+  },
+  {
+    "name": "rmras",
+    "category": "ras"
+  },
+  {
+    "name": "anacron",
+    "category": "scheduling"
+  },
+  {
+    "name": "at",
+    "category": "scheduling"
+  },
+  {
+    "name": "atq",
+    "category": "scheduling"
+  },
+  {
+    "name": "atrm",
+    "category": "scheduling"
+  },
+  {
+    "name": "batch",
+    "category": "scheduling"
+  },
+  {
+    "name": "chitab",
+    "category": "scheduling"
+  },
+  {
+    "name": "chsched",
+    "category": "scheduling"
+  },
+  {
+    "name": "cron",
+    "category": "scheduling"
+  },
+  {
+    "name": "cronadm",
+    "category": "scheduling"
+  },
+  {
+    "name": "crontab",
+    "category": "scheduling"
+  },
+  {
+    "name": "init",
+    "category": "scheduling"
+  },
+  {
+    "name": "inittab",
+    "category": "scheduling"
+  },
+  {
+    "name": "lsitab",
+    "category": "scheduling"
+  },
+  {
+    "name": "lssched_s",
+    "category": "scheduling"
+  },
+  {
+    "name": "mkitab",
+    "category": "scheduling"
+  },
+  {
+    "name": "mksched",
+    "category": "scheduling"
+  },
+  {
+    "name": "rc",
+    "category": "scheduling"
+  },
+  {
+    "name": "rmitab",
+    "category": "scheduling"
+  },
+  {
+    "name": "rmsched",
+    "category": "scheduling"
+  },
+  {
+    "name": "runlevel",
+    "category": "scheduling"
+  },
+  {
+    "name": "startsched",
+    "category": "scheduling"
+  },
+  {
+    "name": "stopsched",
+    "category": "scheduling"
+  },
+  {
+    "name": "telinit",
+    "category": "scheduling"
+  },
+  {
+    "name": "audit",
+    "category": "security"
+  },
+  {
+    "name": "auditbin",
+    "category": "security"
+  },
+  {
+    "name": "auditcat",
+    "category": "security"
+  },
+  {
+    "name": "auditconfig",
+    "category": "security"
+  },
+  {
+    "name": "auditconv",
+    "category": "security"
+  },
+  {
+    "name": "auditmerge",
+    "category": "security"
+  },
+  {
+    "name": "auditpr",
+    "category": "security"
+  },
+  {
+    "name": "auditreduce",
+    "category": "security"
+  },
+  {
+    "name": "auditrules",
+    "category": "security"
+  },
+  {
+    "name": "auditselect",
+    "category": "security"
+  },
+  {
+    "name": "auditstream",
+    "category": "security"
+  },
+  {
+    "name": "auditsvc",
+    "category": "security"
+  },
+  {
+    "name": "certadd",
+    "category": "security"
+  },
+  {
+    "name": "certcreate",
+    "category": "security"
+  },
+  {
+    "name": "certdelete",
+    "category": "security"
+  },
+  {
+    "name": "certget",
+    "category": "security"
+  },
+  {
+    "name": "certlink",
+    "category": "security"
+  },
+  {
+    "name": "certlist",
+    "category": "security"
+  },
+  {
+    "name": "certmgr",
+    "category": "security"
+  },
+  {
+    "name": "certverify",
+    "category": "security"
+  },
+  {
+    "name": "chaudit",
+    "category": "security"
+  },
+  {
+    "name": "chauthent",
+    "category": "security"
+  },
+  {
+    "name": "chsecldap",
+    "category": "security"
+  },
+  {
+    "name": "chtcbentry",
+    "category": "security"
+  },
+  {
+    "name": "cryptoadm",
+    "category": "security"
+  },
+  {
+    "name": "digestadm",
+    "category": "security"
+  },
+  {
+    "name": "elfsign",
+    "category": "security"
+  },
+  {
+    "name": "errlog",
+    "category": "security"
+  },
+  {
+    "name": "ipsecalgs",
+    "category": "security"
+  },
+  {
+    "name": "ipsecconf",
+    "category": "security"
+  },
+  {
+    "name": "ipseckey",
+    "category": "security"
+  },
+  {
+    "name": "keylogin",
+    "category": "security"
+  },
+  {
+    "name": "keylogout",
+    "category": "security"
+  },
+  {
+    "name": "keyserv",
+    "category": "security"
+  },
+  {
+    "name": "lsaudit",
+    "category": "security"
+  },
+  {
+    "name": "lsauthent",
+    "category": "security"
+  },
+  {
+    "name": "lssecldap",
+    "category": "security"
+  },
+  {
+    "name": "lstcbentry",
+    "category": "security"
+  },
+  {
+    "name": "macadm",
+    "category": "security"
+  },
+  {
+    "name": "mkaudit",
+    "category": "security"
+  },
+  {
+    "name": "mkauthent",
+    "category": "security"
+  },
+  {
+    "name": "mksecldap",
+    "category": "security"
+  },
+  {
+    "name": "mktcbentry",
+    "category": "security"
+  },
+  {
+    "name": "pksslcfg",
+    "category": "security"
+  },
+  {
+    "name": "rc.tcpip",
+    "category": "security"
+  },
+  {
+    "name": "rkeyadm",
+    "category": "security"
+  },
+  {
+    "name": "rkeylogin",
+    "category": "security"
+  },
+  {
+    "name": "rkeypasswd",
+    "category": "security"
+  },
+  {
+    "name": "rmaudit",
+    "category": "security"
+  },
+  {
+    "name": "rmauthent",
+    "category": "security"
+  },
+  {
+    "name": "rmtcbentry",
+    "category": "security"
+  },
+  {
+    "name": "secauditlog",
+    "category": "security"
+  },
+  {
+    "name": "secauthdb",
+    "category": "security"
+  },
+  {
+    "name": "seccheck",
+    "category": "security"
+  },
+  {
+    "name": "secconfig",
+    "category": "security"
+  },
+  {
+    "name": "secfixdb",
+    "category": "security"
+  },
+  {
+    "name": "sechostkey",
+    "category": "security"
+  },
+  {
+    "name": "secldapclntd",
+    "category": "security"
+  },
+  {
+    "name": "secpolicymgr",
+    "category": "security"
+  },
+  {
+    "name": "sectoldif",
+    "category": "security"
+  },
+  {
+    "name": "secvalidate",
+    "category": "security"
+  },
+  {
+    "name": "setsec",
+    "category": "security"
+  },
+  {
+    "name": "syslog",
+    "category": "security"
+  },
+  {
+    "name": "tcbck",
+    "category": "security"
+  },
+  {
+    "name": "tcpd",
+    "category": "security"
+  },
+  {
+    "name": "trustchk",
+    "category": "security"
+  },
+  {
+    "name": "alias",
+    "category": "shell"
+  },
+  {
+    "name": "autoload",
+    "category": "shell"
+  },
+  {
+    "name": "bash",
+    "category": "shell"
+  },
+  {
+    "name": "bg",
+    "category": "shell"
+  },
+  {
+    "name": "break",
+    "category": "shell"
+  },
+  {
+    "name": "builtin",
+    "category": "shell"
+  },
+  {
+    "name": "cd",
+    "category": "shell"
+  },
+  {
+    "name": "command",
+    "category": "shell"
+  },
+  {
+    "name": "continue",
+    "category": "shell"
+  },
+  {
+    "name": "csh",
+    "category": "shell"
+  },
+  {
+    "name": "dirs",
+    "category": "shell"
+  },
+  {
+    "name": "disown",
+    "category": "shell"
+  },
+  {
+    "name": "dot",
+    "category": "shell"
+  },
+  {
+    "name": "echo",
+    "category": "shell"
+  },
+  {
+    "name": "env",
+    "category": "shell"
+  },
+  {
+    "name": "eval",
+    "category": "shell"
+  },
+  {
+    "name": "exec",
+    "category": "shell"
+  },
+  {
+    "name": "export",
+    "category": "shell"
+  },
+  {
+    "name": "expr",
+    "category": "shell"
+  },
+  {
+    "name": "fc",
+    "category": "shell"
+  },
+  {
+    "name": "fg",
+    "category": "shell"
+  },
+  {
+    "name": "float",
+    "category": "shell"
+  },
+  {
+    "name": "getopt",
+    "category": "shell"
+  },
+  {
+    "name": "getopts",
+    "category": "shell"
+  },
+  {
+    "name": "hash",
+    "category": "shell"
+  },
+  {
+    "name": "history",
+    "category": "shell"
+  },
+  {
+    "name": "integer",
+    "category": "shell"
+  },
+  {
+    "name": "jobs",
+    "category": "shell"
+  },
+  {
+    "name": "ksh",
+    "category": "shell"
+  },
+  {
+    "name": "ksh93",
+    "category": "shell"
+  },
+  {
+    "name": "let",
+    "category": "shell"
+  },
+  {
+    "name": "local",
+    "category": "shell"
+  },
+  {
+    "name": "nameref",
+    "category": "shell"
+  },
+  {
+    "name": "popd",
+    "category": "shell"
+  },
+  {
+    "name": "printenv",
+    "category": "shell"
+  },
+  {
+    "name": "printf",
+    "category": "shell"
+  },
+  {
+    "name": "pushd",
+    "category": "shell"
+  },
+  {
+    "name": "pwd",
+    "category": "shell"
+  },
+  {
+    "name": "read",
+    "category": "shell"
+  },
+  {
+    "name": "return",
+    "category": "shell"
+  },
+  {
+    "name": "select",
+    "category": "shell"
+  },
+  {
+    "name": "set",
+    "category": "shell"
+  },
+  {
+    "name": "sh",
+    "category": "shell"
+  },
+  {
+    "name": "shift",
+    "category": "shell"
+  },
+  {
+    "name": "source",
+    "category": "shell"
+  },
+  {
+    "name": "suspend",
+    "category": "shell"
+  },
+  {
+    "name": "tcsh",
+    "category": "shell"
+  },
+  {
+    "name": "test",
+    "category": "shell"
+  },
+  {
+    "name": "trap",
+    "category": "shell"
+  },
+  {
+    "name": "type",
+    "category": "shell"
+  },
+  {
+    "name": "typeset",
+    "category": "shell"
+  },
+  {
+    "name": "ulimit",
+    "category": "shell"
+  },
+  {
+    "name": "umask",
+    "category": "shell"
+  },
+  {
+    "name": "unalias",
+    "category": "shell"
+  },
+  {
+    "name": "unset",
+    "category": "shell"
+  },
+  {
+    "name": "vared",
+    "category": "shell"
+  },
+  {
+    "name": "whence",
+    "category": "shell"
+  },
+  {
+    "name": "zsh",
+    "category": "shell"
+  },
+  {
+    "name": "msmit",
+    "category": "smit"
+  },
+  {
+    "name": "smit.log",
+    "category": "smit"
+  },
+  {
+    "name": "smit.script",
+    "category": "smit"
+  },
+  {
+    "name": "smitacl",
+    "category": "smit"
+  },
+  {
+    "name": "smitbackup",
+    "category": "smit"
+  },
+  {
+    "name": "smitcfg",
+    "category": "smit"
+  },
+  {
+    "name": "smitchg",
+    "category": "smit"
+  },
+  {
+    "name": "smitdel",
+    "category": "smit"
+  },
+  {
+    "name": "smitdev",
+    "category": "smit"
+  },
+  {
+    "name": "smitdiag",
+    "category": "smit"
+  },
+  {
+    "name": "smitfast",
+    "category": "smit"
+  },
+  {
+    "name": "smithacmp",
+    "category": "smit"
+  },
+  {
+    "name": "smitlog",
+    "category": "smit"
+  },
+  {
+    "name": "smitlst",
+    "category": "smit"
+  },
+  {
+    "name": "smitlvm",
+    "category": "smit"
+  },
+  {
+    "name": "smitnet",
+    "category": "smit"
+  },
+  {
+    "name": "smitnew",
+    "category": "smit"
+  },
+  {
+    "name": "smitnim",
+    "category": "smit"
+  },
+  {
+    "name": "smitpath",
+    "category": "smit"
+  },
+  {
+    "name": "smitperf",
+    "category": "smit"
+  },
+  {
+    "name": "smitprint",
+    "category": "smit"
+  },
+  {
+    "name": "smitquery",
+    "category": "smit"
+  },
+  {
+    "name": "smitsec",
+    "category": "smit"
+  },
+  {
+    "name": "smitstorage",
+    "category": "smit"
+  },
+  {
+    "name": "smituser",
+    "category": "smit"
+  },
+  {
+    "name": "smitwpar",
+    "category": "smit"
+  },
+  {
+    "name": "chnotify",
+    "category": "src"
+  },
+  {
+    "name": "chserver_src",
+    "category": "src"
+  },
+  {
+    "name": "chssys",
+    "category": "src"
+  },
+  {
+    "name": "chsubsys",
+    "category": "src"
+  },
+  {
+    "name": "lsnotify",
+    "category": "src"
+  },
+  {
+    "name": "lsserver_src",
+    "category": "src"
+  },
+  {
+    "name": "lssrc_sub",
+    "category": "src"
+  },
+  {
+    "name": "lssubsys",
+    "category": "src"
+  },
+  {
+    "name": "mknotify",
+    "category": "src"
+  },
+  {
+    "name": "mkserver_src",
+    "category": "src"
+  },
+  {
+    "name": "mkssys",
+    "category": "src"
+  },
+  {
+    "name": "mksubsys",
+    "category": "src"
+  },
+  {
+    "name": "refreshsrc",
+    "category": "src"
+  },
+  {
+    "name": "rmnotify",
+    "category": "src"
+  },
+  {
+    "name": "rmserver_src",
+    "category": "src"
+  },
+  {
+    "name": "rmssys",
+    "category": "src"
+  },
+  {
+    "name": "rmsubsys",
+    "category": "src"
+  },
+  {
+    "name": "srcmstr",
+    "category": "src"
+  },
+  {
+    "name": "startsrc_sub",
+    "category": "src"
+  },
+  {
+    "name": "stopsrc_sub",
+    "category": "src"
+  },
+  {
+    "name": "tracesoff",
+    "category": "src"
+  },
+  {
+    "name": "traceson",
+    "category": "src"
+  },
+  {
+    "name": "cfgsdd",
+    "category": "storage"
+  },
+  {
+    "name": "chfcs",
+    "category": "storage"
+  },
+  {
+    "name": "chmpio",
+    "category": "storage"
+  },
+  {
+    "name": "chrdac",
+    "category": "storage"
+  },
+  {
+    "name": "chsan",
+    "category": "storage"
+  },
+  {
+    "name": "chsas",
+    "category": "storage"
+  },
+  {
+    "name": "chscsi",
+    "category": "storage"
+  },
+  {
+    "name": "chvpcfg",
+    "category": "storage"
+  },
+  {
+    "name": "datapath",
+    "category": "storage"
+  },
+  {
+    "name": "fcstkrn",
+    "category": "storage"
+  },
+  {
+    "name": "fscsi",
+    "category": "storage"
+  },
+  {
+    "name": "hdisk",
+    "category": "storage"
+  },
+  {
+    "name": "lsfcs",
+    "category": "storage"
+  },
+  {
+    "name": "lsmpio",
+    "category": "storage"
+  },
+  {
+    "name": "lsrdac",
+    "category": "storage"
+  },
+  {
+    "name": "lssan",
+    "category": "storage"
+  },
+  {
+    "name": "lssas",
+    "category": "storage"
+  },
+  {
+    "name": "lsscsi",
+    "category": "storage"
+  },
+  {
+    "name": "lssdd",
+    "category": "storage"
+  },
+  {
+    "name": "lsvpcfg",
+    "category": "storage"
+  },
+  {
+    "name": "mkfcs",
+    "category": "storage"
+  },
+  {
+    "name": "mkmpio",
+    "category": "storage"
+  },
+  {
+    "name": "mksan",
+    "category": "storage"
+  },
+  {
+    "name": "mksas",
+    "category": "storage"
+  },
+  {
+    "name": "mkscsi",
+    "category": "storage"
+  },
+  {
+    "name": "mpio",
+    "category": "storage"
+  },
+  {
+    "name": "multipath",
+    "category": "storage"
+  },
+  {
+    "name": "multipathd",
+    "category": "storage"
+  },
+  {
+    "name": "powerpath",
+    "category": "storage"
+  },
+  {
+    "name": "pp_config",
+    "category": "storage"
+  },
+  {
+    "name": "pp_manage",
+    "category": "storage"
+  },
+  {
+    "name": "pvid",
+    "category": "storage"
+  },
+  {
+    "name": "rdac",
+    "category": "storage"
+  },
+  {
+    "name": "rmfcs",
+    "category": "storage"
+  },
+  {
+    "name": "rmmpio",
+    "category": "storage"
+  },
+  {
+    "name": "rmsan",
+    "category": "storage"
+  },
+  {
+    "name": "rmsas",
+    "category": "storage"
+  },
+  {
+    "name": "rmscsi",
+    "category": "storage"
+  },
+  {
+    "name": "sancomm",
+    "category": "storage"
+  },
+  {
+    "name": "sas_disk_config",
+    "category": "storage"
+  },
+  {
+    "name": "sddpcm",
+    "category": "storage"
+  },
+  {
+    "name": "ssadisk",
+    "category": "storage"
+  },
+  {
+    "name": "bootlog",
+    "category": "system"
+  },
+  {
+    "name": "bosboot",
+    "category": "system"
+  },
+  {
+    "name": "cal",
+    "category": "system"
+  },
+  {
+    "name": "chboot",
+    "category": "system"
+  },
+  {
+    "name": "chcod",
+    "category": "system"
+  },
+  {
+    "name": "chconsole",
+    "category": "system"
+  },
+  {
+    "name": "chdate",
+    "category": "system"
+  },
+  {
+    "name": "chlang",
+    "category": "system"
+  },
+  {
+    "name": "chlocale",
+    "category": "system"
+  },
+  {
+    "name": "chmpcfg",
+    "category": "system"
+  },
+  {
+    "name": "chrctcp",
+    "category": "system"
+  },
+  {
+    "name": "chronyd",
+    "category": "system"
+  },
+  {
+    "name": "chrsrc",
+    "category": "system"
+  },
+  {
+    "name": "chserver",
+    "category": "system"
+  },
+  {
+    "name": "chsyslog",
+    "category": "system"
+  },
+  {
+    "name": "chtimeserver",
+    "category": "system"
+  },
+  {
+    "name": "chtz",
+    "category": "system"
+  },
+  {
+    "name": "chvpd",
+    "category": "system"
+  },
+  {
+    "name": "chwlm",
+    "category": "system"
+  },
+  {
+    "name": "date",
+    "category": "system"
+  },
+  {
+    "name": "dmesg",
+    "category": "system"
+  },
+  {
+    "name": "fasthalt",
+    "category": "system"
+  },
+  {
+    "name": "halt",
+    "category": "system"
+  },
+  {
+    "name": "hostid",
+    "category": "system"
+  },
+  {
+    "name": "locale",
+    "category": "system"
+  },
+  {
+    "name": "logger",
+    "category": "system"
+  },
+  {
+    "name": "logrotate",
+    "category": "system"
+  },
+  {
+    "name": "logsave",
+    "category": "system"
+  },
+  {
+    "name": "lsboot",
+    "category": "system"
+  },
+  {
+    "name": "lscod",
+    "category": "system"
+  },
+  {
+    "name": "lsconf",
+    "category": "system"
+  },
+  {
+    "name": "lsconsole",
+    "category": "system"
+  },
+  {
+    "name": "lslang",
+    "category": "system"
+  },
+  {
+    "name": "lslocale",
+    "category": "system"
+  },
+  {
+    "name": "lsmpcfg",
+    "category": "system"
+  },
+  {
+    "name": "lsrctcp",
+    "category": "system"
+  },
+  {
+    "name": "lsrsrc",
+    "category": "system"
+  },
+  {
+    "name": "lsserver",
+    "category": "system"
+  },
+  {
+    "name": "lssrc",
+    "category": "system"
+  },
+  {
+    "name": "lssyslog",
+    "category": "system"
+  },
+  {
+    "name": "lstimeserver",
+    "category": "system"
+  },
+  {
+    "name": "lstz",
+    "category": "system"
+  },
+  {
+    "name": "lsvpd",
+    "category": "system"
+  },
+  {
+    "name": "lswlm",
+    "category": "system"
+  },
+  {
+    "name": "lswlmstat",
+    "category": "system"
+  },
+  {
+    "name": "mesg",
+    "category": "system"
+  },
+  {
+    "name": "mkboot",
+    "category": "system"
+  },
+  {
+    "name": "mkcod",
+    "category": "system"
+  },
+  {
+    "name": "mklang",
+    "category": "system"
+  },
+  {
+    "name": "mkrsrc",
+    "category": "system"
+  },
+  {
+    "name": "mkserver",
+    "category": "system"
+  },
+  {
+    "name": "mksyslog",
+    "category": "system"
+  },
+  {
+    "name": "mkwlm",
+    "category": "system"
+  },
+  {
+    "name": "mpcfg",
+    "category": "system"
+  },
+  {
+    "name": "ntpdate",
+    "category": "system"
+  },
+  {
+    "name": "reboot",
+    "category": "system"
+  },
+  {
+    "name": "reboot_fast",
+    "category": "system"
+  },
+  {
+    "name": "refresh",
+    "category": "system"
+  },
+  {
+    "name": "rmboot",
+    "category": "system"
+  },
+  {
+    "name": "rmcod",
+    "category": "system"
+  },
+  {
+    "name": "rmlang",
+    "category": "system"
+  },
+  {
+    "name": "rmrsrc",
+    "category": "system"
+  },
+  {
+    "name": "rmserver",
+    "category": "system"
+  },
+  {
+    "name": "rmsyslog",
+    "category": "system"
+  },
+  {
+    "name": "rmwlm",
+    "category": "system"
+  },
+  {
+    "name": "setclock",
+    "category": "system"
+  },
+  {
+    "name": "shutdown",
+    "category": "system"
+  },
+  {
+    "name": "smit",
+    "category": "system"
+  },
+  {
+    "name": "smitty",
+    "category": "system"
+  },
+  {
+    "name": "startsrc",
+    "category": "system"
+  },
+  {
+    "name": "stopsrc",
+    "category": "system"
+  },
+  {
+    "name": "talk",
+    "category": "system"
+  },
+  {
+    "name": "uname",
+    "category": "system"
+  },
+  {
+    "name": "uptime",
+    "category": "system"
+  },
+  {
+    "name": "wall",
+    "category": "system"
+  },
+  {
+    "name": "wlmassign",
+    "category": "system"
+  },
+  {
+    "name": "wlmcntrl",
+    "category": "system"
+  },
+  {
+    "name": "wlmmon",
+    "category": "system"
+  },
+  {
+    "name": "wlmquery",
+    "category": "system"
+  },
+  {
+    "name": "write",
+    "category": "system"
+  },
+  {
+    "name": "xntpd",
+    "category": "system"
+  },
+  {
+    "name": "ltfsadm",
+    "category": "tape"
+  },
+  {
+    "name": "ltfscfg",
+    "category": "tape"
+  },
+  {
+    "name": "ltfsstat",
+    "category": "tape"
+  },
+  {
+    "name": "mt",
+    "category": "tape"
+  },
+  {
+    "name": "mtio",
+    "category": "tape"
+  },
+  {
+    "name": "stcfg",
+    "category": "tape"
+  },
+  {
+    "name": "ststat",
+    "category": "tape"
+  },
+  {
+    "name": "stutil",
+    "category": "tape"
+  },
+  {
+    "name": "tapecfg",
+    "category": "tape"
+  },
+  {
+    "name": "tapechk",
+    "category": "tape"
+  },
+  {
+    "name": "tapeerase",
+    "category": "tape"
+  },
+  {
+    "name": "tapeformat",
+    "category": "tape"
+  },
+  {
+    "name": "tapelabel",
+    "category": "tape"
+  },
+  {
+    "name": "tapelist",
+    "category": "tape"
+  },
+  {
+    "name": "tapequery",
+    "category": "tape"
+  },
+  {
+    "name": "taperetension",
+    "category": "tape"
+  },
+  {
+    "name": "taperewind",
+    "category": "tape"
+  },
+  {
+    "name": "tapestat",
+    "category": "tape"
+  },
+  {
+    "name": "tapeutil",
+    "category": "tape"
+  },
+  {
+    "name": "tcopy",
+    "category": "tape"
+  },
+  {
+    "name": "tctl",
+    "category": "tape"
+  },
+  {
+    "name": "a2ps",
+    "category": "text"
+  },
+  {
+    "name": "awk",
+    "category": "text"
+  },
+  {
+    "name": "cksum",
+    "category": "text"
+  },
+  {
+    "name": "colrm",
+    "category": "text"
+  },
+  {
+    "name": "cut",
+    "category": "text"
+  },
+  {
+    "name": "dc",
+    "category": "text"
+  },
+  {
+    "name": "deroff",
+    "category": "text"
+  },
+  {
+    "name": "ed",
+    "category": "text"
+  },
+  {
+    "name": "egrep",
+    "category": "text"
+  },
+  {
+    "name": "enscript",
+    "category": "text"
+  },
+  {
+    "name": "ex",
+    "category": "text"
+  },
+  {
+    "name": "fgrep",
+    "category": "text"
+  },
+  {
+    "name": "gawk",
+    "category": "text"
+  },
+  {
+    "name": "gettext",
+    "category": "text"
+  },
+  {
+    "name": "grep",
+    "category": "text"
+  },
+  {
+    "name": "groff",
+    "category": "text"
+  },
+  {
+    "name": "hexdump",
+    "category": "text"
+  },
+  {
+    "name": "iconv",
+    "category": "text"
+  },
+  {
+    "name": "ispell",
+    "category": "text"
+  },
+  {
+    "name": "look",
+    "category": "text"
+  },
+  {
+    "name": "mawk",
+    "category": "text"
+  },
+  {
+    "name": "md5sum",
+    "category": "text"
+  },
+  {
+    "name": "msgfmt",
+    "category": "text"
+  },
+  {
+    "name": "nawk",
+    "category": "text"
+  },
+  {
+    "name": "nl",
+    "category": "text"
+  },
+  {
+    "name": "perl",
+    "category": "text"
+  },
+  {
+    "name": "ptx",
+    "category": "text"
+  },
+  {
+    "name": "python",
+    "category": "text"
+  },
+  {
+    "name": "red",
+    "category": "text"
+  },
+  {
+    "name": "regex",
+    "category": "text"
+  },
+  {
+    "name": "rev",
+    "category": "text"
+  },
+  {
+    "name": "sed",
+    "category": "text"
+  },
+  {
+    "name": "sha1sum",
+    "category": "text"
+  },
+  {
+    "name": "sha256sum",
+    "category": "text"
+  },
+  {
+    "name": "spell",
+    "category": "text"
+  },
+  {
+    "name": "strfind",
+    "category": "text"
+  },
+  {
+    "name": "sum",
+    "category": "text"
+  },
+  {
+    "name": "tr",
+    "category": "text"
+  },
+  {
+    "name": "units",
+    "category": "text"
+  },
+  {
+    "name": "vedit",
+    "category": "text"
+  },
+  {
+    "name": "vi",
+    "category": "text"
+  },
+  {
+    "name": "view",
+    "category": "text"
+  },
+  {
+    "name": "xgettext",
+    "category": "text"
+  },
+  {
+    "name": "xxd",
+    "category": "text"
+  },
+  {
+    "name": "authcheck",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "chauth",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "chfn",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "chgroup",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "chkst",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "chldap",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "chpasswd",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "chpenv",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "chrole",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "chsec",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "chsh",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "chuser",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "finger",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "getconf",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "getpenv",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "groups",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "grpck",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "id",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "last",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "lastlog",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "listusers",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "login",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "lsauth",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "lsgroup",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "lskst",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "lsldap",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "lspasswd",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "lspenv",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "lsrole",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "lsroleattr",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "lssec",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "lsuser",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "mkauth",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "mkgroup",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "mkldap",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "mkpasswd",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "mkrole",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "mkuser",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "newgrp",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "passwd",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "pwdadm",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "pwdck",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "rmauth",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "rmgroup",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "rmkst",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "rmldap",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "rmpasswd",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "rmrole",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "rmuser",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "rolelist",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "setgroups",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "setkst",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "setpenv",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "setsenv",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "sg",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "su",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "sudo",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "swrole",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "sysck",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "usrck",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "w",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "who",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "whoami",
+    "category": "user-mgmt"
+  },
+  {
+    "name": "chwpar",
+    "category": "wpar"
+  },
+  {
+    "name": "chwparfs",
+    "category": "wpar"
+  },
+  {
+    "name": "clogin",
+    "category": "wpar"
+  },
+  {
+    "name": "cpuset",
+    "category": "wpar"
+  },
+  {
+    "name": "lswpar",
+    "category": "wpar"
+  },
+  {
+    "name": "lswparfs",
+    "category": "wpar"
+  },
+  {
+    "name": "migwpar",
+    "category": "wpar"
+  },
+  {
+    "name": "mkwpar",
+    "category": "wpar"
+  },
+  {
+    "name": "mkwparfs",
+    "category": "wpar"
+  },
+  {
+    "name": "mkwparlv",
+    "category": "wpar"
+  },
+  {
+    "name": "restwpar",
+    "category": "wpar"
+  },
+  {
+    "name": "rmwpar",
+    "category": "wpar"
+  },
+  {
+    "name": "rmwparfs",
+    "category": "wpar"
+  },
+  {
+    "name": "rmwparlv",
+    "category": "wpar"
+  },
+  {
+    "name": "savewpar",
+    "category": "wpar"
+  },
+  {
+    "name": "startwpar",
+    "category": "wpar"
+  },
+  {
+    "name": "stopwpar",
+    "category": "wpar"
+  },
+  {
+    "name": "syncroot",
+    "category": "wpar"
+  },
+  {
+    "name": "syncwpar",
+    "category": "wpar"
+  },
+  {
+    "name": "wparadmin",
+    "category": "wpar"
+  },
+  {
+    "name": "wparchk",
+    "category": "wpar"
+  },
+  {
+    "name": "wparctl",
+    "category": "wpar"
+  },
+  {
+    "name": "wparexec",
+    "category": "wpar"
+  },
+  {
+    "name": "wparinv",
+    "category": "wpar"
+  },
+  {
+    "name": "wparmon",
+    "category": "wpar"
+  },
+  {
+    "name": "wparpkgu",
+    "category": "wpar"
+  },
+  {
+    "name": "wparrestore",
+    "category": "wpar"
+  },
+  {
+    "name": "wparsec",
+    "category": "wpar"
+  },
+  {
+    "name": "wparsnap",
+    "category": "wpar"
+  },
+  {
+    "name": "wparstat",
+    "category": "wpar"
+  }
+]
